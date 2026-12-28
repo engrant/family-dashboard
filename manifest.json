@@ -1,0 +1,19 @@
+{
+  "name": "Family Dashboard",
+  "short_name": "Family",
+  "description": "Shared family calendar, chores, packing lists, meals, groceries, and notes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f3ef",
+  "theme_color": "#f5f3ef",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
