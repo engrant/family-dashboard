@@ -292,12 +292,26 @@
 
     .day-events { display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .day-empty { color: var(--muted); font-size: 0.8rem; padding: 4px 2px; opacity: 0.8; }
+    .day-wx {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 7px; border-radius: 8px; background: var(--surface-soft);
+      font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .day-wx-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+    .day-wx-icon { display: inline-flex; align-items: center; width: 14px; height: 14px; color: var(--text); flex-shrink: 0; }
+    .day-wx-temps strong { color: var(--text); font-weight: 700; }
+    .day-wx-rain {
+      display: inline-flex; align-items: center; gap: 2px; font-weight: 700;
+      color: var(--grant); font-size: 0.7rem; white-space: nowrap;
+    }
 
     /* Event Cards: All-Day vs Timed */
     .event-item {
       border-left: 4px solid var(--family); background: var(--surface-soft);
       border-radius: 9px; padding: 8px 9px; font-size: 0.84rem;
+      cursor: pointer; transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .event-item:hover { background: var(--surface-hover); transform: translateY(-1px); }
     .event-item.all-day {
       border-left-width: 4px;
       background: var(--accent-soft);
@@ -305,6 +319,7 @@
       border-left: 4px solid var(--family);
       padding: 6px 8px;
     }
+    .event-item.all-day:hover { filter: brightness(0.98); }
     .allday-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 6px; margin-bottom: 3px; flex-wrap: wrap; }
     .allday-pill {
       display: inline-block; font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
@@ -330,6 +345,12 @@
       font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px;
       display: flex; align-items: center; gap: 8px;
     }
+    .month-range-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding: 0 2px;
+      font-size: 0.84rem; color: var(--muted);
+    }
+    .month-range-bar strong { color: var(--text); font-size: 0.92rem; }
     .month-weekdays {
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
     }
@@ -341,9 +362,19 @@
     .month-cell {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 10px; min-height: 94px; padding: 6px; font-size: 0.78rem;
+      cursor: pointer; transition: border-color 0.15s ease, transform 0.12s ease;
     }
-    .month-cell.today { border: 2px solid var(--accent); background: var(--today-bg); }
+    .month-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .month-cell.alt-month { background: var(--surface-soft); }
+    .month-cell.past { opacity: 0.65; }
+    .month-cell.today { border: 2px solid var(--accent); background: var(--today-bg); opacity: 1; }
+    .month-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .month-cell-num { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .month-tag {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--accent-text); background: var(--accent-soft);
+      padding: 1px 5px; border-radius: 999px; white-space: nowrap;
+    }
     .month-cell.today .month-cell-num {
       background: var(--accent); color: #fff; min-width: 22px; height: 22px;
       border-radius: 999px; padding: 0 5px; font-size: 0.74rem;
@@ -354,6 +385,42 @@
       text-overflow: ellipsis; border-radius: 4px; padding: 2px 5px; color: #fff; font-size: 0.7rem; font-weight: 600;
     }
     .month-pill.all-day-pill { font-style: italic; opacity: 0.92; }
+
+    /* Event Detail & Day Drawer Modals */
+    .next-up-main.clickable { cursor: pointer; }
+    .next-up-mini.clickable { cursor: pointer; }
+    .next-up-mini.clickable:hover { background: var(--surface-hover); }
+    .detail-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .detail-section {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem;
+    }
+    .detail-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .detail-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .detail-value { font-weight: 600; color: var(--text); word-break: break-word; }
+    .detail-desc {
+      white-space: pre-wrap; font-size: 0.9rem; line-height: 1.48;
+      color: var(--text); background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; word-break: break-word;
+    }
+    .maps-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--accent-text); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+    }
+    .maps-link:hover { filter: brightness(0.96); }
+    .day-drawer-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .day-drawer-header h2 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .day-drawer-list { display: flex; flex-direction: column; gap: 8px; }
+    .settings-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0 12px 0; }
+    .settings-subtitle { margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .time-range-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .time-range-row.disabled { opacity: 0.5; pointer-events: none; }
 
     /* Shared Lists, Chores, Meals */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -547,6 +614,8 @@
       .week-grid { grid-template-columns: 1fr; }
       .day-col { min-height: auto; }
       .month-cell { min-height: 64px; padding: 4px; }
+      .month-cell-head { flex-wrap: wrap; gap: 2px; }
+      .month-tag { font-size: 0.56rem; padding: 1px 4px; }
       .topbar { padding: 10px 12px; gap: 8px; }
       .clock { font-size: 1.32rem; }
       .date-label { font-size: 0.8rem; }
@@ -705,6 +774,34 @@
           <option value="0">Manual only</option>
         </select>
       </div>
+      <hr class="settings-divider" />
+      <h3 class="settings-subtitle">Wall Display Automation</h3>
+      <div class="field">
+        <label class="field-inline">
+          <input type="checkbox" id="cfgAutoNight" />
+          <span>Auto Night Mode on schedule</span>
+        </label>
+        <div class="time-range-row" id="cfgNightTimesRow">
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgNightStart">Dim starts</label>
+            <input type="time" id="cfgNightStart" value="20:00" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgNightEnd">Brightens at</label>
+            <input type="time" id="cfgNightEnd" value="06:30" />
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cfgIdleMinutes">Auto-Screensaver After Inactivity</label>
+        <select id="cfgIdleMinutes">
+          <option value="0" selected>Off</option>
+          <option value="5">After 5 minutes</option>
+          <option value="15">After 15 minutes</option>
+          <option value="30">After 30 minutes</option>
+          <option value="60">After 60 minutes</option>
+        </select>
+      </div>
       <div id="settingsFeedback" style="font-size:0.84rem; color:var(--muted); min-height:1.2em;"></div>
       <div class="row-end">
         <button class="btn danger" type="button" id="clearCfgBtn">Clear Credentials</button>
@@ -747,6 +844,32 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="eventDetailModal">
+    <div class="modal">
+      <div class="detail-badges" id="eventDetailBadges"></div>
+      <h2 id="eventDetailTitle" style="margin:0 0 12px 0;"></h2>
+      <div class="detail-section" id="eventDetailMeta"></div>
+      <div class="detail-desc" id="eventDetailDesc" style="display:none;"></div>
+      <div class="row-end">
+        <button class="btn" type="button" id="eventDetailBackBtn" style="display:none;">← Back to Day</button>
+        <button class="btn primary" type="button" id="closeEventDetailBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="dayDrawerModal">
+    <div class="modal">
+      <div class="day-drawer-header">
+        <h2 id="dayDrawerTitle"></h2>
+        <div id="dayDrawerWx"></div>
+      </div>
+      <div class="day-drawer-list" id="dayDrawerList"></div>
+      <div class="row-end">
+        <button class="btn primary" type="button" id="closeDayDrawerBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="screensaver" id="screensaver">
     <div class="ss-content">
       <div class="ss-clock" id="ssClock">--:--</div>
@@ -773,9 +896,18 @@
       weather: 'fd_weather_v1',
       pendingOps: 'fd_pending_ops_v1'
     };
-    var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.2271&longitude=-80.8431&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit&timezone=auto';
+    var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.2271&longitude=-80.8431&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=9';
     var WEATHER_REFRESH_MS = 30 * 60 * 1000;
     var DEFAULT_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var DEFAULT_CONFIG = {
+      webAppUrl: '',
+      apiToken: '',
+      refreshMinutes: 15,
+      autoNight: false,
+      nightStart: '20:00',
+      nightEnd: '06:30',
+      idleMinutes: 0
+    };
 
     function buildDemoEvents() {
       var todayStart = new Date();
@@ -796,10 +928,10 @@
       var tmrwEnd = new Date(tmrwStart);
       tmrwEnd.setHours(16, 30, 0, 0);
       return [
-        { id: 'demo-allday', title: 'School Spirit Day', start: todayStart.toISOString(), end: todayEnd.toISOString(), allDay: true, location: 'Elementary School', profile: 'Daughter' },
-        { id: 'demo-1', title: 'Soccer Practice', start: soccerStart.toISOString(), end: soccerEnd.toISOString(), allDay: false, location: 'Local Field', profile: 'Family', driver: 'Grant' },
-        { id: 'demo-2', title: 'Family Dinner', start: dinnerStart.toISOString(), end: dinnerEnd.toISOString(), allDay: false, location: 'Home', profile: 'Family' },
-        { id: 'demo-3', title: 'Library Book Return', start: tmrwStart.toISOString(), end: tmrwEnd.toISOString(), allDay: false, location: 'Main Branch', profile: 'Alyssa' }
+        { id: 'demo-allday', title: 'School Spirit Day', start: todayStart.toISOString(), end: todayEnd.toISOString(), allDay: true, location: 'Elementary School', description: 'Wear school colors or spirit shirt.', profile: 'Daughter' },
+        { id: 'demo-1', title: 'Soccer Practice', start: soccerStart.toISOString(), end: soccerEnd.toISOString(), allDay: false, location: 'Local Field', description: 'Bring cleats, shin guards, and a full water bottle. Field #3.', profile: 'Family', driver: 'Grant' },
+        { id: 'demo-2', title: 'Family Dinner', start: dinnerStart.toISOString(), end: dinnerEnd.toISOString(), allDay: false, location: 'Home', description: 'Taco night — check Weekly Dinner Planner for notes.', profile: 'Family' },
+        { id: 'demo-3', title: 'Library Book Return', start: tmrwStart.toISOString(), end: tmrwEnd.toISOString(), allDay: false, location: 'Main Branch', description: 'Return 3 picture books and pick up holds.', profile: 'Alyssa' }
       ];
     }
 
@@ -844,7 +976,7 @@
       }
     }
 
-    var config = loadJson(STORAGE_KEYS.cfg, { webAppUrl: '', apiToken: '', refreshMinutes: 15 });
+    var config = Object.assign({}, DEFAULT_CONFIG, loadJson(STORAGE_KEYS.cfg, DEFAULT_CONFIG));
     var state = loadJson(STORAGE_KEYS.data, DEFAULT_DATA);
     var pendingOps = loadJson(STORAGE_KEYS.pendingOps, []);
     if (!Array.isArray(pendingOps)) pendingOps = [];
@@ -862,6 +994,11 @@
     var writeChain = Promise.resolve();
     var editingNoteId = null;
     var modalChecklistDraft = [];
+    var manualThemeOverride = null;
+    var lastActivityAt = Date.now();
+    var wakeLockSentinel = null;
+    var lastDayDrawerDate = null;
+    var renderedEventMap = {};
 
     var ssGradientsDay = [
       'linear-gradient(135deg, #1b3b4b, #2c6e63)',
@@ -896,6 +1033,12 @@
     function isTruthyFlag(v) {
       return v === true || v === 'TRUE' || v === 'true';
     }
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+    function dateKey(d) {
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
     function showToast(msg) {
       var el = document.getElementById('toast');
       el.textContent = msg;
@@ -909,9 +1052,39 @@
       pill.className = 'status-pill' + (kind ? ' ' + kind : '');
     }
 
-    /* ==================== THEME / NIGHT MODE ==================== */
+    /* ==================== THEME & AUTO NIGHT MODE ==================== */
     function isNightMode() {
       return document.documentElement.getAttribute('data-theme') === 'night';
+    }
+    function parseTimeMinutes(str, fallbackMins) {
+      if (!str || typeof str !== 'string') return fallbackMins;
+      var parts = str.split(':');
+      if (parts.length < 2) return fallbackMins;
+      var h = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return fallbackMins;
+      return h * 60 + m;
+    }
+    function isWithinNightWindow(now) {
+      var startMins = parseTimeMinutes(config.nightStart, 20 * 60);
+      var endMins = parseTimeMinutes(config.nightEnd, 6 * 60 + 30);
+      var curMins = now.getHours() * 60 + now.getMinutes();
+      if (startMins === endMins) return false;
+      if (startMins > endMins) {
+        return curMins >= startMins || curMins < endMins;
+      }
+      return curMins >= startMins && curMins < endMins;
+    }
+    function evaluateAutoNightMode() {
+      if (!config.autoNight) return;
+      var scheduledNight = isWithinNightWindow(new Date());
+      if (manualThemeOverride && manualThemeOverride.period === scheduledNight) {
+        return;
+      }
+      manualThemeOverride = null;
+      var desired = scheduledNight ? 'night' : 'light';
+      if ((desired === 'night') !== isNightMode()) {
+        applyTheme(desired);
+      }
     }
     function applyTheme(theme) {
       var night = theme === 'night';
@@ -966,6 +1139,29 @@
       return { label: 'Cloudy', svg: cloudSvg };
     }
 
+    function getDailyForecast(d) {
+      if (!weatherData || !weatherData.daily) return null;
+      return weatherData.daily[dateKey(d)] || null;
+    }
+
+    function renderDayForecastHtml(d) {
+      var f = getDailyForecast(d);
+      if (!f || typeof f.max !== 'number' || typeof f.min !== 'number') return '';
+      var meta = getWeatherMeta(f.code, 1);
+      var rainHtml = (typeof f.rain === 'number' && f.rain >= 20)
+        ? '<span class="day-wx-rain" title="Precipitation chance">' +
+            '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>' +
+            Math.round(f.rain) + '%</span>'
+        : '';
+      return '<div class="day-wx" title="' + esc(meta.label + ' · High ' + Math.round(f.max) + '°F / Low ' + Math.round(f.min) + '°F' + (typeof f.rain === 'number' ? ' · ' + Math.round(f.rain) + '% rain' : '')) + '">' +
+        '<span class="day-wx-left">' +
+          '<span class="day-wx-icon" aria-hidden="true">' + meta.svg + '</span>' +
+          '<span class="day-wx-temps"><strong>' + Math.round(f.max) + '°</strong> / ' + Math.round(f.min) + '°</span>' +
+        '</span>' +
+        rainHtml +
+      '</div>';
+    }
+
     function renderWeather() {
       var badge = document.getElementById('weatherBadge');
       var ssWeather = document.getElementById('ssWeather');
@@ -979,19 +1175,24 @@
       document.getElementById('weatherIcon').innerHTML = meta.svg;
       document.getElementById('weatherTemp').textContent = rounded;
       document.getElementById('weatherCond').textContent = meta.label;
+      var todayFc = getDailyForecast(new Date());
+      var hiLo = (todayFc && typeof todayFc.max === 'number' && typeof todayFc.min === 'number')
+        ? ' · H:' + Math.round(todayFc.max) + '° L:' + Math.round(todayFc.min) + '°'
+        : '';
       var updatedStr = weatherData.fetchedAt
         ? new Date(weatherData.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
         : '';
-      badge.title = 'Charlotte, NC · ' + rounded + ' ' + meta.label + (updatedStr ? ' (updated ' + updatedStr + ')' : '') + ' — tap to refresh';
+      badge.title = 'Charlotte, NC · ' + rounded + ' ' + meta.label + hiLo + (updatedStr ? ' (updated ' + updatedStr + ')' : '') + ' — tap to refresh';
       badge.classList.add('visible');
 
       document.getElementById('ssWeatherIcon').innerHTML = meta.svg;
-      document.getElementById('ssWeatherText').textContent = rounded + ' · ' + meta.label;
+      document.getElementById('ssWeatherText').textContent = rounded + ' · ' + meta.label + hiLo;
       ssWeather.classList.add('visible');
     }
 
     async function fetchWeather(force) {
-      if (!force && weatherData && weatherData.fetchedAt && (Date.now() - weatherData.fetchedAt < WEATHER_REFRESH_MS)) {
+      var hasFresh = weatherData && weatherData.daily && weatherData.fetchedAt && (Date.now() - weatherData.fetchedAt < WEATHER_REFRESH_MS);
+      if (!force && hasFresh) {
         renderWeather();
         return;
       }
@@ -1002,21 +1203,47 @@
         if (!json || !json.current || typeof json.current.temperature_2m !== 'number') {
           throw new Error('Missing weather data');
         }
+        var dailyMap = {};
+        if (json.daily && Array.isArray(json.daily.time)) {
+          for (var i = 0; i < json.daily.time.length; i++) {
+            var dk = json.daily.time[i];
+            dailyMap[dk] = {
+              code: json.daily.weather_code ? json.daily.weather_code[i] : 0,
+              max: json.daily.temperature_2m_max ? json.daily.temperature_2m_max[i] : null,
+              min: json.daily.temperature_2m_min ? json.daily.temperature_2m_min[i] : null,
+              rain: json.daily.precipitation_probability_max ? json.daily.precipitation_probability_max[i] : 0
+            };
+          }
+        }
         weatherData = {
           temp: json.current.temperature_2m,
           code: json.current.weather_code,
           isDay: json.current.is_day,
+          daily: dailyMap,
           fetchedAt: Date.now()
         };
         try { localStorage.setItem(STORAGE_KEYS.weather, JSON.stringify(weatherData)); } catch (e) {}
         renderWeather();
+        if (calMode === 'week') renderCalendar();
       } catch (e) {
         // Fail silently to cached value or hidden state if offline
         renderWeather();
       }
     }
 
-    /* ==================== CLOCK ==================== */
+    /* ==================== CLOCK & IDLE AUTOMATION ==================== */
+    function hasOpenModal() {
+      return Boolean(document.querySelector('.modal-backdrop.open'));
+    }
+    function checkIdleScreensaver() {
+      var mins = Number(config.idleMinutes || 0);
+      if (mins <= 0) return;
+      if (document.getElementById('screensaver').classList.contains('open')) return;
+      if (hasOpenModal()) return;
+      if (Date.now() - lastActivityAt >= mins * 60000) {
+        openScreensaver();
+      }
+    }
     function updateClock() {
       var now = new Date();
       var t = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -1026,6 +1253,8 @@
       document.getElementById('liveDate').textContent = shortDate;
       document.getElementById('ssClock').textContent = t;
       document.getElementById('ssDate').textContent = fullDate;
+      evaluateAutoNightMode();
+      checkIdleScreensaver();
       renderNextUp();
       updateScreensaverNext();
     }
@@ -1256,6 +1485,105 @@
       });
     }
 
+    function eventKey(ev) {
+      return String(ev.id || '') + '|' + String(ev.start || '');
+    }
+
+    function registerRenderedEvent(ev) {
+      var k = eventKey(ev);
+      renderedEventMap[k] = ev;
+      return k;
+    }
+
+    function buildMapsUrl(location) {
+      var q = encodeURIComponent(location);
+      var ua = navigator.userAgent || '';
+      var isApple = /iPad|iPhone|iPod|Macintosh/i.test(ua);
+      return isApple
+        ? 'https://maps.apple.com/?q=' + q
+        : 'https://www.google.com/maps/search/?api=1&query=' + q;
+    }
+
+    function openEventDetailModal(ev, fromDayDate) {
+      if (!ev) return;
+      lastDayDrawerDate = fromDayDate || null;
+      var color = PROFILE_COLORS[ev.profile] || '#2c6e63';
+      var badgesHtml = '<span class="badge"><span class="dot" style="background:' + color + '"></span>' + esc(ev.profile || 'Family') + '</span>';
+      if (ev.allDay) badgesHtml += '<span class="allday-pill">All day</span>';
+      if (ev.driver) badgesHtml += '<span class="driver-tag" style="margin-top:0;">Driver: ' + esc(ev.driver) + '</span>';
+      document.getElementById('eventDetailBadges').innerHTML = badgesHtml;
+      document.getElementById('eventDetailTitle').textContent = ev.title || 'Untitled Event';
+
+      var startDate = new Date(ev.start);
+      var dateLabel = isNaN(startDate.getTime())
+        ? ''
+        : startDate.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      var metaHtml =
+        '<div class="detail-row"><div><div class="detail-label">When</div><div class="detail-value">' +
+          esc(dateLabel) + (dateLabel ? ' · ' : '') + esc(formatTimeRange(ev)) +
+        '</div></div></div>';
+      if (ev.location) {
+        metaHtml +=
+          '<div class="detail-row"><div><div class="detail-label">Location</div><div class="detail-value">' +
+            esc(ev.location) +
+          '</div></div>' +
+          '<a class="maps-link" href="' + esc(buildMapsUrl(ev.location)) + '" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a></div>';
+      }
+      document.getElementById('eventDetailMeta').innerHTML = metaHtml;
+
+      var descEl = document.getElementById('eventDetailDesc');
+      var descText = (ev.description || '').trim();
+      if (descText) {
+        descEl.textContent = descText;
+        descEl.style.display = 'block';
+      } else {
+        descEl.textContent = '';
+        descEl.style.display = 'none';
+      }
+
+      var backBtn = document.getElementById('eventDetailBackBtn');
+      backBtn.style.display = lastDayDrawerDate ? 'inline-flex' : 'none';
+      document.getElementById('dayDrawerModal').classList.remove('open');
+      document.getElementById('eventDetailModal').classList.add('open');
+    }
+
+    function openDayDrawerModal(dayDate) {
+      if (!dayDate || isNaN(dayDate.getTime())) return;
+      var today = new Date();
+      var isTodayD = sameDay(dayDate, today);
+      var titleStr = dayDate.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+      document.getElementById('dayDrawerTitle').innerHTML =
+        '<span>' + esc(titleStr) + '</span>' + (isTodayD ? '<span class="today-badge">Today</span>' : '');
+      document.getElementById('dayDrawerWx').innerHTML = renderDayForecastHtml(dayDate);
+
+      var events = (state.events || []).filter(function(ev){
+        return activeProfile === 'All' || ev.profile === activeProfile;
+      });
+      var dayEvs = sortDayEvents(events.filter(function(ev){ return eventOccursOnDay(ev, dayDate); }));
+      var listEl = document.getElementById('dayDrawerList');
+      listEl.innerHTML = dayEvs.length
+        ? dayEvs.map(renderEventCard).join('')
+        : '<div style="color:var(--muted); font-size:0.9rem; padding:6px 2px;">No events scheduled for this day.</div>';
+
+      listEl.querySelectorAll('[data-event-key]').forEach(function(el){
+        el.onclick = function(){
+          var ev = renderedEventMap[el.dataset.eventKey];
+          if (ev) openEventDetailModal(ev, dayDate);
+        };
+      });
+      document.getElementById('dayDrawerModal').classList.add('open');
+    }
+
+    function bindEventClickHandlers(root) {
+      if (!root) return;
+      root.querySelectorAll('[data-event-key]').forEach(function(el){
+        el.onclick = function(){
+          var ev = renderedEventMap[el.dataset.eventKey];
+          if (ev) openEventDetailModal(ev, null);
+        };
+      });
+    }
+
     function renderNextUp() {
       var container = document.getElementById('nextUpContainer');
       if (!container) return;
@@ -1280,6 +1608,7 @@
       }
 
       var primary = upcoming[0];
+      var primaryKey = registerRenderedEvent(primary);
       var liveNow = isEventHappeningNow(primary, nowMs);
       var pColor = PROFILE_COLORS[primary.profile] || '#2c6e63';
       var rest = upcoming.slice(1, 3);
@@ -1289,13 +1618,14 @@
         laterHtml = '<div class="next-up-later">' +
           '<span class="next-up-later-label">Later</span>' +
           rest.map(function(ev){
+            var k = registerRenderedEvent(ev);
             var c = PROFILE_COLORS[ev.profile] || '#2c6e63';
             var timeLabel = ev.allDay
               ? formatRelativeDay(ev) + ' · All day'
               : (formatRelativeDay(ev) === 'Today'
                   ? new Date(ev.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
                   : formatRelativeDay(ev));
-            return '<div class="next-up-mini">' +
+            return '<div class="next-up-mini clickable" data-event-key="' + esc(k) + '" role="button" tabindex="0">' +
               '<span class="next-up-dot" style="background:' + c + '"></span>' +
               '<span class="next-up-mini-title">' + esc(ev.title) + '</span>' +
               '<span class="next-up-mini-time">' + esc(timeLabel) + '</span>' +
@@ -1306,7 +1636,7 @@
 
       container.innerHTML =
         '<div class="next-up-card" style="border-left-color:' + pColor + '">' +
-          '<div class="next-up-main">' +
+          '<div class="next-up-main clickable" data-event-key="' + esc(primaryKey) + '" role="button" tabindex="0">' +
             '<span class="next-up-eyebrow' + (liveNow ? ' live-now' : '') + '">' + (liveNow ? 'Happening Now' : 'Next Up') + '</span>' +
             '<div class="next-up-details">' +
               '<div class="next-up-title-row">' +
@@ -1322,6 +1652,7 @@
           '</div>' +
           laterHtml +
         '</div>';
+      bindEventClickHandlers(container);
     }
 
     function renderProfileChips() {
@@ -1338,8 +1669,9 @@
 
     function renderEventCard(ev) {
       var color = PROFILE_COLORS[ev.profile] || '#2c6e63';
+      var k = registerRenderedEvent(ev);
       if (ev.allDay) {
-        return '<div class="event-item all-day" style="border-left-color:' + color + '">' +
+        return '<div class="event-item all-day" style="border-left-color:' + color + '" data-event-key="' + esc(k) + '" role="button" tabindex="0">' +
           '<div class="allday-row">' +
             '<span class="allday-pill">All day</span>' +
             '<span class="event-time"><span class="event-profile-dot" style="background:' + color + '"></span>' + esc(ev.profile || 'Family') + '</span>' +
@@ -1349,7 +1681,7 @@
           (ev.driver ? '<span class="driver-tag">Driver: ' + esc(ev.driver) + '</span>' : '') +
         '</div>';
       }
-      return '<div class="event-item timed" style="border-left-color:' + color + '">' +
+      return '<div class="event-item timed" style="border-left-color:' + color + '" data-event-key="' + esc(k) + '" role="button" tabindex="0">' +
         '<div class="event-time">' +
           '<span class="event-profile-dot" style="background:' + color + '"></span>' +
           '<span>' + esc(formatTimeRange(ev)) + '</span>' +
@@ -1362,6 +1694,7 @@
     }
 
     function renderCalendar() {
+      renderedEventMap = {};
       renderNextUp();
       var container = document.getElementById('calendarContainer');
       var events = (state.events || []).filter(function(ev){ return activeProfile === 'All' || ev.profile === activeProfile; });
@@ -1381,12 +1714,14 @@
               '</span>' +
               '<span class="day-date-num">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>' +
             '</div>' +
+            renderDayForecastHtml(d) +
             '<div class="day-events">' +
               (dayEvs.length ? dayEvs.map(renderEventCard).join('') : '<div class="day-empty">No events</div>') +
             '</div>' +
           '</div>';
         }
         container.innerHTML = html + '</div>';
+        bindEventClickHandlers(container);
       } else if (calMode === 'agenda') {
         var upcoming = events.slice().sort(function(a, b){
           var da = new Date(a.start), db = new Date(b.start);
@@ -1403,19 +1738,36 @@
                 '</div>' + renderEventCard(ev) + '</div>';
             }).join('') + '</div>'
           : '<div class="card">No upcoming events.</div>';
+        bindEventClickHandlers(container);
       } else {
-        var first = new Date(today.getFullYear(), today.getMonth(), 1);
-        var daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+        var todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        var gridStart = new Date(todayStart);
+        gridStart.setDate(todayStart.getDate() - todayStart.getDay());
+        var totalDays = 35; // This week + next 4 weeks
+        var gridEnd = new Date(gridStart);
+        gridEnd.setDate(gridStart.getDate() + totalDays - 1);
+        var crossYear = gridStart.getFullYear() !== gridEnd.getFullYear();
+        var rangeStartStr = gridStart.toLocaleDateString([], crossYear ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+        var rangeEndStr = gridEnd.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
         var weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        html = '<div class="month-weekdays">' + weekdays.map(function(w){ return '<div class="month-weekday">' + w + '</div>'; }).join('') + '</div>';
+        html = '<div class="month-range-bar"><strong>' + esc(rangeStartStr + ' – ' + rangeEndStr) + '</strong><span>This week + next 4 weeks</span></div>';
+        html += '<div class="month-weekdays">' + weekdays.map(function(w){ return '<div class="month-weekday">' + w + '</div>'; }).join('') + '</div>';
         html += '<div class="month-grid">';
-        for (var k = 0; k < first.getDay(); k++) html += '<div class="month-cell" style="opacity:0.35;"></div>';
-        for (var day = 1; day <= daysInMonth; day++) {
-          var dm = new Date(today.getFullYear(), today.getMonth(), day);
-          var isTodayM = sameDay(dm, today);
+        for (var idx = 0; idx < totalDays; idx++) {
+          var dm = new Date(gridStart);
+          dm.setDate(gridStart.getDate() + idx);
+          var isTodayM = sameDay(dm, todayStart);
+          var isPast = dm.getTime() < todayStart.getTime();
+          var isAltMonth = dm.getMonth() !== todayStart.getMonth();
+          var showMonthTag = idx === 0 || dm.getDate() === 1;
+          var monthShort = showMonthTag ? dm.toLocaleDateString([], { month: 'short' }) : '';
           var evs = sortDayEvents(events.filter(function(ev){ return eventOccursOnDay(ev, dm); }));
-          html += '<div class="month-cell ' + (isTodayM ? 'today' : '') + '">' +
-            '<span class="month-cell-num">' + day + '</span>' +
+          var cellClasses = 'month-cell' + (isAltMonth ? ' alt-month' : '') + (isPast ? ' past' : '') + (isTodayM ? ' today' : '');
+          html += '<div class="' + cellClasses + '" data-day-key="' + dateKey(dm) + '" role="button" tabindex="0">' +
+            '<div class="month-cell-head">' +
+              '<span class="month-cell-num">' + dm.getDate() + '</span>' +
+              (showMonthTag ? '<span class="month-tag">' + esc(monthShort) + '</span>' : '') +
+            '</div>' +
             '<div class="month-dot-row">' +
               evs.slice(0, 3).map(function(ev){
                 return '<span class="month-pill' + (ev.allDay ? ' all-day-pill' : '') + '" style="background:' + (PROFILE_COLORS[ev.profile] || '#2c6e63') + '">' +
@@ -1425,6 +1777,14 @@
             '</div></div>';
         }
         container.innerHTML = html + '</div>';
+        container.querySelectorAll('[data-day-key]').forEach(function(cell){
+          cell.onclick = function(){
+            var parts = cell.dataset.dayKey.split('-');
+            if (parts.length === 3) {
+              openDayDrawerModal(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+            }
+          };
+        });
       }
       updateScreensaverNext();
     }
@@ -1852,7 +2212,11 @@
     });
 
     document.getElementById('themeToggleBtn').onclick = function(){
-      applyTheme(isNightMode() ? 'light' : 'night');
+      var nextTheme = isNightMode() ? 'light' : 'night';
+      if (config.autoNight) {
+        manualThemeOverride = { period: isWithinNightWindow(new Date()), theme: nextTheme };
+      }
+      applyTheme(nextTheme);
     };
 
     document.getElementById('weatherBadge').onclick = function(){
@@ -2005,11 +2369,40 @@
       postAction('saveNote', { note: serializeNoteForPost(savedNote) });
     };
 
+    document.getElementById('closeEventDetailBtn').onclick = function(){
+      document.getElementById('eventDetailModal').classList.remove('open');
+    };
+    document.getElementById('eventDetailBackBtn').onclick = function(){
+      document.getElementById('eventDetailModal').classList.remove('open');
+      if (lastDayDrawerDate) openDayDrawerModal(lastDayDrawerDate);
+    };
+    document.getElementById('closeDayDrawerBtn').onclick = function(){
+      document.getElementById('dayDrawerModal').classList.remove('open');
+    };
+
+    document.querySelectorAll('.modal-backdrop').forEach(function(backdrop){
+      backdrop.onclick = function(e){
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      };
+    });
+
     var settingsModal = document.getElementById('settingsModal');
+    function syncNightTimesRowState() {
+      var enabled = document.getElementById('cfgAutoNight').checked;
+      var row = document.getElementById('cfgNightTimesRow');
+      if (enabled) row.classList.remove('disabled');
+      else row.classList.add('disabled');
+    }
+    document.getElementById('cfgAutoNight').onchange = syncNightTimesRowState;
     document.getElementById('openSettingsBtn').onclick = function(){
       document.getElementById('cfgUrl').value = config.webAppUrl || '';
       document.getElementById('cfgToken').value = config.apiToken || '';
       document.getElementById('cfgInterval').value = String(config.refreshMinutes == null ? 15 : config.refreshMinutes);
+      document.getElementById('cfgAutoNight').checked = Boolean(config.autoNight);
+      document.getElementById('cfgNightStart').value = config.nightStart || '20:00';
+      document.getElementById('cfgNightEnd').value = config.nightEnd || '06:30';
+      document.getElementById('cfgIdleMinutes').value = String(config.idleMinutes == null ? 0 : config.idleMinutes);
+      syncNightTimesRowState();
       document.getElementById('settingsFeedback').textContent = '';
       settingsModal.classList.add('open');
     };
@@ -2023,10 +2416,17 @@
       config = {
         webAppUrl: document.getElementById('cfgUrl').value.trim(),
         apiToken: document.getElementById('cfgToken').value.trim(),
-        refreshMinutes: Number(document.getElementById('cfgInterval').value)
+        refreshMinutes: Number(document.getElementById('cfgInterval').value),
+        autoNight: Boolean(document.getElementById('cfgAutoNight').checked),
+        nightStart: document.getElementById('cfgNightStart').value || '20:00',
+        nightEnd: document.getElementById('cfgNightEnd').value || '06:30',
+        idleMinutes: Number(document.getElementById('cfgIdleMinutes').value || 0)
       };
       localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
+      manualThemeOverride = null;
+      lastActivityAt = Date.now();
       scheduleAutoRefresh();
+      evaluateAutoNightMode();
     }
     document.getElementById('saveCfgBtn').onclick = function(){
       saveConfigFromInputs();
@@ -2039,36 +2439,74 @@
       await syncFromCloud(true);
     };
     document.getElementById('clearCfgBtn').onclick = function(){
-      config = { webAppUrl: '', apiToken: '', refreshMinutes: 15 };
+      config.webAppUrl = '';
+      config.apiToken = '';
       pendingOps = [];
-      localStorage.removeItem(STORAGE_KEYS.cfg);
+      localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
       localStorage.removeItem(STORAGE_KEYS.pendingOps);
       document.getElementById('cfgUrl').value = '';
       document.getElementById('cfgToken').value = '';
       scheduleAutoRefresh();
       renderSyncRetryBar();
       setSyncStatus('Local Mode', '');
-      document.getElementById('settingsFeedback').textContent = 'Saved credentials cleared.';
+      document.getElementById('settingsFeedback').textContent = 'Saved credentials cleared (display settings kept).';
     };
 
     var screensaver = document.getElementById('screensaver');
-    document.getElementById('openScreensaverBtn').onclick = function(){
+    function requestScreenWakeLock() {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function(sentinel){
+          wakeLockSentinel = sentinel;
+        }).catch(function(){});
+      }
+    }
+    function releaseScreenWakeLock() {
+      if (wakeLockSentinel && wakeLockSentinel.release) {
+        wakeLockSentinel.release().catch(function(){});
+        wakeLockSentinel = null;
+      }
+    }
+    function openScreensaver() {
       updateClock();
       renderWeather();
       updateScreensaverNext();
       applyScreensaverGradient();
       screensaver.classList.add('open');
+      requestScreenWakeLock();
       if (ssTimer) clearInterval(ssTimer);
       ssTimer = setInterval(function(){
         ssIdx = ssIdx + 1;
         applyScreensaverGradient();
       }, 15000);
-    };
-    screensaver.onclick = function(){
+    }
+    function closeScreensaver() {
       screensaver.classList.remove('open');
+      releaseScreenWakeLock();
+      lastActivityAt = Date.now();
       if (ssTimer) clearInterval(ssTimer);
       ssTimer = null;
-    };
+    }
+    document.getElementById('openScreensaverBtn').onclick = openScreensaver;
+    screensaver.onclick = closeScreensaver;
+
+    function markUserActivity() {
+      lastActivityAt = Date.now();
+    }
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function(evtName){
+      window.addEventListener(evtName, markUserActivity, { passive: true });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        if (screensaver.classList.contains('open')) {
+          closeScreensaver();
+          return;
+        }
+        document.querySelectorAll('.modal-backdrop.open').forEach(function(m){
+          m.classList.remove('open');
+        });
+      }
+    });
 
     window.addEventListener('online', function(){
       if (pendingOps.length && config.webAppUrl && config.apiToken) {
@@ -2083,12 +2521,14 @@
       if (!document.hidden) {
         updateClock();
         fetchWeather(false);
+        if (screensaver.classList.contains('open')) requestScreenWakeLock();
         if (config.webAppUrl && config.apiToken) syncFromCloud(false);
       }
     });
 
     /* ==================== INIT ==================== */
     applyTheme(isNightMode() ? 'night' : 'light');
+    evaluateAutoNightMode();
     renderWeather();
     fetchWeather(false);
     weatherTimer = setInterval(function(){ fetchWeather(true); }, WEATHER_REFRESH_MS);
