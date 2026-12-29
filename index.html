@@ -330,6 +330,12 @@
       font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px;
       display: flex; align-items: center; gap: 8px;
     }
+    .month-range-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding: 0 2px;
+      font-size: 0.84rem; color: var(--muted);
+    }
+    .month-range-bar strong { color: var(--text); font-size: 0.92rem; }
     .month-weekdays {
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
     }
@@ -342,8 +348,16 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 10px; min-height: 94px; padding: 6px; font-size: 0.78rem;
     }
-    .month-cell.today { border: 2px solid var(--accent); background: var(--today-bg); }
+    .month-cell.alt-month { background: var(--surface-soft); }
+    .month-cell.past { opacity: 0.65; }
+    .month-cell.today { border: 2px solid var(--accent); background: var(--today-bg); opacity: 1; }
+    .month-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .month-cell-num { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .month-tag {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--accent-text); background: var(--accent-soft);
+      padding: 1px 5px; border-radius: 999px; white-space: nowrap;
+    }
     .month-cell.today .month-cell-num {
       background: var(--accent); color: #fff; min-width: 22px; height: 22px;
       border-radius: 999px; padding: 0 5px; font-size: 0.74rem;
@@ -547,6 +561,8 @@
       .week-grid { grid-template-columns: 1fr; }
       .day-col { min-height: auto; }
       .month-cell { min-height: 64px; padding: 4px; }
+      .month-cell-head { flex-wrap: wrap; gap: 2px; }
+      .month-tag { font-size: 0.56rem; padding: 1px 4px; }
       .topbar { padding: 10px 12px; gap: 8px; }
       .clock { font-size: 1.32rem; }
       .date-label { font-size: 0.8rem; }
@@ -1404,18 +1420,34 @@
             }).join('') + '</div>'
           : '<div class="card">No upcoming events.</div>';
       } else {
-        var first = new Date(today.getFullYear(), today.getMonth(), 1);
-        var daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+        var todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        var gridStart = new Date(todayStart);
+        gridStart.setDate(todayStart.getDate() - todayStart.getDay());
+        var totalDays = 35; // This week + next 4 weeks
+        var gridEnd = new Date(gridStart);
+        gridEnd.setDate(gridStart.getDate() + totalDays - 1);
+        var crossYear = gridStart.getFullYear() !== gridEnd.getFullYear();
+        var rangeStartStr = gridStart.toLocaleDateString([], crossYear ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+        var rangeEndStr = gridEnd.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
         var weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        html = '<div class="month-weekdays">' + weekdays.map(function(w){ return '<div class="month-weekday">' + w + '</div>'; }).join('') + '</div>';
+        html = '<div class="month-range-bar"><strong>' + esc(rangeStartStr + ' – ' + rangeEndStr) + '</strong><span>This week + next 4 weeks</span></div>';
+        html += '<div class="month-weekdays">' + weekdays.map(function(w){ return '<div class="month-weekday">' + w + '</div>'; }).join('') + '</div>';
         html += '<div class="month-grid">';
-        for (var k = 0; k < first.getDay(); k++) html += '<div class="month-cell" style="opacity:0.35;"></div>';
-        for (var day = 1; day <= daysInMonth; day++) {
-          var dm = new Date(today.getFullYear(), today.getMonth(), day);
-          var isTodayM = sameDay(dm, today);
+        for (var idx = 0; idx < totalDays; idx++) {
+          var dm = new Date(gridStart);
+          dm.setDate(gridStart.getDate() + idx);
+          var isTodayM = sameDay(dm, todayStart);
+          var isPast = dm.getTime() < todayStart.getTime();
+          var isAltMonth = dm.getMonth() !== todayStart.getMonth();
+          var showMonthTag = idx === 0 || dm.getDate() === 1;
+          var monthShort = showMonthTag ? dm.toLocaleDateString([], { month: 'short' }) : '';
           var evs = sortDayEvents(events.filter(function(ev){ return eventOccursOnDay(ev, dm); }));
-          html += '<div class="month-cell ' + (isTodayM ? 'today' : '') + '">' +
-            '<span class="month-cell-num">' + day + '</span>' +
+          var cellClasses = 'month-cell' + (isAltMonth ? ' alt-month' : '') + (isPast ? ' past' : '') + (isTodayM ? ' today' : '');
+          html += '<div class="' + cellClasses + '">' +
+            '<div class="month-cell-head">' +
+              '<span class="month-cell-num">' + dm.getDate() + '</span>' +
+              (showMonthTag ? '<span class="month-tag">' + esc(monthShort) + '</span>' : '') +
+            '</div>' +
             '<div class="month-dot-row">' +
               evs.slice(0, 3).map(function(ev){
                 return '<span class="month-pill' + (ev.allDay ? ' all-day-pill' : '') + '" style="background:' + (PROFILE_COLORS[ev.profile] || '#2c6e63') + '">' +
