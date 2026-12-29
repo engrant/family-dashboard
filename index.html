@@ -1289,6 +1289,7 @@
             <option value="morning">Morning</option>
             <option value="afterschool">Afterschool</option>
             <option value="evening">Evening</option>
+            <option value="anytime">Anytime</option>
           </select>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -1327,6 +1328,7 @@
             <option value="daily">Every Day</option>
             <option value="weekdays">Weekdays (Mon–Fri)</option>
             <option value="weekends">Weekends (Sat–Sun)</option>
+            <option value="fri_noon_sun_eve">Fri Noon – Sun Evening</option>
             <option value="days">Specific Days of Week</option>
             <option value="every_n">Every X Days</option>
           </select>
@@ -1785,11 +1787,11 @@
         },
         {
           id: 'c-lunch-d', title: "Pick next week's school lunches", assignee: 'Daughter', done: false, stars: 1,
-          meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         },
         {
           id: 'c-lunch-s', title: "Pick next week's school lunches", assignee: 'Son', done: false, stars: 1,
-          meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         }
       ],
       packingLists: [
@@ -3031,10 +3033,23 @@
     }
 
     function formatTimeOfDayLabel(key) {
+      if (key === 'anytime') return 'Anytime';
       for (var i = 0; i < CHORE_TODS.length; i++) {
         if (CHORE_TODS[i].key === key) return CHORE_TODS[i].label;
       }
       return 'Morning';
+    }
+
+    function getWeekendWindowFridayKey(dateObj) {
+      var d = dateObj || new Date();
+      var dow = d.getDay();
+      var offset = 0;
+      if (dow === 5) offset = 0;
+      else if (dow === 6) offset = -1;
+      else if (dow === 0) offset = -2;
+      else return '';
+      var fri = new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+      return dateKey(fri);
     }
 
     function inferLegacyTimeOfDay(title) {
@@ -3136,7 +3151,7 @@
       var rotMode = rawMeta.rotationMode || 'fixed';
       var rotOrder = Array.isArray(rawMeta.rotationOrder) ? rawMeta.rotationOrder.filter(Boolean) : [];
       var tod = rawMeta.timeOfDay;
-      if (tod !== 'morning' && tod !== 'afterschool' && tod !== 'evening') {
+      if (tod !== 'morning' && tod !== 'afterschool' && tod !== 'evening' && tod !== 'anytime') {
         tod = inferLegacyTimeOfDay(c.title);
       }
       return {
@@ -3215,6 +3230,10 @@
       var dow = d.getDay();
       if (m.frequency === 'weekdays') return dow >= 1 && dow <= 5;
       if (m.frequency === 'weekends') return dow === 0 || dow === 6;
+      if (m.frequency === 'fri_noon_sun_eve') {
+        if (dow === 5) return d.getHours() >= 12;
+        return dow === 6 || dow === 0;
+      }
       if (m.frequency === 'days') {
         return (m.daysOfWeek || []).length ? m.daysOfWeek.indexOf(dow) !== -1 : true;
       }
@@ -3236,6 +3255,7 @@
       }
       if (m.frequency === 'weekdays') return 'Weekdays';
       if (m.frequency === 'weekends') return 'Weekends';
+      if (m.frequency === 'fri_noon_sun_eve') return 'Fri Noon – Sun Eve';
       if (m.frequency === 'days') {
         var names = (m.daysOfWeek || []).slice().sort().map(function(i){ return DOW_SHORT[i]; });
         return names.length ? names.join(', ') : 'Weekly';
@@ -3254,16 +3274,21 @@
 
     function rolloverChoresIfNeeded(syncToCloud) {
       state.chores = (state.chores || []).map(normalizeChore);
-      var todayStr = dateKey(new Date());
+      var now = new Date();
+      var todayStr = dateKey(now);
+      var winFri = getWeekendWindowFridayKey(now);
       var changed = [];
       state.chores.forEach(function(c){
         if (c.meta.kind === 'recurring' && c.done && c.meta.completedDate && c.meta.completedDate < todayStr) {
+          if (c.meta.frequency === 'fri_noon_sun_eve' && winFri && c.meta.completedDate >= winFri) {
+            return;
+          }
           c.done = false;
           c.meta.completedDate = '';
           if (c.meta.rotationMode === 'occurrence' && c.meta.rotationOrder.length > 1) {
             c.meta.rotationIndex = (c.meta.rotationIndex + 1) % c.meta.rotationOrder.length;
           }
-          c.assignee = getChoreAssignee(c, new Date());
+          c.assignee = getChoreAssignee(c, now);
           changed.push(c);
         }
       });
@@ -3399,7 +3424,7 @@
 
       var curTod = getCurrentTimeOfDayKey();
       var listEl = document.getElementById('choresList');
-      listEl.innerHTML = CHORE_TODS.map(function(tod){
+      var sectionsHtml = CHORE_TODS.map(function(tod){
         var bucket = visibleChores.filter(function(c){ return (c.meta && c.meta.timeOfDay || 'morning') === tod.key; });
         var bDone = bucket.filter(function(c){ return c.done; }).length;
         var isNow = tod.key === curTod;
@@ -3413,6 +3438,19 @@
             : '<div class="chore-tod-empty">No ' + esc(tod.label.toLowerCase()) + ' chores' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + '.</div>') +
         '</div>';
       }).join('');
+
+      var anytimeBucket = visibleChores.filter(function(c){ return c.meta && c.meta.timeOfDay === 'anytime'; });
+      if (anytimeBucket.length) {
+        var anyDone = anytimeBucket.filter(function(c){ return c.done; }).length;
+        sectionsHtml += '<div class="chore-tod-section">' +
+          '<div class="chore-tod-header">' +
+            '<span class="chore-tod-title">✨ Anytime Today</span>' +
+            '<span class="chore-tod-count">' + anyDone + '/' + anytimeBucket.length + ' done</span>' +
+          '</div>' +
+          anytimeBucket.map(function(c){ return renderChoreDueRowHtml(c, today); }).join('') +
+        '</div>';
+      }
+      listEl.innerHTML = sectionsHtml;
 
       // Right column: Schedule & One-Time Panel
       var recurringChores = allChores.filter(function(c){ return c.meta.kind === 'recurring'; });
@@ -3442,7 +3480,7 @@
       }).join('') : '<div style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">No recurring chores configured yet.</div>';
 
       if (!hasLunchDecisionChore) {
-        panelHtml += '<div style="margin:8px 0 12px 0;"><button class="btn sm" type="button" id="addWeeklyLunchChoresBtn">+ Add Sunday "Pick Next Week\'s Lunches" Chores</button></div>';
+        panelHtml += '<div style="margin:8px 0 12px 0;"><button class="btn sm" type="button" id="addWeeklyLunchChoresBtn">+ Add "Pick Next Week\'s Lunches" Chores (Fri Noon–Sun)</button></div>';
       }
 
       panelHtml += '<div class="schedule-section-title"><span>One-Time Chores (' + oneTimeChores.length + ')</span></div>';
@@ -3478,14 +3516,14 @@
               assignee: kid,
               done: false,
               stars: 1,
-              meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: todayStr, rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+              meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: todayStr, rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
             });
             state.chores.push(c);
             postAction('saveChore', { chore: serializeChoreForPost(c) });
           });
           saveState();
           renderChores();
-          showToast('Added Sunday lunch-decision chores for both kids');
+          showToast('Added Fri Noon–Sun Eve lunch-decision chores for both kids');
         };
       }
 
