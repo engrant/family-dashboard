@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-dashboard-v2';
+const CACHE_NAME = 'family-dashboard-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -30,7 +30,17 @@ function shouldBypass(request) {
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(
+        APP_SHELL.map(asset =>
+          fetch(asset, { cache: 'reload' })
+            .then(resp => {
+              if (resp && resp.ok) return cache.put(asset, resp);
+            })
+            .catch(() => {})
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -56,10 +66,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for HTML so updates deploy quickly, cache fallback when offline
+  // Network-first with no-cache for HTML so GitHub Pages deploys appear immediately on iOS/iPadOS
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetch(request)
+      fetch(request.url, { cache: 'no-cache' })
         .then(response => {
           if (response && response.ok) {
             const clone = response.clone();
