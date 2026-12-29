@@ -15,6 +15,11 @@ const CONFIG = {
   DAUGHTER_KEYWORDS: ['daughter'],
   SON_KEYWORDS: ['son'],
 
+  // Optional: paste your school's Nutrislice menu webpage URL inside Apps Script ONLY
+  // (e.g. 'https://YOUR_DISTRICT.nutrislice.com/menu/YOUR_SCHOOL/lunch')
+  // Leave blank to configure it from the dashboard Settings modal instead.
+  NUTRISLICE_MENU_URL: '',
+
   // Calendar sync window
   DAYS_BACK: 15,
   DAYS_AHEAD: 65,
@@ -28,7 +33,10 @@ const SHEET_SCHEMA = {
   Packing:      ['id', 'listName', 'item', 'packed', 'metaJson', 'updatedAt'],
   PackingLists: ['id', 'name', 'linkType', 'metaJson', 'updatedAt'],
   Groceries:    ['id', 'category', 'item', 'checked', 'updatedAt'],
-  Meals:        ['day', 'meal', 'notes', 'updatedAt'],
+  Meals:        ['day', 'meal', 'notes', 'metaJson', 'updatedAt'],
+  Recipes:      ['id', 'title', 'url', 'ingredientsJson', 'notes', 'favorite', 'updatedAt'],
+  SchoolMenus:  ['date', 'main', 'sides', 'noSchool', 'source', 'updatedAt'],
+  LunchChoices: ['date', 'daughter', 'son', 'daughterPacked', 'sonPacked', 'updatedAt'],
   Notes:        ['id', 'title', 'body', 'color', 'pinned', 'itemsJson', 'updatedAt'],
   EventMeta:    ['eventKey', 'driver', 'kidTag', 'notes', 'updatedAt']
 };
@@ -43,13 +51,26 @@ function setupSheets() {
   if (mealsSheet && mealsSheet.getLastRow() === 1) {
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     const now = new Date().toISOString();
-    mealsSheet.getRange(2, 1, days.length, 4).setValues(days.map(d => [d, '', '', now]));
+    mealsSheet.getRange(2, 1, days.length, 5).setValues(days.map(d => [d, '', '', '{}', now]));
   }
 }
 
 // ==================== API ENDPOINTS ====================
 function doGet(e) {
   if (!isAuthorized_(e)) return jsonResponse_({ error: 'Unauthorized' });
+
+  // Opportunistically refresh Nutrislice menu at most once every 6 hours if configured in CONFIG
+  if (CONFIG.NUTRISLICE_MENU_URL && !String(CONFIG.NUTRISLICE_MENU_URL).includes('YOUR_')) {
+    try {
+      const cache = CacheService.getScriptCache();
+      if (!cache.get('nutrislice_synced_v1')) {
+        fetchNutrisliceForDates_(CONFIG.NUTRISLICE_MENU_URL, null, new Date().toISOString());
+        cache.put('nutrislice_synced_v1', '1', 21600);
+      }
+    } catch (err) {
+      // Never block dashboard sync if school menu host is temporarily unreachable
+    }
+  }
 
   const eventMetaRows = readTab_('EventMeta');
   const eventMetaMap = {};
@@ -86,7 +107,32 @@ function doGet(e) {
       meta: safeParseJson_(l.metaJson, {})
     })),
     groceries: readTab_('Groceries'),
-    meals: readTab_('Meals'),
+    meals: readTab_('Meals').map(m => ({
+      ...m,
+      day: normalizeDateOrDayKey_(m.day),
+      meta: safeParseJson_(m.metaJson, {})
+    })),
+    recipes: readTab_('Recipes').map(r => ({
+      ...r,
+      ingredients: safeParseJson_(r.ingredientsJson, []),
+      favorite: isTruthy_(r.favorite)
+    })),
+    schoolMenus: readTab_('SchoolMenus').map(sm => ({
+      date: formatSheetDateKey_(sm.date),
+      main: String(sm.main || ''),
+      sides: String(sm.sides || ''),
+      noSchool: isTruthy_(sm.noSchool),
+      source: String(sm.source || ''),
+      updatedAt: sm.updatedAt || ''
+    })).filter(sm => Boolean(sm.date)),
+    lunchChoices: readTab_('LunchChoices').map(lc => ({
+      date: formatSheetDateKey_(lc.date),
+      daughter: String(lc.daughter || ''),
+      son: String(lc.son || ''),
+      daughterPacked: isTruthy_(lc.daughterPacked),
+      sonPacked: isTruthy_(lc.sonPacked),
+      updatedAt: lc.updatedAt || ''
+    })).filter(lc => Boolean(lc.date)),
     notes: readTab_('Notes').map(n => ({
       ...n,
       items: safeParseJson_(n.itemsJson, [])
@@ -111,6 +157,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const now = new Date().toISOString();
+    let extra = {};
     switch (body.action) {
       case 'toggleChore': {
         ensureTab_('Chores', SHEET_SCHEMA.Chores);
@@ -182,11 +229,25 @@ function doPost(e) {
         deleteRowById_(body.tab, body.id);
         break;
       case 'saveMeal':
-        updateRowByKey_('Meals', 'day', body.day, {
-          meal: body.meal || '',
-          notes: body.notes || '',
-          updatedAt: now
-        });
+        upsertMeal_(body, now);
+        break;
+      case 'saveRecipe':
+        upsertRecipe_(body.recipe || body, now);
+        break;
+      case 'saveSchoolMenuBatch':
+        upsertSchoolMenuBatch_(body.menus || [], now);
+        break;
+      case 'fetchNutrisliceMenu': {
+        const targetUrl = String(body.menuUrl || CONFIG.NUTRISLICE_MENU_URL || '').trim();
+        if (!targetUrl || targetUrl.includes('YOUR_')) {
+          return jsonResponse_({ error: 'No Nutrislice menu URL configured.' });
+        }
+        const fetched = fetchNutrisliceForDates_(targetUrl, body.dates || null, now);
+        extra.menus = fetched;
+        break;
+      }
+      case 'saveLunchChoice':
+        upsertLunchChoice_(body, now);
         break;
       case 'saveNote':
         upsertNote_(body.note, now);
@@ -197,7 +258,7 @@ function doPost(e) {
       default:
         return jsonResponse_({ error: 'Unknown action: ' + body.action });
     }
-    return jsonResponse_({ ok: true, updatedAt: now });
+    return jsonResponse_({ ok: true, updatedAt: now, ...extra });
   } finally {
     lock.releaseLock();
   }
@@ -270,6 +331,143 @@ function detectKidTag_(ev) {
   return '';
 }
 
+// ==================== NUTRISLICE MENU IMPORT ====================
+function parseNutrisliceUrl_(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  // Standard web URL: https://{district}.nutrislice.com/menu/{school}/{menuType}[/{date}]
+  let m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/menu\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
+  if (m && m[2].toLowerCase() !== 'api') {
+    return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
+  }
+  // Direct API URL: https://{district}.api.nutrislice.com/menu/api/weeks/school/{school}/menu-type/{menuType}/...
+  m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
+  if (m) {
+    return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
+  }
+  return null;
+}
+
+function fetchNutrisliceForDates_(menuUrl, datesArg, now) {
+  const parsedUrl = parseNutrisliceUrl_(menuUrl);
+  if (!parsedUrl) {
+    throw new Error('Could not parse Nutrislice URL. Use format https://DISTRICT.nutrislice.com/menu/SCHOOL/MENU-TYPE');
+  }
+
+  let anchorDates = [];
+  if (Array.isArray(datesArg) && datesArg.length) {
+    anchorDates = datesArg.map(d => String(d).trim()).filter(Boolean);
+  } else {
+    const today = new Date();
+    const tz = Session.getScriptTimeZone() || 'America/New_York';
+    for (let w = 0; w < 3; w++) {
+      const d = new Date(today.getTime() + w * 7 * 86400000);
+      anchorDates.push(Utilities.formatDate(d, tz, 'yyyy-MM-dd'));
+    }
+  }
+
+  const byDate = {};
+  anchorDates.forEach(dateStr => {
+    const parts = dateStr.split('-');
+    if (parts.length !== 3) return;
+    const apiUrl = 'https://' + parsedUrl.district + '.api.nutrislice.com/menu/api/weeks/school/' +
+      encodeURIComponent(parsedUrl.school) + '/menu-type/' + encodeURIComponent(parsedUrl.menuType) +
+      '/' + parts[0] + '/' + parts[1] + '/' + parts[2] + '/?format=json';
+    const resp = UrlFetchApp.fetch(apiUrl, {
+      muteHttpExceptions: true,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (resp.getResponseCode() !== 200) return;
+    const json = safeParseJson_(resp.getContentText(), null);
+    if (!json || !Array.isArray(json.days)) return;
+    parseNutrisliceWeekJson_(json).forEach(entry => {
+      byDate[entry.date] = entry;
+    });
+  });
+
+  const menus = Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
+  if (menus.length) {
+    upsertSchoolMenuBatch_(menus, now);
+  }
+  return menus;
+}
+
+function isNutrisliceNoise_(name, section) {
+  const n = String(name || '').toLowerCase();
+  const s = String(section || '').toLowerCase();
+  if (/milk|condiment|beverage|drink/.test(s)) return true;
+  if (/^(1%|2%|fat free|low fat|skim|chocolate|strawberry|white)?\s*milk\b/.test(n)) return true;
+  if (/\b(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|jelly|jam|butter|margarine|sour cream|taco sauce|salsa packet|margarine)\b/.test(n)) return true;
+  return false;
+}
+
+function parseNutrisliceWeekJson_(json) {
+  const out = [];
+  (json.days || []).forEach(day => {
+    if (!day || !day.date) return;
+    const items = Array.isArray(day.menu_items) ? day.menu_items : [];
+    if (!items.length) return;
+
+    let currentSection = '';
+    let holidayText = '';
+    const entrees = [];
+    const sides = [];
+    const fallbackFoods = [];
+
+    items.forEach(item => {
+      if (!item) return;
+      if (item.is_section_title) {
+        currentSection = String(item.text || '').trim();
+        return;
+      }
+      if (item.is_holiday) {
+        holidayText = String(item.text || 'No School').trim();
+        return;
+      }
+      if (!item.food && item.text) {
+        const txt = String(item.text).trim();
+        if (/no school|holiday|break|workday|closed|teacher/i.test(txt)) {
+          holidayText = holidayText || txt;
+        }
+        return;
+      }
+      if (!item.food || !item.food.name) return;
+      const name = String(item.food.name).trim();
+      const cat = String(item.food.food_category || '').toLowerCase();
+      if (!name || isNutrisliceNoise_(name, currentSection)) return;
+      if (cat === 'milk' || cat === 'beverage' || cat === 'condiment') return;
+
+      if (fallbackFoods.indexOf(name) === -1) fallbackFoods.push(name);
+
+      const isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(currentSection.toLowerCase());
+      const isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(currentSection.toLowerCase());
+
+      if (isEntreeCat && !isSideCat) {
+        if (entrees.indexOf(name) === -1) entrees.push(name);
+      } else if (isSideCat) {
+        if (sides.indexOf(name) === -1) sides.push(name);
+      }
+    });
+
+    if (holidayText && !entrees.length && !fallbackFoods.length) {
+      out.push({ date: String(day.date), main: holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+      return;
+    }
+
+    const pickedEntrees = entrees.length ? entrees.slice(0, 4) : fallbackFoods.slice(0, 3);
+    const pickedSides = sides.filter(s => pickedEntrees.indexOf(s) === -1).slice(0, 4);
+    if (!pickedEntrees.length && !pickedSides.length) return;
+
+    out.push({
+      date: String(day.date),
+      main: pickedEntrees.join(' / '),
+      sides: pickedSides.join(', '),
+      noSchool: false,
+      source: 'nutrislice'
+    });
+  });
+  return out;
+}
+
 // ==================== SHEET HELPERS ====================
 function ensureTab_(tabName, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -320,8 +518,9 @@ function updateRowByKey_(tabName, keyCol, keyVal, updates) {
   const headers = data[0];
   const keyIdx = headers.indexOf(keyCol);
   if (keyIdx === -1) return false;
+  const target = normalizeDateOrDayKey_(keyVal);
   for (let r = 1; r < data.length; r++) {
-    if (String(data[r][keyIdx]) === String(keyVal)) {
+    if (normalizeDateOrDayKey_(data[r][keyIdx]) === target) {
       Object.entries(updates).forEach(([col, val]) => {
         const cIdx = headers.indexOf(col);
         if (cIdx !== -1) sheet.getRange(r + 1, cIdx + 1).setValue(val);
@@ -333,7 +532,7 @@ function updateRowByKey_(tabName, keyCol, keyVal, updates) {
 }
 
 function deleteRowById_(tabName, id) {
-  const allowedTabs = ['Chores', 'Packing', 'PackingLists', 'Groceries', 'Notes'];
+  const allowedTabs = ['Chores', 'Packing', 'PackingLists', 'Groceries', 'Recipes', 'Notes'];
   if (!allowedTabs.includes(tabName)) return;
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(tabName);
   if (!sheet || sheet.getLastRow() < 2) return;
@@ -452,6 +651,71 @@ function deletePackingListAndItems_(id, listName) {
   }
 }
 
+function upsertMeal_(body, now) {
+  ensureTab_('Meals', SHEET_SCHEMA.Meals);
+  const key = normalizeDateOrDayKey_(body.day);
+  if (!key) return;
+  const updates = {
+    meal: body.meal || '',
+    notes: body.notes || '',
+    metaJson: JSON.stringify(body.meta || {}),
+    updatedAt: now
+  };
+  if (!updateRowByKey_('Meals', 'day', key, updates)) {
+    appendRow_('Meals', { day: "'" + key, ...updates });
+  }
+}
+
+function upsertRecipe_(recipe, now) {
+  ensureTab_('Recipes', SHEET_SCHEMA.Recipes);
+  const updates = {
+    title: recipe.title || 'Recipe',
+    url: recipe.url || '',
+    ingredientsJson: JSON.stringify(recipe.ingredients || []),
+    notes: recipe.notes || '',
+    favorite: Boolean(recipe.favorite),
+    updatedAt: now
+  };
+  if (!recipe.id || !updateRowById_('Recipes', recipe.id, updates)) {
+    appendRow_('Recipes', { id: recipe.id || Utilities.getUuid(), ...updates });
+  }
+}
+
+function upsertSchoolMenuBatch_(menus, now) {
+  if (!Array.isArray(menus) || !menus.length) return;
+  ensureTab_('SchoolMenus', SHEET_SCHEMA.SchoolMenus);
+  menus.forEach(item => {
+    const dateKey = formatSheetDateKey_(item.date);
+    if (!dateKey) return;
+    const updates = {
+      main: String(item.main || '').trim(),
+      sides: String(item.sides || '').trim(),
+      noSchool: Boolean(item.noSchool),
+      source: String(item.source || 'manual'),
+      updatedAt: now
+    };
+    if (!updateRowByKey_('SchoolMenus', 'date', dateKey, updates)) {
+      appendRow_('SchoolMenus', { date: "'" + dateKey, ...updates });
+    }
+  });
+}
+
+function upsertLunchChoice_(body, now) {
+  ensureTab_('LunchChoices', SHEET_SCHEMA.LunchChoices);
+  const dateKey = formatSheetDateKey_(body.date);
+  if (!dateKey) return;
+  const updates = {
+    daughter: String(body.daughter || '').trim(),
+    son: String(body.son || '').trim(),
+    daughterPacked: Boolean(body.daughterPacked),
+    sonPacked: Boolean(body.sonPacked),
+    updatedAt: now
+  };
+  if (!updateRowByKey_('LunchChoices', 'date', dateKey, updates)) {
+    appendRow_('LunchChoices', { date: "'" + dateKey, ...updates });
+  }
+}
+
 function upsertNote_(note, now) {
   ensureTab_('Notes', SHEET_SCHEMA.Notes);
   const updates = {
@@ -493,6 +757,27 @@ function upsertEventMeta_(body, now) {
   if (!updateRowByKey_('EventMeta', 'eventKey', eventKey, updates)) {
     appendRow_('EventMeta', { eventKey: eventKey, ...updates });
   }
+}
+
+function formatSheetDateKey_(val) {
+  if (!val) return '';
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    const tz = Session.getScriptTimeZone() || 'America/New_York';
+    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
+  }
+  const s = String(val).trim().replace(/^'/, '');
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : '';
+}
+
+function normalizeDateOrDayKey_(val) {
+  const d = formatSheetDateKey_(val);
+  if (d) return d;
+  return String(val || '').trim().replace(/^'/, '');
+}
+
+function isTruthy_(val) {
+  return val === true || val === 'true' || val === 'TRUE' || val === 1 || val === '1';
 }
 
 function isAuthorized_(e) {

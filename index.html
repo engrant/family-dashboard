@@ -769,6 +769,197 @@
     .driver-custom-row.open { display: flex; }
     .driver-custom-row input { flex: 1; }
 
+    /* Batch 5: Time-of-Day Chores */
+    .chore-tod-section {
+      margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-soft); padding: 10px 12px;
+    }
+    .chore-tod-section:last-child { margin-bottom: 0; }
+    .chore-tod-section.current-tod {
+      border-color: var(--accent); background: var(--today-bg);
+    }
+    .chore-tod-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .chore-tod-title {
+      font-size: 0.86rem; font-weight: 800; color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chore-tod-now {
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--accent); color: #fff; padding: 1px 6px; border-radius: 999px;
+    }
+    .chore-tod-count { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .chore-pill.auto-lunch {
+      background: rgba(142, 92, 230, 0.14); color: var(--daughter); border-color: rgba(142, 92, 230, 0.28);
+    }
+    .chore-pill.lunch-task {
+      background: var(--accent-soft); color: var(--accent-text); border-color: transparent;
+    }
+    .chore-tod-empty { font-size: 0.8rem; color: var(--muted); padding: 4px 2px; }
+
+    /* Batch 5: Full-Width Meals, School Lunch, Recipe Box & Groceries Below */
+    .meals-stack { display: flex; flex-direction: column; gap: 16px; }
+    .meals-toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .meals-week-range { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .meals-toolbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meal-day-card {
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface-soft); padding: 12px 14px; margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .meal-day-card:last-child { margin-bottom: 0; }
+    .meal-day-card.today-meal {
+      border: 2px solid var(--accent); background: var(--today-bg);
+    }
+    .meal-day-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .meal-day-title {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.96rem; font-weight: 800; color: var(--text);
+    }
+    .meal-day-date { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .meal-day-cols {
+      display: grid; grid-template-columns: minmax(150px, 0.85fr) minmax(280px, 1.5fr) minmax(320px, 1.85fr);
+      gap: 12px; align-items: start;
+    }
+    .meal-slot {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+      min-width: 0;
+    }
+    .meal-slot-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .school-menu-strip {
+      font-size: 0.78rem; line-height: 1.35; padding: 6px 8px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .school-menu-strip.no-school {
+      background: var(--surface-soft); color: var(--muted); font-style: italic;
+    }
+    .school-menu-sides { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+    .kid-lunch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.82rem;
+    }
+    .kid-lunch-name {
+      display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--text);
+      white-space: nowrap;
+    }
+    .lunch-seg {
+      display: inline-flex; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px; gap: 2px;
+    }
+    .lunch-seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .lunch-seg-btn.active-school { background: var(--accent); color: #fff; }
+    .lunch-seg-btn.active-bring { background: var(--son); color: #fff; }
+    .lunch-pack-hint { font-size: 0.7rem; color: var(--muted); }
+    .parent-lunch-input { font-size: 0.82rem; padding: 6px 8px; }
+
+    .dinner-main-row { display: flex; gap: 6px; align-items: center; }
+    .dinner-main-row input { flex: 1; min-width: 0; font-weight: 600; }
+    .dinner-controls-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .dinner-controls-row select { padding: 5px 8px; font-size: 0.78rem; }
+    .dinner-quick-chips { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .quick-meal-chip {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted);
+      padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .quick-meal-chip:hover { border-color: var(--accent); color: var(--accent-text); }
+    .dinner-recipe-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 0.76rem; color: var(--muted);
+    }
+    .recipe-link-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent-text); text-decoration: none;
+      max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .recipe-link-pill:hover { text-decoration: underline; }
+
+    /* Recipe Box */
+    .recipes-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .recipes-search-wrap { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .recipes-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 10px;
+    }
+    .recipe-card {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .recipe-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+    }
+    .recipe-card-title { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .recipe-star-btn {
+      border: none; background: transparent; cursor: pointer; font-size: 1rem;
+      line-height: 1; padding: 0 2px; color: var(--muted);
+    }
+    .recipe-star-btn.starred { color: #d99b1e; }
+    .recipe-ing-preview {
+      font-size: 0.76rem; color: var(--muted); line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .recipe-card-actions {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: auto; padding-top: 4px;
+    }
+
+    /* Full-width multi-column Grocery List below Meal Planner */
+    .groceries-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px; margin-bottom: 12px;
+    }
+    .groceries-grid .list-group {
+      margin-bottom: 0; background: var(--surface-soft);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    }
+
+    /* Wide modals & Pantry Check / Lunch Picker */
+    .modal.wide { max-width: 720px; }
+    .lunch-picker-day {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft);
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .lunch-picker-day:last-child { margin-bottom: 0; }
+    .lunch-picker-day-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .lunch-picker-kids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .lunch-picker-kid-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .pantry-row {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center;
+      padding: 7px 8px; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+    }
+    .pantry-row:last-child { border-bottom: none; }
+    .pantry-dup-tag {
+      font-size: 0.7rem; font-weight: 700; color: var(--muted);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 999px; margin-left: 6px;
+    }
+    .school-menu-edit-row {
+      display: grid; grid-template-columns: 92px 1fr 1fr auto; gap: 6px; align-items: center;
+      margin-bottom: 6px;
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
       .next-up-later { border-left: none; padding-left: 0; width: 100%; border-top: 1px solid var(--border); padding-top: 10px; }
@@ -778,6 +969,9 @@
       .two-col, .chores-layout { grid-template-columns: 1fr; }
       .meal-row { grid-template-columns: 1fr; }
       .meal-actions { justify-content: flex-end; }
+      .meal-day-cols { grid-template-columns: 1fr; }
+      .lunch-picker-kids { grid-template-columns: 1fr; }
+      .school-menu-edit-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .week-grid { grid-template-columns: 1fr; }
@@ -804,6 +998,7 @@
       .sync-retry-bar, .update-banner { padding: 8px 12px; }
       .list-row.chore-due-row { flex-direction: column; align-items: stretch; gap: 7px; }
       .list-row.chore-due-row .chore-row-actions { justify-content: flex-start; padding-left: 28px; }
+      .groceries-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -929,14 +1124,42 @@
     </section>
 
     <section id="view-meals" class="view">
-      <div class="two-col">
+      <div class="meals-stack">
         <div class="card">
           <div class="toolbar">
-            <h2 style="margin:0;">Weekly Dinner Planner</h2>
-            <button class="btn sm" id="clearMealsBtn" type="button">Clear Week</button>
+            <div class="meals-toolbar-left">
+              <h2 style="margin:0;">Weekly Meal Planner</h2>
+              <div class="segmented" role="group" aria-label="Meal planner week">
+                <button type="button" class="active" id="mealsWeekThisBtn" data-meals-week="0">This Week</button>
+                <button type="button" id="mealsWeekNextBtn" data-meals-week="1">Next Week</button>
+              </div>
+              <span class="meals-week-range" id="mealsWeekRangeLabel"></span>
+            </div>
+            <div class="meals-toolbar-right">
+              <button class="btn sm" id="openSchoolMenuBtn" type="button">School Menu</button>
+              <button class="btn sm" id="openLunchPickerBtn" type="button">Kids' Lunch Picker</button>
+              <button class="btn sm" id="addWeekGroceriesBtn" type="button">+ Week's Groceries</button>
+              <button class="btn sm" id="clearMealsBtn" type="button">Clear Week</button>
+            </div>
           </div>
           <div id="mealsContainer"></div>
         </div>
+
+        <div class="card">
+          <div class="recipes-toolbar">
+            <div>
+              <h2 style="margin:0;">Family Recipe Box</h2>
+              <div style="font-size:0.8rem; color:var(--muted);">Save favorite recipes or online links, assign them to a night, and send ingredients straight to Groceries.</div>
+            </div>
+            <div class="recipes-search-wrap">
+              <input type="text" id="recipeSearchInput" placeholder="Search recipes..." style="width:180px;" />
+              <button class="btn sm" id="recipeFavOnlyBtn" type="button">★ Favorites</button>
+              <button class="btn sm primary" id="openNewRecipeBtn" type="button">+ New Recipe</button>
+            </div>
+          </div>
+          <div class="recipes-grid" id="recipesGrid"></div>
+        </div>
+
         <div class="card">
           <div class="toolbar">
             <h2 style="margin:0;">Shared Groceries</h2>
@@ -1033,6 +1256,15 @@
           <input type="text" id="cfgSonKeywords" placeholder="son, first name" />
         </div>
       </div>
+      <hr class="settings-divider" />
+      <h3 class="settings-subtitle">School Lunch Menu (Nutrislice)</h3>
+      <div class="field">
+        <label for="cfgNutrisliceUrl">Nutrislice Menu Webpage URL</label>
+        <input type="url" id="cfgNutrisliceUrl" placeholder="https://district.nutrislice.com/menu/school-slug/lunch" />
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">
+          Paste your school's Nutrislice menu link (date at the end is optional). Saved locally on this device only.
+        </div>
+      </div>
       <div id="settingsFeedback" style="font-size:0.84rem; color:var(--muted); min-height:1.2em;"></div>
       <div class="row-end">
         <button class="btn danger" type="button" id="clearCfgBtn">Clear Credentials</button>
@@ -1052,15 +1284,32 @@
       </div>
       <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
         <div class="field" style="margin-bottom:0;">
+          <label for="cmTimeOfDay">Time of Day</label>
+          <select id="cmTimeOfDay">
+            <option value="morning">Morning</option>
+            <option value="afterschool">Afterschool</option>
+            <option value="evening">Evening</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
           <label for="cmKind">Chore Type</label>
           <select id="cmKind">
             <option value="recurring">Recurring</option>
             <option value="one-time">One-Time</option>
           </select>
         </div>
+      </div>
+      <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
         <div class="field" style="margin-bottom:0;">
           <label for="cmStars">Stars (1–5)</label>
           <input type="number" id="cmStars" min="1" max="5" value="1" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="cmActionType">Quick Link (optional)</label>
+          <select id="cmActionType">
+            <option value="">Standard Chore</option>
+            <option value="pick-lunches">Pick Next Week's Lunches</option>
+          </select>
         </div>
       </div>
 
@@ -1265,6 +1514,139 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="lunchPickerModal">
+    <div class="modal wide">
+      <div class="toolbar" style="margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">Kids' School Lunch Picker</h2>
+          <div style="font-size:0.8rem; color:var(--muted);">Choosing <strong>Bring</strong> automatically adds a <strong>Pack lunch</strong> chore to that kid's Morning list.</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <div class="segmented" role="group" aria-label="Lunch picker week">
+            <button type="button" id="lpWeekThisBtn" data-lp-week="0">This Week</button>
+            <button type="button" class="active" id="lpWeekNextBtn" data-lp-week="1">Next Week</button>
+          </div>
+          <button class="btn sm" type="button" id="lpSyncMenuBtn">Sync School Menu</button>
+        </div>
+      </div>
+      <div id="lunchPickerSummary" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;"></div>
+      <div id="lunchPickerDays"></div>
+      <div class="row-end">
+        <button class="btn" type="button" id="lpEditMenuBtn">Import / Edit Menu</button>
+        <button class="btn primary" type="button" id="closeLunchPickerBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="schoolMenuModal">
+    <div class="modal wide">
+      <div class="toolbar" style="margin-bottom:8px;">
+        <div>
+          <h2 style="margin:0;">School Lunch Menu</h2>
+          <div id="schoolMenuWeekLabel" style="font-size:0.82rem; color:var(--muted);"></div>
+        </div>
+        <div class="segmented" role="group" aria-label="School menu week">
+          <button type="button" id="smWeekThisBtn" data-sm-week="0">This Week</button>
+          <button type="button" id="smWeekNextBtn" data-sm-week="1">Next Week</button>
+        </div>
+      </div>
+      <div class="field" style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+        <label for="smNutrisliceInput">Nutrislice Auto-Import URL (saved locally only)</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input type="url" id="smNutrisliceInput" placeholder="https://district.nutrislice.com/menu/school-slug/lunch" style="flex:1; min-width:220px;" />
+          <button class="btn primary" type="button" id="smFetchNutrisliceBtn">Fetch from Nutrislice</button>
+        </div>
+        <div id="smFetchFeedback" style="font-size:0.78rem; color:var(--muted); margin-top:5px;"></div>
+      </div>
+      <div class="field">
+        <label>Mon–Fri Menu Entries (edit or mark No School)</label>
+        <div id="schoolMenuEditRows"></div>
+      </div>
+      <details style="margin-bottom:10px; background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
+        <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--text);">Paste Monthly / Weekly Menu Text (PDF or Copy-Paste)</summary>
+        <div style="font-size:0.76rem; color:var(--muted); margin:6px 0;">
+          Paste lines like <code>Mon: Chicken Tenders, Broccoli</code> or <code>2027-01-05: Cheese Pizza</code> (one day per line) and click Parse.
+        </div>
+        <textarea id="smPasteText" rows="4" placeholder="Mon: Crispy Chicken Tenders&#10;Tue: Beef Nachos&#10;Wed: Cheese Pizza&#10;Thu: Turkey Sub&#10;Fri: Cheeseburger"></textarea>
+        <div style="margin-top:6px; display:flex; justify-content:flex-end;">
+          <button class="btn sm" type="button" id="smParsePasteBtn">Parse into Days</button>
+        </div>
+      </details>
+      <div class="row-end">
+        <button class="btn" type="button" id="closeSchoolMenuBtn">Cancel</button>
+        <button class="btn primary" type="button" id="saveSchoolMenuBtn">Save Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="recipeModal">
+    <div class="modal">
+      <h2 id="recipeModalHeading">New Recipe</h2>
+      <div class="field">
+        <label for="recTitle">Recipe Title</label>
+        <input type="text" id="recTitle" placeholder="e.g. Sheet-Pan Chicken Fajitas" />
+      </div>
+      <div class="field">
+        <label for="recUrl">Online Recipe Link (optional)</label>
+        <input type="url" id="recUrl" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label for="recIngredients">Ingredients (one per line — auto-sorted for Groceries)</label>
+        <textarea id="recIngredients" rows="5" placeholder="Chicken breast&#10;Bell peppers&#10;Red onion&#10;Flour tortillas&#10;Shredded cheese"></textarea>
+      </div>
+      <div class="field">
+        <label for="recNotes">Notes / Prep Time (optional)</label>
+        <input type="text" id="recNotes" placeholder="e.g. 30 min · kids love it with sour cream" />
+      </div>
+      <label class="field-inline" style="margin-bottom:12px;">
+        <input type="checkbox" id="recFavorite" />
+        <span>Star as Family Favorite</span>
+      </label>
+      <div class="row-end">
+        <button class="btn" type="button" id="closeRecipeModalBtn">Cancel</button>
+        <button class="btn primary" type="button" id="saveRecipeModalBtn">Save Recipe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="dinnerRecipeModal">
+    <div class="modal">
+      <h2 id="dinnerRecipeModalTitle">Attach Recipe or Link</h2>
+      <div class="field">
+        <label for="drPickSaved">Choose from Family Recipe Box</label>
+        <select id="drPickSaved"></select>
+      </div>
+      <div class="field">
+        <label for="drCustomUrl">Or Online Recipe URL</label>
+        <input type="url" id="drCustomUrl" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label for="drNotes">Dinner Notes / Extra Ingredients (comma-separated)</label>
+        <input type="text" id="drNotes" placeholder="e.g. side salad, garlic bread" />
+      </div>
+      <div class="row-end">
+        <button class="btn" type="button" id="drCreateNewRecipeBtn">+ Save to Recipe Box</button>
+        <button class="btn" type="button" id="closeDinnerRecipeBtn">Cancel</button>
+        <button class="btn primary" type="button" id="saveDinnerRecipeBtn">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pantryCheckModal">
+    <div class="modal">
+      <h2 id="pantryCheckHeading">Add Ingredients to Groceries</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        Uncheck staples you already have in the pantry. Items already on your Grocery list are unchecked automatically.
+      </p>
+      <div id="pantryCheckList" style="max-height:50vh; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft); margin-bottom:10px;"></div>
+      <div class="row-end">
+        <button class="btn sm" type="button" id="pantrySelectAllBtn">Select All New</button>
+        <button class="btn" type="button" id="closePantryCheckBtn">Cancel</button>
+        <button class="btn primary" type="button" id="confirmPantryAddBtn">Add Selected</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="dayDrawerModal">
     <div class="modal">
       <div class="day-drawer-header">
@@ -1316,7 +1698,8 @@
       nightEnd: '06:30',
       idleMinutes: 0,
       daughterKeywords: 'daughter',
-      sonKeywords: 'son'
+      sonKeywords: 'son',
+      nutrisliceUrl: ''
     };
 
     function buildDemoEvents() {
@@ -1340,7 +1723,7 @@
       return [
         { id: 'demo-allday', title: 'School Spirit Day', start: todayStart.toISOString(), end: todayEnd.toISOString(), allDay: true, location: 'Elementary School', description: 'Daughter: wear school colors or spirit shirt.', profile: 'Alyssa', kidTag: 'Daughter' },
         { id: 'demo-1', title: 'Soccer Practice', start: soccerStart.toISOString(), end: soccerEnd.toISOString(), allDay: false, location: 'Local Field', description: 'Bring cleats, shin guards, and a full water bottle. Field #3.', profile: 'Family', kidTag: 'Daughter', driver: 'Grant' },
-        { id: 'demo-2', title: 'Family Dinner', start: dinnerStart.toISOString(), end: dinnerEnd.toISOString(), allDay: false, location: 'Home', description: 'Taco night — check Weekly Dinner Planner for notes.', profile: 'Family' },
+        { id: 'demo-2', title: 'Family Dinner', start: dinnerStart.toISOString(), end: dinnerEnd.toISOString(), allDay: false, location: 'Home', description: 'Fajita night — check Weekly Meal Planner for recipe & cook.', profile: 'Family' },
         { id: 'demo-3', title: 'Library Book Return', start: tmrwStart.toISOString(), end: tmrwEnd.toISOString(), allDay: false, location: 'Main Branch', description: 'Son: return 3 picture books and pick up holds.', profile: 'Alyssa', kidTag: 'Son' }
       ];
     }
@@ -1352,25 +1735,61 @@
       return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
     }
 
+    function buildDemoSchoolMenus() {
+      var sampleEntrees = [
+        { main: 'Crispy Chicken Tenders / Cheese Pizza', sides: 'Steamed Broccoli, Apple Slices' },
+        { main: 'Beef & Cheese Nachos / Turkey Sub', sides: 'Black Beans, Fresh Strawberries' },
+        { main: 'Pepperoni Pizza / Grilled Cheese', sides: 'Garden Salad, Peach Cup' },
+        { main: 'Baked Ziti / Crispy Chicken Sandwich', sides: 'Green Beans, Orange Wedges' },
+        { main: 'Cheeseburger / Corn Dog Nuggets', sides: 'Baked Fries, Watermelon' }
+      ];
+      var out = [];
+      var now = new Date();
+      var sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+      for (var w = 0; w < 2; w++) {
+        for (var dow = 1; dow <= 5; dow++) {
+          var d = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + w * 7 + dow);
+          var sample = sampleEntrees[(dow - 1 + w) % sampleEntrees.length];
+          var m = d.getMonth() + 1, day = d.getDate();
+          out.push({
+            date: d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day),
+            main: sample.main,
+            sides: sample.sides,
+            noSchool: false,
+            source: 'demo'
+          });
+        }
+      }
+      return out;
+    }
+
     var DEFAULT_DATA = {
       updatedAt: null,
       events: buildDemoEvents(),
       chores: [
         {
           id: 'c-1', title: 'Empty dishwasher', assignee: 'Grant', done: false, stars: 1,
-          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'occurrence', rotationOrder: ['Grant', 'Alyssa'], rotationIndex: 0 }
+          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'occurrence', rotationOrder: ['Grant', 'Alyssa'], rotationIndex: 0 }
         },
         {
           id: 'c-2', title: 'Put shoes away', assignee: 'Daughter', done: false, stars: 1,
-          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { timeOfDay: 'afterschool', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         },
         {
           id: 'c-3', title: 'Tidy living room', assignee: 'Son', done: false, stars: 2,
-          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'weekly', rotationOrder: ['Son', 'Daughter'], rotationIndex: 0 }
+          meta: { timeOfDay: 'evening', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'weekly', rotationOrder: ['Son', 'Daughter'], rotationIndex: 0 }
         },
         {
           id: 'c-4', title: 'Pack library books', assignee: 'Daughter', done: false, stars: 1,
-          meta: { kind: 'one-time', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: isoDateOffset(1), completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { timeOfDay: 'afterschool', actionType: '', kind: 'one-time', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: isoDateOffset(1), completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        },
+        {
+          id: 'c-lunch-d', title: "Pick next week's school lunches", assignee: 'Daughter', done: false, stars: 1,
+          meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        },
+        {
+          id: 'c-lunch-s', title: "Pick next week's school lunches", assignee: 'Son', done: false, stars: 1,
+          meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         }
       ],
       packingLists: [
@@ -1393,7 +1812,47 @@
         { id: 'g-1', category: 'Dairy', item: 'Milk', checked: false },
         { id: 'g-2', category: 'Produce', item: 'Bananas', checked: false }
       ],
-      meals: DEFAULT_DAYS.map(function(d){ return { day: d, meal: '', notes: '' }; }),
+      meals: [
+        {
+          day: isoDateOffset(0), meal: 'Sheet-Pan Chicken Fajitas', notes: 'Serve with lime & sour cream',
+          meta: { breakfast: 'Oatmeal & berries', parentLunch: 'Leftover salad', cook: 'Grant', recipeId: 'rec-fajitas', recipeUrl: 'https://www.budgetbytes.com/oven-fajitas/' }
+        }
+      ],
+      recipes: [
+        {
+          id: 'rec-fajitas',
+          title: 'Sheet-Pan Chicken Fajitas',
+          url: 'https://www.budgetbytes.com/oven-fajitas/',
+          ingredients: [
+            { item: 'Chicken breast', category: 'Meat' },
+            { item: 'Bell peppers', category: 'Produce' },
+            { item: 'Red onion', category: 'Produce' },
+            { item: 'Flour tortillas', category: 'Pantry' },
+            { item: 'Shredded cheddar cheese', category: 'Dairy' },
+            { item: 'Sour cream', category: 'Dairy' }
+          ],
+          notes: '30 min · easy weeknight favorite',
+          favorite: true
+        },
+        {
+          id: 'rec-pasta',
+          title: 'Pasta Marinara & Garlic Bread',
+          url: '',
+          ingredients: [
+            { item: 'Penne pasta', category: 'Pantry' },
+            { item: 'Marinara sauce', category: 'Pantry' },
+            { item: 'Parmesan cheese', category: 'Dairy' },
+            { item: 'Garlic bread', category: 'Pantry' },
+            { item: 'Bagged Caesar salad', category: 'Produce' }
+          ],
+          notes: '20 min · kids love it',
+          favorite: true
+        }
+      ],
+      schoolMenus: buildDemoSchoolMenus(),
+      lunchChoices: [
+        { date: isoDateOffset(0), daughter: 'bring', son: 'school', daughterPacked: false, sonPacked: false }
+      ],
       notes: [
         {
           id: 'n-1',
@@ -1421,6 +1880,9 @@
     var config = Object.assign({}, DEFAULT_CONFIG, loadJson(STORAGE_KEYS.cfg, DEFAULT_CONFIG));
     var state = loadJson(STORAGE_KEYS.data, DEFAULT_DATA);
     if (!Array.isArray(state.packingLists)) state.packingLists = [];
+    if (!Array.isArray(state.recipes)) state.recipes = [];
+    if (!Array.isArray(state.schoolMenus)) state.schoolMenus = [];
+    if (!Array.isArray(state.lunchChoices)) state.lunchChoices = [];
     var pendingOps = loadJson(STORAGE_KEYS.pendingOps, []);
     if (!Array.isArray(pendingOps)) pendingOps = [];
     var weatherData = loadJson(STORAGE_KEYS.weather, null);
@@ -1428,6 +1890,14 @@
     var activeProfile = 'All';
     var activeChoreFilter = 'All';
     var activePackingBagFilter = 'All';
+    var activeMealsWeekOffset = 0;
+    var activeLunchPickerWeekOffset = 1;
+    var activeSchoolMenuWeekOffset = 0;
+    var recipeSearchQuery = '';
+    var recipeFavOnly = false;
+    var editingRecipeId = null;
+    var activeDinnerModalDateKey = null;
+    var pantryDraftItems = [];
     var calMode = 'week';
     var refreshTimer = null;
     var weatherTimer = null;
@@ -1825,9 +2295,10 @@
           packingLists: Array.isArray(data.packingLists) ? data.packingLists.map(normalizePackingList) : [],
           packing: Array.isArray(data.packing) ? data.packing.map(normalizePackingItem) : [],
           groceries: Array.isArray(data.groceries) ? data.groceries : [],
-          meals: (Array.isArray(data.meals) && data.meals.length)
-            ? data.meals
-            : DEFAULT_DAYS.map(function(d){ return { day: d, meal: '', notes: '' }; }),
+          meals: Array.isArray(data.meals) ? data.meals : [],
+          recipes: Array.isArray(data.recipes) ? data.recipes.map(normalizeRecipe) : [],
+          schoolMenus: Array.isArray(data.schoolMenus) ? data.schoolMenus : [],
+          lunchChoices: Array.isArray(data.lunchChoices) ? data.lunchChoices : [],
           notes: Array.isArray(data.notes) ? data.notes.map(normalizeNote) : []
         };
         rolloverChoresIfNeeded(false);
@@ -2222,15 +2693,23 @@
     }
 
     function getTonightMeal() {
-      var todayName = getTodayWeekdayName();
+      var todayStr = dateKey(new Date());
+      var todayName = getTodayWeekdayName().toLowerCase();
       var meals = state.meals || [];
+      var fallback = null;
       for (var i = 0; i < meals.length; i++) {
-        if (String(meals[i].day || '').toLowerCase() === todayName.toLowerCase()) {
-          var mealText = String(meals[i].meal || '').trim();
-          if (mealText) return { day: meals[i].day, meal: mealText, notes: String(meals[i].notes || '').trim() };
+        var m = meals[i];
+        var dKey = String(m.day || '').trim();
+        var mealText = String(m.meal || '').trim();
+        var meta = (m.meta && typeof m.meta === 'object') ? m.meta : {};
+        if (dKey === todayStr && mealText) {
+          return { day: dKey, meal: mealText, notes: String(m.notes || '').trim(), cook: String(meta.cook || '').trim() };
+        }
+        if (dKey.toLowerCase() === todayName && mealText && !fallback) {
+          fallback = { day: dKey, meal: mealText, notes: String(m.notes || '').trim(), cook: String(meta.cook || '').trim() };
         }
       }
-      return null;
+      return fallback;
     }
 
     function formatShortTime(isoStr) {
@@ -2248,9 +2727,10 @@
       var tonight = getTonightMeal();
       if (!tonight) return '';
       var icon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>';
+      var label = 'Dinner: ' + tonight.meal + (tonight.cook ? ' · Cook: ' + tonight.cook : '');
       return '<button type="button" class="next-up-dinner" id="nextUpDinnerBtn" title="Tonight\'s dinner — tap to open Meals">' +
         icon +
-        '<span class="next-up-dinner-text">Dinner: ' + esc(tonight.meal) + '</span>' +
+        '<span class="next-up-dinner-text">' + esc(label) + '</span>' +
       '</button>';
     }
 
@@ -2536,6 +3016,114 @@
       return ((n % m) + m) % m;
     }
 
+    var CHORE_TODS = [
+      { key: 'morning', label: 'Morning', icon: '🌅' },
+      { key: 'afterschool', label: 'Afterschool', icon: '🎒' },
+      { key: 'evening', label: 'Evening', icon: '🌙' }
+    ];
+
+    function getCurrentTimeOfDayKey() {
+      var now = new Date();
+      var mins = now.getHours() * 60 + now.getMinutes();
+      if (mins < 12 * 60) return 'morning';
+      if (mins < 17 * 60 + 30) return 'afterschool';
+      return 'evening';
+    }
+
+    function formatTimeOfDayLabel(key) {
+      for (var i = 0; i < CHORE_TODS.length; i++) {
+        if (CHORE_TODS[i].key === key) return CHORE_TODS[i].label;
+      }
+      return 'Morning';
+    }
+
+    function inferLegacyTimeOfDay(title) {
+      var t = String(title || '').toLowerCase();
+      if (/shoe|backpack|homework|library|afterschool|practice/.test(t)) return 'afterschool';
+      if (/tidy|bed|pajama|dinner|evening|night|lunch.*next|next.*lunch/.test(t)) return 'evening';
+      return 'morning';
+    }
+
+    function getWeekStartSunday(weekOffset) {
+      var now = new Date();
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + (Number(weekOffset || 0) * 7));
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function getWeekDateObjects(weekOffset) {
+      var start = getWeekStartSunday(weekOffset);
+      var out = [];
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        out.push(d);
+      }
+      return out;
+    }
+
+    function getSchoolMenuForDate(dateStr) {
+      var list = state.schoolMenus || [];
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].date) === String(dateStr)) return list[i];
+      }
+      return null;
+    }
+
+    function getLunchChoiceForDate(dateStr) {
+      var list = state.lunchChoices || [];
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].date) === String(dateStr)) return list[i];
+      }
+      return { date: dateStr, daughter: '', son: '', daughterPacked: false, sonPacked: false };
+    }
+
+    function countPickedSchoolDaysForWeek(weekOffset, kidField) {
+      var days = getWeekDateObjects(weekOffset).filter(function(d){ return d.getDay() >= 1 && d.getDay() <= 5; });
+      var schoolDays = 0;
+      var picked = 0;
+      days.forEach(function(d){
+        var dk = dateKey(d);
+        var menu = getSchoolMenuForDate(dk);
+        if (menu && isTruthyFlag(menu.noSchool)) return;
+        schoolDays++;
+        var lc = getLunchChoiceForDate(dk);
+        if (lc[kidField] === 'school' || lc[kidField] === 'bring') picked++;
+      });
+      return { picked: picked, total: schoolDays };
+    }
+
+    function getAutoLunchPackChoresForDate(dateStr) {
+      var lc = getLunchChoiceForDate(dateStr);
+      var out = [];
+      if (lc.daughter === 'bring') {
+        out.push({
+          id: 'auto-pack-lunch-daughter-' + dateStr,
+          title: 'Pack lunch',
+          assignee: 'Daughter',
+          done: Boolean(isTruthyFlag(lc.daughterPacked)),
+          stars: 1,
+          isAutoLunchPack: true,
+          kidField: 'daughter',
+          dateStr: dateStr,
+          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        });
+      }
+      if (lc.son === 'bring') {
+        out.push({
+          id: 'auto-pack-lunch-son-' + dateStr,
+          title: 'Pack lunch',
+          assignee: 'Son',
+          done: Boolean(isTruthyFlag(lc.sonPacked)),
+          stars: 1,
+          isAutoLunchPack: true,
+          kidField: 'son',
+          dateStr: dateStr,
+          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        });
+      }
+      return out;
+    }
+
     function normalizeChore(c) {
       var rawMeta = c.meta;
       if (!rawMeta && typeof c.metaJson === 'string' && c.metaJson) {
@@ -2547,6 +3135,10 @@
       var freq = rawMeta.frequency || 'daily';
       var rotMode = rawMeta.rotationMode || 'fixed';
       var rotOrder = Array.isArray(rawMeta.rotationOrder) ? rawMeta.rotationOrder.filter(Boolean) : [];
+      var tod = rawMeta.timeOfDay;
+      if (tod !== 'morning' && tod !== 'afterschool' && tod !== 'evening') {
+        tod = inferLegacyTimeOfDay(c.title);
+      }
       return {
         id: c.id || uid(),
         title: c.title || 'Chore',
@@ -2554,6 +3146,8 @@
         done: isTruthyFlag(c.done),
         stars: Math.max(1, Number(c.stars || 1)),
         meta: {
+          timeOfDay: tod,
+          actionType: rawMeta.actionType === 'pick-lunches' ? 'pick-lunches' : '',
           kind: kind,
           frequency: freq,
           daysOfWeek: Array.isArray(rawMeta.daysOfWeek) ? rawMeta.daysOfWeek.map(Number) : [],
@@ -2681,12 +3275,66 @@
       }
     }
 
+    function renderChoreDueRowHtml(c, today) {
+      var assignee = getChoreAssignee(c, today);
+      var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
+      if (c.isAutoLunchPack) {
+        return '<div class="list-row chore-due-row">' +
+          '<label class="list-left">' +
+            '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-auto-lunch="' + esc(c.kidField) + '" data-auto-lunch-date="' + esc(c.dateStr) + '" />' +
+            '<div class="chore-row-content">' +
+              '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
+              '<div class="chore-meta-line">' +
+                '<span class="chore-pill auto-lunch">Auto · Bring Lunch</span>' +
+              '</div>' +
+            '</div>' +
+          '</label>' +
+          '<div class="chore-row-actions">' +
+            '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
+            '<button class="btn sm" type="button" data-open-lunch-picker="0">Change</button>' +
+          '</div></div>';
+      }
+      var schedLabel = formatChoreScheduleLabel(c);
+      var rotLabel = formatRotationLabel(c);
+      var isOneTime = c.meta.kind === 'one-time';
+      var isLunchPickerChore = c.meta.actionType === 'pick-lunches';
+      var canSwap = !isOneTime && c.meta.rotationMode !== 'fixed' && c.meta.rotationOrder.length > 1;
+      var lunchProgressHtml = '';
+      if (isLunchPickerChore) {
+        var kidField = assignee === 'Son' ? 'son' : (assignee === 'Daughter' ? 'daughter' : '');
+        if (kidField) {
+          var stats = countPickedSchoolDaysForWeek(1, kidField);
+          lunchProgressHtml = '<span class="chore-pill lunch-task">Next wk: ' + stats.picked + '/' + stats.total + (stats.total > 0 && stats.picked === stats.total ? ' ✓' : ' picked') + '</span>';
+        }
+      }
+      return '<div class="list-row chore-due-row">' +
+        '<label class="list-left">' +
+          '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
+          '<div class="chore-row-content">' +
+            '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
+            '<div class="chore-meta-line">' +
+              '<span class="chore-pill' + (isOneTime ? ' onetime' : '') + '">' + esc(schedLabel) + '</span>' +
+              (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '') +
+              lunchProgressHtml +
+            '</div>' +
+          '</div>' +
+        '</label>' +
+        '<div class="chore-row-actions">' +
+          '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
+          (isLunchPickerChore ? '<button class="btn sm primary" type="button" data-open-lunch-picker="1">Pick Lunches →</button>' : '') +
+          (canSwap ? '<button class="btn sm" type="button" data-swap-chore="' + esc(c.id) + '" title="Pass turn to next person">⇄</button>' : '') +
+          '<button class="btn sm" type="button" data-edit-chore="' + esc(c.id) + '">Edit</button>' +
+          '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button>' +
+        '</div></div>';
+    }
+
     function renderChores() {
       state.chores = (state.chores || []).map(normalizeChore);
       var today = new Date();
       var todayStr = dateKey(today);
       var allChores = state.chores;
-      var dueToday = allChores.filter(function(c){ return isChoreDueToday(c, today); });
+      var autoPackChores = getAutoLunchPackChoresForDate(todayStr);
+      var dueToday = autoPackChores.concat(allChores.filter(function(c){ return isChoreDueToday(c, today); }));
 
       var doneStars = dueToday.filter(function(c){ return c.done; }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
       var totalStars = dueToday.reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
@@ -2749,41 +3397,32 @@
         '</div>' +
         '<div class="chore-progress-track"><div class="chore-progress-fill" style="width:' + pct + '%; background:' + fillColor + ';"></div></div>';
 
+      var curTod = getCurrentTimeOfDayKey();
       var listEl = document.getElementById('choresList');
-      listEl.innerHTML = visibleChores.map(function(c){
-        var assignee = getChoreAssignee(c, today);
-        var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
-        var schedLabel = formatChoreScheduleLabel(c);
-        var rotLabel = formatRotationLabel(c);
-        var isOneTime = c.meta.kind === 'one-time';
-        var canSwap = !isOneTime && c.meta.rotationMode !== 'fixed' && c.meta.rotationOrder.length > 1;
-        return '<div class="list-row chore-due-row">' +
-          '<label class="list-left">' +
-            '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
-            '<div class="chore-row-content">' +
-              '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
-              '<div class="chore-meta-line">' +
-                '<span class="chore-pill' + (isOneTime ? ' onetime' : '') + '">' + esc(schedLabel) + '</span>' +
-                (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '') +
-              '</div>' +
-            '</div>' +
-          '</label>' +
-          '<div class="chore-row-actions">' +
-            '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
-            (canSwap ? '<button class="btn sm" type="button" data-swap-chore="' + esc(c.id) + '" title="Pass turn to next person">⇄</button>' : '') +
-            '<button class="btn sm" type="button" data-edit-chore="' + esc(c.id) + '">Edit</button>' +
-            '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button>' +
-          '</div></div>';
-      }).join('') || '<div style="color:var(--muted); padding:6px 2px;">No chores due today' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + '.</div>';
+      listEl.innerHTML = CHORE_TODS.map(function(tod){
+        var bucket = visibleChores.filter(function(c){ return (c.meta && c.meta.timeOfDay || 'morning') === tod.key; });
+        var bDone = bucket.filter(function(c){ return c.done; }).length;
+        var isNow = tod.key === curTod;
+        return '<div class="chore-tod-section' + (isNow ? ' current-tod' : '') + '">' +
+          '<div class="chore-tod-header">' +
+            '<span class="chore-tod-title">' + tod.icon + ' ' + esc(tod.label) + (isNow ? '<span class="chore-tod-now">Now</span>' : '') + '</span>' +
+            '<span class="chore-tod-count">' + bDone + '/' + bucket.length + ' done</span>' +
+          '</div>' +
+          (bucket.length
+            ? bucket.map(function(c){ return renderChoreDueRowHtml(c, today); }).join('')
+            : '<div class="chore-tod-empty">No ' + esc(tod.label.toLowerCase()) + ' chores' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + '.</div>') +
+        '</div>';
+      }).join('');
 
       // Right column: Schedule & One-Time Panel
       var recurringChores = allChores.filter(function(c){ return c.meta.kind === 'recurring'; });
       var oneTimeChores = allChores.filter(function(c){ return c.meta.kind === 'one-time'; });
       var doneOneTime = oneTimeChores.filter(function(c){ return c.done; });
+      var hasLunchDecisionChore = recurringChores.some(function(c){ return c.meta.actionType === 'pick-lunches'; });
       var clearDoneBtn = document.getElementById('clearDoneOneTimeBtn');
       clearDoneBtn.style.display = doneOneTime.length ? 'inline-flex' : 'none';
 
-      var panelHtml = '<div class="schedule-section-title"><span>Recurring Chores (' + recurringChores.length + ')</span></div>';
+      var panelHtml = '<div class="schedule-section-title"><span>Recurring Chores (' + recurringChores.length + ')</span><button class="btn sm" type="button" data-open-lunch-picker="1">Pick Lunches</button></div>';
       panelHtml += recurringChores.length ? recurringChores.map(function(c){
         var assignee = getChoreAssignee(c, today);
         var dueNow = isChoreDueToday(c, today);
@@ -2792,6 +3431,7 @@
           '<div class="schedule-item-main">' +
             '<div class="schedule-item-title">' + esc(c.title) + '</div>' +
             '<div class="chore-meta-line" style="margin-top:3px;">' +
+              '<span class="chore-pill">' + esc(formatTimeOfDayLabel(c.meta.timeOfDay)) + '</span>' +
               '<span class="chore-pill">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
               (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '<span class="chore-pill">' + esc(assignee) + '</span>') +
               (!dueNow ? '<span class="chore-pill">Off today</span>' : '') +
@@ -2801,6 +3441,10 @@
         '</div>';
       }).join('') : '<div style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">No recurring chores configured yet.</div>';
 
+      if (!hasLunchDecisionChore) {
+        panelHtml += '<div style="margin:8px 0 12px 0;"><button class="btn sm" type="button" id="addWeeklyLunchChoresBtn">+ Add Sunday "Pick Next Week\'s Lunches" Chores</button></div>';
+      }
+
       panelHtml += '<div class="schedule-section-title"><span>One-Time Chores (' + oneTimeChores.length + ')</span></div>';
       panelHtml += oneTimeChores.length ? oneTimeChores.map(function(c){
         var assignee = getChoreAssignee(c, today);
@@ -2809,6 +3453,7 @@
           '<div class="schedule-item-main">' +
             '<div class="schedule-item-title ' + (c.done ? 'done-text' : '') + '">' + esc(c.title) + '</div>' +
             '<div class="chore-meta-line" style="margin-top:3px;">' +
+              '<span class="chore-pill">' + esc(formatTimeOfDayLabel(c.meta.timeOfDay)) + '</span>' +
               '<span class="chore-pill onetime">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
               '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
             '</div>' +
@@ -2823,6 +3468,41 @@
       var schedulePanel = document.getElementById('choresSchedulePanel');
       schedulePanel.innerHTML = panelHtml;
 
+      var addLunchChoresBtn = document.getElementById('addWeeklyLunchChoresBtn');
+      if (addLunchChoresBtn) {
+        addLunchChoresBtn.onclick = function(){
+          ['Daughter', 'Son'].forEach(function(kid){
+            var c = normalizeChore({
+              id: uid(),
+              title: "Pick next week's school lunches",
+              assignee: kid,
+              done: false,
+              stars: 1,
+              meta: { timeOfDay: 'evening', actionType: 'pick-lunches', kind: 'recurring', frequency: 'days', daysOfWeek: [0], intervalDays: 7, startDate: todayStr, rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+            });
+            state.chores.push(c);
+            postAction('saveChore', { chore: serializeChoreForPost(c) });
+          });
+          saveState();
+          renderChores();
+          showToast('Added Sunday lunch-decision chores for both kids');
+        };
+      }
+
+      listEl.querySelectorAll('[data-toggle-auto-lunch]').forEach(function(cb){
+        cb.onchange = function(){
+          var kidField = cb.dataset.toggleAutoLunch;
+          var dk = cb.dataset.autoLunchDate;
+          var lc = upsertLocalLunchChoice(dk, {});
+          if (kidField === 'daughter') lc.daughterPacked = cb.checked;
+          if (kidField === 'son') lc.sonPacked = cb.checked;
+          saveState();
+          renderChores();
+          postAction('saveLunchChoice', lc);
+          if (cb.checked) showToast((kidField === 'daughter' ? 'Daughter' : 'Son') + ' packed lunch! ★');
+        };
+      });
+
       listEl.querySelectorAll('[data-toggle-chore]').forEach(function(cb){
         cb.onchange = function(){
           var item = state.chores.find(function(c){ return String(c.id) === cb.dataset.toggleChore; });
@@ -2835,8 +3515,9 @@
           renderChores();
           postAction('toggleChore', { id: item.id, done: item.done, assignee: assignee, meta: item.meta });
           if (item.done) {
-            var personDue = state.chores.filter(function(c){ return isChoreDueToday(c, today) && getChoreAssignee(c, today) === assignee; });
-            if (personDue.length && personDue.every(function(c){ return c.done; })) {
+            var personDue = dueToday.filter(function(c){ return getChoreAssignee(c, today) === assignee; });
+            var updatedDone = personDue.every(function(c){ return String(c.id) === String(item.id) ? item.done : c.done; });
+            if (personDue.length && updatedDone) {
               showToast(assignee + ' finished all chores today!');
             }
           }
@@ -2853,6 +3534,12 @@
           renderChores();
           postAction('saveChore', { chore: serializeChoreForPost(item) });
           showToast('Swapped turn to ' + item.assignee);
+        };
+      });
+
+      document.getElementById('view-chores').querySelectorAll('[data-open-lunch-picker]').forEach(function(btn){
+        btn.onclick = function(){
+          openLunchPickerModal(Number(btn.dataset.openLunchPicker || 1));
         };
       });
 
@@ -2884,6 +3571,8 @@
       editingChoreId = c ? c.id : null;
       document.getElementById('choreModalHeading').textContent = c ? 'Edit Chore' : 'New Chore';
       document.getElementById('cmTitle').value = c ? c.title : '';
+      document.getElementById('cmTimeOfDay').value = c ? c.meta.timeOfDay : getCurrentTimeOfDayKey();
+      document.getElementById('cmActionType').value = c ? (c.meta.actionType || '') : '';
       document.getElementById('cmStars').value = c ? Number(c.stars || 1) : 1;
       document.getElementById('cmKind').value = c ? c.meta.kind : 'recurring';
       document.getElementById('cmDueDate').value = c ? (c.meta.dueDate || '') : '';
@@ -3230,59 +3919,886 @@
       document.getElementById('packingListModal').classList.add('open');
     }
 
-    /* ==================== MEALS ==================== */
-    function renderMeals() {
-      var container = document.getElementById('mealsContainer');
-      var todayName = getTodayWeekdayName().toLowerCase();
-      container.innerHTML = (state.meals || []).map(function(m, idx){
-        var isTodayMeal = String(m.day || '').toLowerCase() === todayName;
-        return '<div class="meal-row' + (isTodayMeal ? ' today-meal' : '') + '">' +
-          '<div class="meal-day-wrap"><strong>' + esc(m.day) + '</strong>' + (isTodayMeal ? '<span class="today-badge">Today</span>' : '') + '</div>' +
-          '<input type="text" value="' + esc(m.meal) + '" placeholder="Dinner..." data-meal-idx="' + idx + '" data-meal-field="meal" />' +
-          '<input type="text" value="' + esc(m.notes) + '" placeholder="Notes or ingredients..." data-meal-idx="' + idx + '" data-meal-field="notes" />' +
-          '<div class="meal-actions">' +
-            '<button class="btn sm" type="button" data-meal-to-groc="' + idx + '" title="Add ingredients (comma-separated Notes) or meal to Groceries">+ Groceries</button>' +
-            '<button class="btn sm primary" type="button" data-save-meal="' + idx + '">Save</button>' +
-          '</div></div>';
-      }).join('');
-      container.querySelectorAll('[data-save-meal]').forEach(function(btn){
-        btn.onclick = function(){
-          var idx = Number(btn.dataset.saveMeal);
-          state.meals[idx].meal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="meal"]').value.trim();
-          state.meals[idx].notes = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="notes"]').value.trim();
-          saveState();
-          renderNextUp();
-          updateScreensaverNext();
-          showToast('Saved ' + state.meals[idx].day + ' dinner');
-          postAction('saveMeal', state.meals[idx]);
-        };
+    /* ==================== SCHOOL MENU, LUNCH PICKER, MEALS & RECIPES ==================== */
+    var DINNER_COOK_PRESETS = ['Grant', 'Alyssa', 'Together', 'Takeout', 'Leftovers'];
+
+    function guessGroceryCategory(name) {
+      var s = String(name || '').toLowerCase();
+      if (/\b(chicken|beef|pork|turkey|steak|salmon|shrimp|fish|bacon|sausages?|ham|meatballs?|ground|tilapia|tuna)\b/.test(s)) return 'Meat';
+      if (/\b(milk|cheese|cheddar|mozzarella|parmesan|yogurt|butter|cream|sour cream|eggs?|half and half|cottage)\b/.test(s)) return 'Dairy';
+      if (/\b(apples?|bananas?|berr(?:y|ies)|strawberr(?:y|ies)|blueberr(?:y|ies)|grapes?|oranges?|lemons?|limes?|avocados?|lettuce|spinach|salad|broccoli|carrots?|peppers?|onions?|garlic|tomato(?:es)?|potato(?:es)?|celery|cucumbers?|zucchini|corn|mushrooms?|cilantro|basil|parsley|peach(?:es)?|watermelon|fruits?|veg(?:gies|etables)?|greens|kale)\b/.test(s)) return 'Produce';
+      if (/\b(pasta|rice|bread|tortillas?|sauces?|marinara|salsa|beans?|broth|soups?|oil|olive|flour|sugar|oats?|cereal|crackers?|chips?|noodles?|spices?|seasonings?|cans?|jars?|peanut|honey|soy|vinegar|buns?|rolls?)\b/.test(s)) return 'Pantry';
+      return 'Other';
+    }
+
+    function normalizeRecipe(r) {
+      var rawIngs = r.ingredients;
+      if (!Array.isArray(rawIngs) && typeof r.ingredientsJson === 'string' && r.ingredientsJson) {
+        try { rawIngs = JSON.parse(r.ingredientsJson); } catch (e) { rawIngs = []; }
+      }
+      if (!Array.isArray(rawIngs)) rawIngs = [];
+      var ings = rawIngs.map(function(entry){
+        if (typeof entry === 'string') {
+          var txt = entry.trim();
+          return txt ? { item: txt, category: guessGroceryCategory(txt) } : null;
+        }
+        var name = entry && entry.item ? String(entry.item).trim() : '';
+        if (!name) return null;
+        return { item: name, category: (entry.category && GROCERY_CATEGORIES.indexOf(entry.category) !== -1) ? entry.category : guessGroceryCategory(name) };
+      }).filter(Boolean);
+      return {
+        id: r.id || uid(),
+        title: String(r.title || 'Recipe').trim() || 'Recipe',
+        url: String(r.url || '').trim(),
+        ingredients: ings,
+        notes: String(r.notes || '').trim(),
+        favorite: isTruthyFlag(r.favorite)
+      };
+    }
+
+    function normalizeMealEntry(m) {
+      var meta = m && m.meta;
+      if (!meta && m && typeof m.metaJson === 'string' && m.metaJson) {
+        try { meta = JSON.parse(m.metaJson); } catch (e) { meta = {}; }
+      }
+      if (!meta || typeof meta !== 'object') meta = {};
+      return {
+        day: String((m && m.day) || '').trim(),
+        meal: String((m && m.meal) || '').trim(),
+        notes: String((m && m.notes) || '').trim(),
+        meta: {
+          breakfast: String(meta.breakfast || '').trim(),
+          parentLunch: String(meta.parentLunch || '').trim(),
+          cook: String(meta.cook || '').trim(),
+          recipeId: String(meta.recipeId || '').trim(),
+          recipeUrl: String(meta.recipeUrl || '').trim()
+        }
+      };
+    }
+
+    function getMealRecordForDate(dateObj) {
+      var dk = dateKey(dateObj);
+      var dayName = dateObj.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+      var meals = (state.meals || []).map(normalizeMealEntry);
+      for (var i = 0; i < meals.length; i++) {
+        if (meals[i].day === dk) return meals[i];
+      }
+      if (activeMealsWeekOffset === 0) {
+        for (var j = 0; j < meals.length; j++) {
+          if (meals[j].day.toLowerCase() === dayName) return meals[j];
+        }
+      }
+      return {
+        day: dk,
+        meal: '',
+        notes: '',
+        meta: { breakfast: '', parentLunch: '', cook: '', recipeId: '', recipeUrl: '' }
+      };
+    }
+
+    function upsertMealRecord(dateKeyStr, patch) {
+      if (!Array.isArray(state.meals)) state.meals = [];
+      var existing = null;
+      for (var i = 0; i < state.meals.length; i++) {
+        if (String(state.meals[i].day || '').trim() === String(dateKeyStr)) {
+          existing = normalizeMealEntry(state.meals[i]);
+          state.meals[i] = existing;
+          break;
+        }
+      }
+      if (!existing) {
+        existing = normalizeMealEntry({ day: dateKeyStr, meal: '', notes: '', meta: {} });
+        state.meals.push(existing);
+      }
+      if (patch.meal !== undefined) existing.meal = String(patch.meal || '').trim();
+      if (patch.notes !== undefined) existing.notes = String(patch.notes || '').trim();
+      if (patch.meta && typeof patch.meta === 'object') {
+        Object.keys(patch.meta).forEach(function(k){
+          existing.meta[k] = String(patch.meta[k] || '').trim();
+        });
+      }
+      saveState();
+      renderNextUp();
+      updateScreensaverNext();
+      postAction('saveMeal', existing);
+      return existing;
+    }
+
+    function upsertLocalLunchChoice(dateStr, patch) {
+      if (!Array.isArray(state.lunchChoices)) state.lunchChoices = [];
+      var existing = null;
+      for (var i = 0; i < state.lunchChoices.length; i++) {
+        if (String(state.lunchChoices[i].date) === String(dateStr)) {
+          existing = state.lunchChoices[i];
+          break;
+        }
+      }
+      if (!existing) {
+        existing = { date: dateStr, daughter: '', son: '', daughterPacked: false, sonPacked: false };
+        state.lunchChoices.push(existing);
+      }
+      if (patch.daughter !== undefined) existing.daughter = patch.daughter;
+      if (patch.son !== undefined) existing.son = patch.son;
+      if (patch.daughterPacked !== undefined) existing.daughterPacked = Boolean(patch.daughterPacked);
+      if (patch.sonPacked !== undefined) existing.sonPacked = Boolean(patch.sonPacked);
+      return existing;
+    }
+
+    function maybeAutoCompleteLunchDecisionChore(kidField) {
+      var stats = countPickedSchoolDaysForWeek(1, kidField);
+      if (!stats.total || stats.picked < stats.total) return;
+      var kidName = kidField === 'daughter' ? 'Daughter' : 'Son';
+      var today = new Date();
+      var todayStr = dateKey(today);
+      var updated = false;
+      (state.chores || []).forEach(function(c){
+        if (c.meta && c.meta.actionType === 'pick-lunches' && !c.done && getChoreAssignee(c, today) === kidName && isChoreDueToday(c, today)) {
+          c.done = true;
+          c.meta.completedDate = todayStr;
+          updated = true;
+          postAction('toggleChore', { id: c.id, done: true, assignee: kidName, meta: c.meta });
+        }
       });
-      container.querySelectorAll('[data-meal-to-groc]').forEach(function(btn){
-        btn.onclick = function(){
-          var idx = Number(btn.dataset.mealToGroc);
-          var mealVal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="meal"]').value.trim();
-          var notesVal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="notes"]').value.trim();
-          var rawItems = notesVal
-            ? notesVal.split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; })
-            : (mealVal ? [mealVal] : []);
-          if (!rawItems.length) {
-            showToast('Enter a dinner or comma-separated ingredients first');
+      if (updated) showToast(kidName + ' picked all of next week\'s lunches! ★');
+    }
+
+    function setKidLunchChoice(dateStr, kidField, choiceVal) {
+      var patch = {};
+      patch[kidField] = choiceVal;
+      if (choiceVal !== 'bring') {
+        patch[kidField + 'Packed'] = false;
+      }
+      var lc = upsertLocalLunchChoice(dateStr, patch);
+      maybeAutoCompleteLunchDecisionChore(kidField);
+      saveState();
+      renderMeals();
+      renderChores();
+      if (document.getElementById('lunchPickerModal').classList.contains('open')) {
+        renderLunchPickerModal();
+      }
+      postAction('saveLunchChoice', lc);
+    }
+
+    function upsertLocalSchoolMenus(menus) {
+      if (!Array.isArray(state.schoolMenus)) state.schoolMenus = [];
+      (menus || []).forEach(function(entry){
+        if (!entry || !entry.date) return;
+        var found = false;
+        for (var i = 0; i < state.schoolMenus.length; i++) {
+          if (String(state.schoolMenus[i].date) === String(entry.date)) {
+            state.schoolMenus[i] = {
+              date: String(entry.date),
+              main: String(entry.main || '').trim(),
+              sides: String(entry.sides || '').trim(),
+              noSchool: Boolean(entry.noSchool),
+              source: String(entry.source || 'manual')
+            };
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          state.schoolMenus.push({
+            date: String(entry.date),
+            main: String(entry.main || '').trim(),
+            sides: String(entry.sides || '').trim(),
+            noSchool: Boolean(entry.noSchool),
+            source: String(entry.source || 'manual')
+          });
+        }
+      });
+    }
+
+    function parseNutrisliceUrlClient(rawUrl) {
+      var url = String(rawUrl || '').trim();
+      var m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/menu\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
+      if (m && m[2].toLowerCase() !== 'api') {
+        return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
+      }
+      m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
+      if (m) {
+        return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
+      }
+      return null;
+    }
+
+    function isNutrisliceNoiseClient(name, section) {
+      var n = String(name || '').toLowerCase();
+      var s = String(section || '').toLowerCase();
+      if (/milk|condiment|beverage|drink/.test(s)) return true;
+      if (/^(1%|2%|fat free|low fat|skim|chocolate|strawberry|white)?\s*milk\b/.test(n)) return true;
+      if (/\b(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|jelly|jam|butter|margarine|sour cream|taco sauce)\b/.test(n)) return true;
+      return false;
+    }
+
+    function parseNutrisliceWeekJsonClient(json) {
+      var out = [];
+      (json && json.days || []).forEach(function(day){
+        if (!day || !day.date) return;
+        var items = Array.isArray(day.menu_items) ? day.menu_items : [];
+        if (!items.length) return;
+        var currentSection = '';
+        var holidayText = '';
+        var entrees = [];
+        var sides = [];
+        var fallbackFoods = [];
+        items.forEach(function(item){
+          if (!item) return;
+          if (item.is_section_title) {
+            currentSection = String(item.text || '').trim();
             return;
           }
-          var added = [];
-          rawItems.forEach(function(text){
-            var gItem = { id: uid(), category: 'Other', item: text, checked: false };
-            state.groceries.push(gItem);
-            added.push(gItem);
-          });
-          saveState();
-          renderGroceries();
-          added.forEach(function(gItem){
-            postAction('addGrocery', gItem);
-          });
-          showToast('Added ' + added.length + (added.length === 1 ? ' item' : ' items') + ' to Groceries');
+          if (item.is_holiday) {
+            holidayText = String(item.text || 'No School').trim();
+            return;
+          }
+          if (!item.food && item.text) {
+            var txt = String(item.text).trim();
+            if (/no school|holiday|break|workday|closed|teacher/i.test(txt)) holidayText = holidayText || txt;
+            return;
+          }
+          if (!item.food || !item.food.name) return;
+          var name = String(item.food.name).trim();
+          var cat = String(item.food.food_category || '').toLowerCase();
+          if (!name || isNutrisliceNoiseClient(name, currentSection)) return;
+          if (cat === 'milk' || cat === 'beverage' || cat === 'condiment') return;
+          if (fallbackFoods.indexOf(name) === -1) fallbackFoods.push(name);
+          var isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(currentSection.toLowerCase());
+          var isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(currentSection.toLowerCase());
+          if (isEntreeCat && !isSideCat) {
+            if (entrees.indexOf(name) === -1) entrees.push(name);
+          } else if (isSideCat) {
+            if (sides.indexOf(name) === -1) sides.push(name);
+          }
+        });
+        if (holidayText && !entrees.length && !fallbackFoods.length) {
+          out.push({ date: String(day.date), main: holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+          return;
+        }
+        var pickedEntrees = entrees.length ? entrees.slice(0, 4) : fallbackFoods.slice(0, 3);
+        var pickedSides = sides.filter(function(s){ return pickedEntrees.indexOf(s) === -1; }).slice(0, 4);
+        if (!pickedEntrees.length && !pickedSides.length) return;
+        out.push({
+          date: String(day.date),
+          main: pickedEntrees.join(' / '),
+          sides: pickedSides.join(', '),
+          noSchool: false,
+          source: 'nutrislice'
+        });
+      });
+      return out;
+    }
+
+    async function syncNutrisliceMenuNow(rawUrl, feedbackEl) {
+      var targetUrl = String(rawUrl || config.nutrisliceUrl || '').trim();
+      if (!targetUrl) {
+        if (feedbackEl) feedbackEl.textContent = 'Paste your school\'s Nutrislice URL above (or in Settings) first.';
+        showToast('Enter a Nutrislice menu URL first');
+        return false;
+      }
+      var parsed = parseNutrisliceUrlClient(targetUrl);
+      if (!parsed) {
+        if (feedbackEl) feedbackEl.textContent = 'URL format should look like https://district.nutrislice.com/menu/school-slug/lunch';
+        return false;
+      }
+      config.nutrisliceUrl = targetUrl;
+      localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
+
+      var anchorDates = [
+        dateKey(getWeekStartSunday(0)),
+        dateKey(getWeekStartSunday(1)),
+        dateKey(getWeekStartSunday(2))
+      ];
+      if (feedbackEl) feedbackEl.textContent = 'Fetching school lunch menu from Nutrislice...';
+
+      // Prefer Apps Script server-side proxy when connected (no CORS restrictions + persists to Sheet)
+      if (config.webAppUrl && config.apiToken) {
+        try {
+          var resp = await sendPostRequest('fetchNutrisliceMenu', { menuUrl: targetUrl, dates: anchorDates });
+          if (resp && Array.isArray(resp.menus)) {
+            upsertLocalSchoolMenus(resp.menus);
+            saveState();
+            renderMeals();
+            if (document.getElementById('schoolMenuModal').classList.contains('open')) renderSchoolMenuEditRows();
+            if (document.getElementById('lunchPickerModal').classList.contains('open')) renderLunchPickerModal();
+            var msg = resp.menus.length
+              ? ('Synced ' + resp.menus.length + ' menu day' + (resp.menus.length === 1 ? '' : 's') + ' from Nutrislice!')
+              : 'Connected to Nutrislice, but no menu items are published for these weeks yet (e.g. school break).';
+            if (feedbackEl) feedbackEl.textContent = msg;
+            showToast(resp.menus.length ? ('Synced ' + resp.menus.length + ' school menu days') : 'No published menu days for selected weeks');
+            return true;
+          }
+        } catch (err) {
+          // Fall through to direct browser fetch in case Apps Script hasn't been redeployed yet
+        }
+      }
+
+      // Direct client-side fallback
+      try {
+        var collected = [];
+        for (var i = 0; i < anchorDates.length; i++) {
+          var parts = anchorDates[i].split('-');
+          var apiUrl = 'https://' + parsed.district + '.api.nutrislice.com/menu/api/weeks/school/' +
+            encodeURIComponent(parsed.school) + '/menu-type/' + encodeURIComponent(parsed.menuType) +
+            '/' + parts[0] + '/' + parts[1] + '/' + parts[2] + '/?format=json';
+          var r = await fetch(apiUrl, { cache: 'no-store' });
+          if (!r.ok) continue;
+          var json = await r.json();
+          collected = collected.concat(parseNutrisliceWeekJsonClient(json));
+        }
+        upsertLocalSchoolMenus(collected);
+        saveState();
+        renderMeals();
+        if (document.getElementById('schoolMenuModal').classList.contains('open')) renderSchoolMenuEditRows();
+        if (document.getElementById('lunchPickerModal').classList.contains('open')) renderLunchPickerModal();
+        var doneMsg = collected.length
+          ? ('Imported ' + collected.length + ' menu days from Nutrislice!')
+          : 'Reached Nutrislice, but no items were listed for these weeks (e.g. holiday break).';
+        if (feedbackEl) feedbackEl.textContent = doneMsg;
+        showToast(collected.length ? ('Imported ' + collected.length + ' menu days') : 'No menu items found for these weeks');
+        return true;
+      } catch (e) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Nutrislice blocked direct browser fetch (CORS). Connect & redeploy Apps Script for automatic server-side import, or paste the menu below.';
+        }
+        showToast('Use Apps Script sync or Paste Menu below');
+        return false;
+      }
+    }
+
+    function openLunchPickerModal(weekOffset) {
+      activeLunchPickerWeekOffset = (weekOffset === 0 || weekOffset === 1) ? weekOffset : 1;
+      renderLunchPickerModal();
+      document.getElementById('lunchPickerModal').classList.add('open');
+    }
+
+    function renderLunchPickerModal() {
+      document.getElementById('lpWeekThisBtn').classList.toggle('active', activeLunchPickerWeekOffset === 0);
+      document.getElementById('lpWeekNextBtn').classList.toggle('active', activeLunchPickerWeekOffset === 1);
+      var weekdays = getWeekDateObjects(activeLunchPickerWeekOffset).filter(function(d){ return d.getDay() >= 1 && d.getDay() <= 5; });
+      var dStats = countPickedSchoolDaysForWeek(activeLunchPickerWeekOffset, 'daughter');
+      var sStats = countPickedSchoolDaysForWeek(activeLunchPickerWeekOffset, 'son');
+      var rangeLabel = weekdays[0].toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' – ' + weekdays[4].toLocaleDateString([], { month: 'short', day: 'numeric' });
+      document.getElementById('lunchPickerSummary').innerHTML =
+        '<strong>' + (activeLunchPickerWeekOffset === 0 ? 'This Week' : 'Next Week') + ' (' + esc(rangeLabel) + '):</strong> ' +
+        'Daughter ' + dStats.picked + '/' + dStats.total + ' picked · Son ' + sStats.picked + '/' + sStats.total + ' picked';
+
+      var wrap = document.getElementById('lunchPickerDays');
+      wrap.innerHTML = weekdays.map(function(d){
+        var dk = dateKey(d);
+        var menu = getSchoolMenuForDate(dk);
+        var lc = getLunchChoiceForDate(dk);
+        var isNoSchool = menu && isTruthyFlag(menu.noSchool);
+        var dayLabel = d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+        var menuHtml = isNoSchool
+          ? '<div class="school-menu-strip no-school">' + esc(menu.main || 'No School') + '</div>'
+          : (menu && menu.main
+              ? '<div class="school-menu-strip"><strong>School Lunch:</strong> ' + esc(menu.main) + (menu.sides ? '<div class="school-menu-sides">Sides: ' + esc(menu.sides) + '</div>' : '') + '</div>'
+              : '<div class="school-menu-strip no-school">No school menu imported for this day yet.</div>');
+        return '<div class="lunch-picker-day">' +
+          '<div class="lunch-picker-day-head"><strong>' + esc(dayLabel) + '</strong>' + (dk === dateKey(new Date()) ? '<span class="today-badge">Today</span>' : '') + '</div>' +
+          menuHtml +
+          (isNoSchool ? '' :
+            '<div class="lunch-picker-kids">' +
+              '<div class="lunch-picker-kid-card">' +
+                '<span class="kid-lunch-name"><span class="dot" style="background:var(--daughter)"></span>Daughter</span>' +
+                '<div class="lunch-seg">' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.daughter === 'school' ? ' active-school' : '') + '" data-lp-set="' + esc(dk) + '" data-lp-kid="daughter" data-lp-val="school">School</button>' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.daughter === 'bring' ? ' active-bring' : '') + '" data-lp-set="' + esc(dk) + '" data-lp-kid="daughter" data-lp-val="bring">Bring</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lunch-picker-kid-card">' +
+                '<span class="kid-lunch-name"><span class="dot" style="background:var(--son)"></span>Son</span>' +
+                '<div class="lunch-seg">' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.son === 'school' ? ' active-school' : '') + '" data-lp-set="' + esc(dk) + '" data-lp-kid="son" data-lp-val="school">School</button>' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.son === 'bring' ? ' active-bring' : '') + '" data-lp-set="' + esc(dk) + '" data-lp-kid="son" data-lp-val="bring">Bring</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>') +
+        '</div>';
+      }).join('');
+
+      wrap.querySelectorAll('[data-lp-set]').forEach(function(btn){
+        btn.onclick = function(){
+          setKidLunchChoice(btn.dataset.lpSet, btn.dataset.lpKid, btn.dataset.lpVal);
         };
       });
+    }
+
+    function openSchoolMenuModal(weekOffset) {
+      activeSchoolMenuWeekOffset = (weekOffset === 0 || weekOffset === 1) ? weekOffset : activeMealsWeekOffset;
+      document.getElementById('smNutrisliceInput').value = config.nutrisliceUrl || '';
+      document.getElementById('smFetchFeedback').textContent = '';
+      document.getElementById('smPasteText').value = '';
+      renderSchoolMenuEditRows();
+      document.getElementById('schoolMenuModal').classList.add('open');
+    }
+
+    function renderSchoolMenuEditRows() {
+      document.getElementById('smWeekThisBtn').classList.toggle('active', activeSchoolMenuWeekOffset === 0);
+      document.getElementById('smWeekNextBtn').classList.toggle('active', activeSchoolMenuWeekOffset === 1);
+      var weekdays = getWeekDateObjects(activeSchoolMenuWeekOffset).filter(function(d){ return d.getDay() >= 1 && d.getDay() <= 5; });
+      var label = (activeSchoolMenuWeekOffset === 0 ? 'This Week' : 'Next Week') + ' · ' +
+        weekdays[0].toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' – ' +
+        weekdays[4].toLocaleDateString([], { month: 'short', day: 'numeric' });
+      document.getElementById('schoolMenuWeekLabel').textContent = label;
+      var wrap = document.getElementById('schoolMenuEditRows');
+      wrap.innerHTML = weekdays.map(function(d){
+        var dk = dateKey(d);
+        var menu = getSchoolMenuForDate(dk) || { date: dk, main: '', sides: '', noSchool: false };
+        var shortLabel = d.toLocaleDateString([], { weekday: 'short', month: 'numeric', day: 'numeric' });
+        return '<div class="school-menu-edit-row" data-sm-date="' + esc(dk) + '">' +
+          '<strong style="font-size:0.82rem;">' + esc(shortLabel) + '</strong>' +
+          '<input type="text" data-sm-field="main" value="' + esc(menu.main || '') + '" placeholder="Main entree(s)..." />' +
+          '<input type="text" data-sm-field="sides" value="' + esc(menu.sides || '') + '" placeholder="Sides (optional)..." />' +
+          '<label style="display:inline-flex; align-items:center; gap:4px; font-size:0.76rem; white-space:nowrap;"><input type="checkbox" data-sm-field="noSchool" ' + (isTruthyFlag(menu.noSchool) ? 'checked' : '') + ' /> No school</label>' +
+        '</div>';
+      }).join('');
+    }
+
+    function parsePastedSchoolMenu(rawText, weekOffset) {
+      var lines = String(rawText || '').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+      if (!lines.length) return 0;
+      var weekdays = getWeekDateObjects(weekOffset).filter(function(d){ return d.getDay() >= 1 && d.getDay() <= 5; });
+      var dowMap = { mon: 0, monday: 0, tue: 1, tues: 1, tuesday: 1, wed: 2, wednesday: 2, thu: 3, thur: 3, thurs: 3, thursday: 3, fri: 4, friday: 4 };
+      var updates = [];
+      lines.forEach(function(line){
+        var mIso = line.match(/^(\d{4}-\d{2}-\d{2})\s*[:\-–]\s*(.+)$/);
+        if (mIso) {
+          var val = mIso[2].trim();
+          var noSch = /no school|holiday|break|workday|closed/i.test(val);
+          updates.push({ date: mIso[1], main: val, sides: '', noSchool: noSch, source: 'paste' });
+          return;
+        }
+        var mMd = line.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*[:\-–]\s*(.+)$/);
+        if (mMd) {
+          var yr = mMd[3] ? (mMd[3].length === 2 ? 2000 + Number(mMd[3]) : Number(mMd[3])) : weekdays[0].getFullYear();
+          var dk = yr + '-' + pad2(Number(mMd[1])) + '-' + pad2(Number(mMd[2]));
+          var val2 = mMd[4].trim();
+          updates.push({ date: dk, main: val2, sides: '', noSchool: /no school|holiday|break|workday|closed/i.test(val2), source: 'paste' });
+          return;
+        }
+        var mDow = line.match(/^(mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?)\s*[:\-–]\s*(.+)$/i);
+        if (mDow) {
+          var idx = dowMap[mDow[1].toLowerCase()];
+          if (idx !== undefined && weekdays[idx]) {
+            var val3 = mDow[2].trim();
+            updates.push({ date: dateKey(weekdays[idx]), main: val3, sides: '', noSchool: /no school|holiday|break|workday|closed/i.test(val3), source: 'paste' });
+          }
+        }
+      });
+      if (updates.length) {
+        upsertLocalSchoolMenus(updates);
+        saveState();
+        renderSchoolMenuEditRows();
+      }
+      return updates.length;
+    }
+
+    /* ==================== PANTRY CHECK GROCERY IMPORTER ==================== */
+    function isAlreadyInGroceries(itemName) {
+      var target = String(itemName || '').trim().toLowerCase();
+      if (!target) return false;
+      return (state.groceries || []).some(function(g){
+        return String(g.item || '').trim().toLowerCase() === target;
+      });
+    }
+
+    function openPantryCheckModal(headingText, rawIngredients) {
+      var seen = {};
+      pantryDraftItems = [];
+      (rawIngredients || []).forEach(function(entry){
+        var name = typeof entry === 'string' ? entry.trim() : String((entry && entry.item) || '').trim();
+        if (!name) return;
+        var norm = name.toLowerCase();
+        if (seen[norm]) return;
+        seen[norm] = true;
+        var cat = (entry && entry.category && GROCERY_CATEGORIES.indexOf(entry.category) !== -1)
+          ? entry.category
+          : guessGroceryCategory(name);
+        var dup = isAlreadyInGroceries(name);
+        pantryDraftItems.push({
+          item: name,
+          category: cat,
+          alreadyOnList: dup,
+          selected: !dup
+        });
+      });
+
+      if (!pantryDraftItems.length) {
+        showToast('No ingredients found to add');
+        return;
+      }
+
+      document.getElementById('pantryCheckHeading').textContent = headingText || 'Add Ingredients to Groceries';
+      renderPantryCheckList();
+      document.getElementById('pantryCheckModal').classList.add('open');
+    }
+
+    function renderPantryCheckList() {
+      var wrap = document.getElementById('pantryCheckList');
+      wrap.innerHTML = pantryDraftItems.map(function(row, idx){
+        return '<div class="pantry-row">' +
+          '<input type="checkbox" data-pantry-idx="' + idx + '" ' + (row.selected ? 'checked' : '') + ' />' +
+          '<div><span style="font-weight:600;">' + esc(row.item) + '</span>' +
+            (row.alreadyOnList ? '<span class="pantry-dup-tag">Already on list</span>' : '') +
+          '</div>' +
+          '<select data-pantry-cat="' + idx + '">' +
+            GROCERY_CATEGORIES.map(function(c){
+              return '<option' + (c === row.category ? ' selected' : '') + '>' + esc(c) + '</option>';
+            }).join('') +
+          '</select>' +
+        '</div>';
+      }).join('');
+
+      wrap.querySelectorAll('[data-pantry-idx]').forEach(function(cb){
+        cb.onchange = function(){
+          pantryDraftItems[Number(cb.dataset.pantryIdx)].selected = cb.checked;
+        };
+      });
+      wrap.querySelectorAll('[data-pantry-cat]').forEach(function(sel){
+        sel.onchange = function(){
+          pantryDraftItems[Number(sel.dataset.pantryCat)].category = sel.value;
+        };
+      });
+    }
+
+    /* ==================== WEEKLY MEALS PLANNER ==================== */
+    function getIngredientsForMealRecord(rec) {
+      var out = [];
+      if (rec.meta && rec.meta.recipeId) {
+        var recipe = (state.recipes || []).find(function(r){ return String(r.id) === String(rec.meta.recipeId); });
+        if (recipe && recipe.ingredients && recipe.ingredients.length) {
+          out = out.concat(recipe.ingredients);
+        }
+      }
+      if (rec.notes) {
+        rec.notes.split(',').map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(txt){
+          out.push({ item: txt, category: guessGroceryCategory(txt) });
+        });
+      }
+      if (!out.length && rec.meal) {
+        out.push({ item: rec.meal, category: guessGroceryCategory(rec.meal) });
+      }
+      return out;
+    }
+
+    function renderMeals() {
+      state.recipes = (state.recipes || []).map(normalizeRecipe);
+      document.getElementById('mealsWeekThisBtn').classList.toggle('active', activeMealsWeekOffset === 0);
+      document.getElementById('mealsWeekNextBtn').classList.toggle('active', activeMealsWeekOffset === 1);
+
+      var weekDays = getWeekDateObjects(activeMealsWeekOffset);
+      var rangeStr = weekDays[0].toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' – ' +
+        weekDays[6].toLocaleDateString([], { month: 'short', day: 'numeric' });
+      document.getElementById('mealsWeekRangeLabel').textContent = rangeStr;
+
+      var todayStr = dateKey(new Date());
+      var container = document.getElementById('mealsContainer');
+      container.innerHTML = weekDays.map(function(d){
+        var dk = dateKey(d);
+        var isToday = dk === todayStr;
+        var isWeekday = d.getDay() >= 1 && d.getDay() <= 5;
+        var dayName = d.toLocaleDateString([], { weekday: 'long' });
+        var dateShort = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        var rec = getMealRecordForDate(d);
+        var meta = rec.meta || {};
+        var menu = isWeekday ? getSchoolMenuForDate(dk) : null;
+        var lc = isWeekday ? getLunchChoiceForDate(dk) : null;
+        var isNoSchool = menu && isTruthyFlag(menu.noSchool);
+        var linkedRecipe = meta.recipeId ? state.recipes.find(function(r){ return String(r.id) === String(meta.recipeId); }) : null;
+        var recipeUrl = meta.recipeUrl || (linkedRecipe && linkedRecipe.url) || '';
+
+        var cookVal = meta.cook || '';
+        var cookIsCustom = cookVal && DINNER_COOK_PRESETS.indexOf(cookVal) === -1;
+
+        // Build Lunch slot HTML
+        var lunchBodyHtml = '';
+        if (isWeekday) {
+          if (isNoSchool) {
+            lunchBodyHtml += '<div class="school-menu-strip no-school">🏫 ' + esc(menu.main || 'No School') + '</div>';
+          } else if (menu && menu.main) {
+            lunchBodyHtml += '<div class="school-menu-strip"><strong>🏫 School:</strong> ' + esc(menu.main) +
+              (menu.sides ? '<div class="school-menu-sides">' + esc(menu.sides) + '</div>' : '') + '</div>';
+          } else {
+            lunchBodyHtml += '<div class="school-menu-strip no-school">No school menu yet · <button type="button" class="btn sm" style="padding:1px 6px; font-size:0.7rem;" data-open-school-menu="1">Import</button></div>';
+          }
+          if (!isNoSchool) {
+            lunchBodyHtml +=
+              '<div class="kid-lunch-row">' +
+                '<span class="kid-lunch-name"><span class="dot" style="background:var(--daughter)"></span>Daughter</span>' +
+                '<div class="lunch-seg">' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.daughter === 'school' ? ' active-school' : '') + '" data-meal-lunch="' + esc(dk) + '" data-kid="daughter" data-val="school">School</button>' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.daughter === 'bring' ? ' active-bring' : '') + '" data-meal-lunch="' + esc(dk) + '" data-kid="daughter" data-val="bring">Bring</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="kid-lunch-row">' +
+                '<span class="kid-lunch-name"><span class="dot" style="background:var(--son)"></span>Son</span>' +
+                '<div class="lunch-seg">' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.son === 'school' ? ' active-school' : '') + '" data-meal-lunch="' + esc(dk) + '" data-kid="son" data-val="school">School</button>' +
+                  '<button type="button" class="lunch-seg-btn' + (lc.son === 'bring' ? ' active-bring' : '') + '" data-meal-lunch="' + esc(dk) + '" data-kid="son" data-val="bring">Bring</button>' +
+                '</div>' +
+              '</div>';
+            if (lc.daughter === 'bring' || lc.son === 'bring') {
+              var bringNames = [];
+              if (lc.daughter === 'bring') bringNames.push('Daughter');
+              if (lc.son === 'bring') bringNames.push('Son');
+              lunchBodyHtml += '<div class="lunch-pack-hint">↳ Morning "Pack lunch" chore for ' + esc(bringNames.join(' & ')) + '</div>';
+            }
+          }
+        }
+        lunchBodyHtml += '<input type="text" class="parent-lunch-input" value="' + esc(meta.parentLunch || '') + '" placeholder="' + (isWeekday ? 'Parents lunch...' : 'Family lunch...') + '" data-meal-dk="' + esc(dk) + '" data-meal-prop="parentLunch" />';
+
+        // Recipe link badge
+        var recipeBarHtml = '';
+        if (linkedRecipe || recipeUrl) {
+          recipeBarHtml = '<div class="dinner-recipe-bar">';
+          if (recipeUrl) {
+            recipeBarHtml += '<a class="recipe-link-pill" href="' + esc(recipeUrl) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(linkedRecipe ? linkedRecipe.title : 'Open Recipe Link') + '</a>';
+          } else if (linkedRecipe) {
+            recipeBarHtml += '<span class="recipe-link-pill">📖 ' + esc(linkedRecipe.title) + ' (' + linkedRecipe.ingredients.length + ' ing.)</span>';
+          }
+          if (rec.notes) recipeBarHtml += '<span>' + esc(rec.notes) + '</span>';
+          recipeBarHtml += '</div>';
+        } else if (rec.notes) {
+          recipeBarHtml = '<div class="dinner-recipe-bar"><span>' + esc(rec.notes) + '</span></div>';
+        }
+
+        return '<div class="meal-day-card' + (isToday ? ' today-meal' : '') + '">' +
+          '<div class="meal-day-top">' +
+            '<div class="meal-day-title"><span>' + esc(dayName) + '</span><span class="meal-day-date">' + esc(dateShort) + '</span>' + (isToday ? '<span class="today-badge">Today</span>' : '') + '</div>' +
+            '<div class="dinner-quick-chips">' +
+              '<button type="button" class="quick-meal-chip" data-quick-dinner="' + esc(dk) + '" data-quick-val="Leftovers" data-quick-cook="Leftovers">Leftovers</button>' +
+              '<button type="button" class="quick-meal-chip" data-quick-dinner="' + esc(dk) + '" data-quick-val="Takeout" data-quick-cook="Takeout">Takeout</button>' +
+              '<button type="button" class="quick-meal-chip" data-quick-dinner="' + esc(dk) + '" data-quick-val="Eating Out" data-quick-cook="Takeout">Eating Out</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="meal-day-cols">' +
+            '<div class="meal-slot">' +
+              '<div class="meal-slot-head"><span>🌅 Breakfast</span></div>' +
+              '<input type="text" value="' + esc(meta.breakfast || '') + '" placeholder="e.g. Oatmeal, eggs..." data-meal-dk="' + esc(dk) + '" data-meal-prop="breakfast" />' +
+            '</div>' +
+            '<div class="meal-slot">' +
+              '<div class="meal-slot-head"><span>🥪 Lunch</span>' + (isWeekday ? '<span>Kids + Parents</span>' : '<span>Weekend</span>') + '</div>' +
+              lunchBodyHtml +
+            '</div>' +
+            '<div class="meal-slot">' +
+              '<div class="meal-slot-head"><span>🍽️ Dinner</span>' + (cookVal ? '<span style="color:var(--accent-text);">Cook: ' + esc(cookVal) + '</span>' : '<span>Unassigned cook</span>') + '</div>' +
+              '<div class="dinner-main-row">' +
+                '<input type="text" value="' + esc(rec.meal || '') + '" placeholder="Plan dinner..." data-meal-dk="' + esc(dk) + '" data-meal-prop="meal" />' +
+              '</div>' +
+              '<div class="dinner-controls-row">' +
+                '<select data-meal-cook="' + esc(dk) + '" aria-label="Dinner cook">' +
+                  '<option value="">Cook: Choose...</option>' +
+                  DINNER_COOK_PRESETS.map(function(p){
+                    return '<option value="' + esc(p) + '"' + (cookVal === p ? ' selected' : '') + '>Cook: ' + esc(p) + '</option>';
+                  }).join('') +
+                  (cookIsCustom ? '<option value="' + esc(cookVal) + '" selected>Cook: ' + esc(cookVal) + '</option>' : '') +
+                  '<option value="__custom__">Cook: Fill in name...</option>' +
+                '</select>' +
+                '<button class="btn sm" type="button" data-open-dinner-recipe="' + esc(dk) + '">' + (linkedRecipe || recipeUrl ? 'Recipe ✓' : '+ Recipe / Link') + '</button>' +
+                '<button class="btn sm" type="button" data-meal-pantry="' + esc(dk) + '">+ Groceries</button>' +
+              '</div>' +
+              recipeBarHtml +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      // Bind inputs (auto-save on change)
+      container.querySelectorAll('[data-meal-dk][data-meal-prop]').forEach(function(inp){
+        inp.onchange = function(){
+          var dk = inp.dataset.mealDk;
+          var prop = inp.dataset.mealProp;
+          var val = inp.value.trim();
+          if (prop === 'meal') {
+            upsertMealRecord(dk, { meal: val });
+          } else {
+            var mPatch = {};
+            mPatch[prop] = val;
+            upsertMealRecord(dk, { meta: mPatch });
+          }
+          showToast('Saved meal plan');
+        };
+      });
+
+      container.querySelectorAll('[data-meal-cook]').forEach(function(sel){
+        sel.onchange = function(){
+          var dk = sel.dataset.mealCook;
+          var val = sel.value;
+          if (val === '__custom__') {
+            var custom = window.prompt('Who is cooking dinner?');
+            val = custom ? custom.trim() : '';
+          }
+          upsertMealRecord(dk, { meta: { cook: val } });
+          renderMeals();
+          showToast(val ? ('Cook set to ' + val) : 'Cook cleared');
+        };
+      });
+
+      container.querySelectorAll('[data-meal-lunch]').forEach(function(btn){
+        btn.onclick = function(){
+          setKidLunchChoice(btn.dataset.mealLunch, btn.dataset.kid, btn.dataset.val);
+        };
+      });
+
+      container.querySelectorAll('[data-quick-dinner]').forEach(function(btn){
+        btn.onclick = function(){
+          var dk = btn.dataset.quickDinner;
+          upsertMealRecord(dk, {
+            meal: btn.dataset.quickVal,
+            meta: { cook: btn.dataset.quickCook, recipeId: '', recipeUrl: '' }
+          });
+          renderMeals();
+          showToast('Set dinner to ' + btn.dataset.quickVal);
+        };
+      });
+
+      container.querySelectorAll('[data-open-school-menu]').forEach(function(btn){
+        btn.onclick = function(){ openSchoolMenuModal(activeMealsWeekOffset); };
+      });
+
+      container.querySelectorAll('[data-open-dinner-recipe]').forEach(function(btn){
+        btn.onclick = function(){ openDinnerRecipeModal(btn.dataset.openDinnerRecipe); };
+      });
+
+      container.querySelectorAll('[data-meal-pantry]').forEach(function(btn){
+        btn.onclick = function(){
+          var dk = btn.dataset.mealPantry;
+          var dObj = parseLocalDateKey(dk) || new Date();
+          var rec = getMealRecordForDate(dObj);
+          var ings = getIngredientsForMealRecord(rec);
+          if (!ings.length) {
+            showToast('Add a dinner or attach a recipe first');
+            return;
+          }
+          openPantryCheckModal('Add Groceries: ' + (rec.meal || dk), ings);
+        };
+      });
+
+      renderRecipes();
+    }
+
+    function openDinnerRecipeModal(dateKeyStr) {
+      activeDinnerModalDateKey = dateKeyStr;
+      var dObj = parseLocalDateKey(dateKeyStr) || new Date();
+      var rec = getMealRecordForDate(dObj);
+      var dayLabel = dObj.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+      document.getElementById('dinnerRecipeModalTitle').textContent = 'Recipe for ' + dayLabel;
+      var sel = document.getElementById('drPickSaved');
+      var recipes = (state.recipes || []).map(normalizeRecipe).sort(function(a, b){
+        if (a.favorite !== b.favorite) return a.favorite ? -1 : 1;
+        return a.title.localeCompare(b.title);
+      });
+      sel.innerHTML = '<option value="">— None (type meal or link below) —</option>' +
+        recipes.map(function(r){
+          var selected = rec.meta && rec.meta.recipeId === r.id ? ' selected' : '';
+          return '<option value="' + esc(r.id) + '"' + selected + '>' + (r.favorite ? '★ ' : '') + esc(r.title) + ' (' + r.ingredients.length + ' ing.)</option>';
+        }).join('');
+      document.getElementById('drCustomUrl').value = (rec.meta && rec.meta.recipeUrl) || '';
+      document.getElementById('drNotes').value = rec.notes || '';
+      document.getElementById('dinnerRecipeModal').classList.add('open');
+    }
+
+    /* ==================== FAMILY RECIPE BOX ==================== */
+    function renderRecipes() {
+      state.recipes = (state.recipes || []).map(normalizeRecipe);
+      var q = recipeSearchQuery.trim().toLowerCase();
+      var favBtn = document.getElementById('recipeFavOnlyBtn');
+      if (favBtn) favBtn.classList.toggle('primary', recipeFavOnly);
+
+      var filtered = state.recipes.filter(function(r){
+        if (recipeFavOnly && !r.favorite) return false;
+        if (!q) return true;
+        var hay = (r.title + ' ' + r.notes + ' ' + r.ingredients.map(function(i){ return i.item; }).join(' ')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }).sort(function(a, b){
+        if (a.favorite !== b.favorite) return a.favorite ? -1 : 1;
+        return a.title.localeCompare(b.title);
+      });
+
+      var weekDays = getWeekDateObjects(activeMealsWeekOffset);
+      var dayOptionsHtml = '<option value="">Plan for...</option>' + weekDays.map(function(d){
+        var dk = dateKey(d);
+        return '<option value="' + esc(dk) + '">' + esc(d.toLocaleDateString([], { weekday: 'short', month: 'numeric', day: 'numeric' })) + '</option>';
+      }).join('');
+
+      var grid = document.getElementById('recipesGrid');
+      if (!grid) return;
+      grid.innerHTML = filtered.map(function(r){
+        var ingNames = r.ingredients.map(function(i){ return i.item; });
+        return '<div class="recipe-card">' +
+          '<div class="recipe-card-head">' +
+            '<div class="recipe-card-title">' + esc(r.title) + '</div>' +
+            '<button type="button" class="recipe-star-btn' + (r.favorite ? ' starred' : '') + '" data-star-recipe="' + esc(r.id) + '" aria-label="Toggle favorite">' + (r.favorite ? '★' : '☆') + '</button>' +
+          '</div>' +
+          (r.url ? '<div><a class="recipe-link-pill" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">🔗 Open Online Recipe</a></div>' : '') +
+          (r.notes ? '<div style="font-size:0.76rem; color:var(--muted);">' + esc(r.notes) + '</div>' : '') +
+          '<div class="recipe-ing-preview">' + (ingNames.length ? ('<strong>' + ingNames.length + ' ingredients:</strong> ' + esc(ingNames.join(', '))) : 'No ingredients saved yet.') + '</div>' +
+          '<div class="recipe-card-actions">' +
+            '<select data-assign-recipe="' + esc(r.id) + '" style="padding:4px 7px; font-size:0.75rem;">' + dayOptionsHtml + '</select>' +
+            '<button class="btn sm" type="button" data-recipe-pantry="' + esc(r.id) + '">+ Groceries</button>' +
+            '<button class="btn sm" type="button" data-edit-recipe="' + esc(r.id) + '">Edit</button>' +
+            '<button class="btn sm" type="button" data-del-tab="Recipes" data-del-id="' + esc(r.id) + '" aria-label="Delete recipe">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') || '<div style="color:var(--muted); font-size:0.86rem;">No matching recipes yet. Click <strong>+ New Recipe</strong> to save a family favorite or link!</div>';
+
+      grid.querySelectorAll('[data-star-recipe]').forEach(function(btn){
+        btn.onclick = function(){
+          var rec = state.recipes.find(function(r){ return String(r.id) === btn.dataset.starRecipe; });
+          if (!rec) return;
+          rec.favorite = !rec.favorite;
+          saveState();
+          renderRecipes();
+          postAction('saveRecipe', { recipe: rec });
+        };
+      });
+
+      grid.querySelectorAll('[data-assign-recipe]').forEach(function(sel){
+        sel.onchange = function(){
+          var dk = sel.value;
+          if (!dk) return;
+          var rec = state.recipes.find(function(r){ return String(r.id) === sel.dataset.assignRecipe; });
+          if (!rec) return;
+          upsertMealRecord(dk, {
+            meal: rec.title,
+            meta: { recipeId: rec.id, recipeUrl: rec.url || '' }
+          });
+          renderMeals();
+          showToast('Planned ' + rec.title);
+        };
+      });
+
+      grid.querySelectorAll('[data-recipe-pantry]').forEach(function(btn){
+        btn.onclick = function(){
+          var rec = state.recipes.find(function(r){ return String(r.id) === btn.dataset.recipePantry; });
+          if (!rec) return;
+          var ings = rec.ingredients.length ? rec.ingredients : [{ item: rec.title, category: 'Other' }];
+          openPantryCheckModal('Add Groceries: ' + rec.title, ings);
+        };
+      });
+
+      grid.querySelectorAll('[data-edit-recipe]').forEach(function(btn){
+        btn.onclick = function(){
+          var rec = state.recipes.find(function(r){ return String(r.id) === btn.dataset.editRecipe; });
+          if (rec) openRecipeModal(rec);
+        };
+      });
+
+      bindDeleteButtons(grid);
+    }
+
+    function openRecipeModal(recipe) {
+      var r = recipe ? normalizeRecipe(recipe) : null;
+      editingRecipeId = r ? r.id : null;
+      document.getElementById('recipeModalHeading').textContent = r ? 'Edit Recipe' : 'New Recipe';
+      document.getElementById('recTitle').value = r ? r.title : '';
+      document.getElementById('recUrl').value = r ? (r.url || '') : '';
+      document.getElementById('recIngredients').value = r ? r.ingredients.map(function(i){ return i.item; }).join('\n') : '';
+      document.getElementById('recNotes').value = r ? (r.notes || '') : '';
+      document.getElementById('recFavorite').checked = r ? Boolean(r.favorite) : false;
+      document.getElementById('recipeModal').classList.add('open');
     }
 
     /* ==================== GROCERIES ==================== */
@@ -3295,7 +4811,7 @@
 
       var container = document.getElementById('groceriesList');
       if (!items.length) {
-        container.innerHTML = '<div style="color:var(--muted);">Grocery list is empty.</div>';
+        container.innerHTML = '<div style="color:var(--muted); margin-bottom:10px;">Grocery list is empty.</div>';
         return;
       }
 
@@ -3305,7 +4821,7 @@
         if (categories.indexOf(cat) === -1) categories.push(cat);
       });
 
-      container.innerHTML = categories.map(function(cat){
+      container.innerHTML = '<div class="groceries-grid">' + categories.map(function(cat){
         var groupItems = items.filter(function(g){ return ((g.category || 'Other').trim() || 'Other') === cat; });
         if (!groupItems.length) return '';
         var remaining = groupItems.filter(function(g){ return !isTruthyFlag(g.checked); }).length;
@@ -3318,7 +4834,7 @@
               '<button class="btn sm" type="button" data-del-tab="Groceries" data-del-id="' + esc(g.id) + '" aria-label="Delete grocery item">✕</button></div>';
           }).join('') +
         '</div>';
-      }).join('');
+      }).join('') + '</div>';
 
       container.querySelectorAll('[data-toggle-groc]').forEach(function(cb){
         cb.onchange = function(){
@@ -3515,6 +5031,7 @@
           if (tab === 'Chores') renderChores();
           else if (tab === 'Packing') { renderPacking(); renderCalendar(); }
           else if (tab === 'Groceries') renderGroceries();
+          else if (tab === 'Recipes') { renderRecipes(); renderMeals(); }
           else if (tab === 'Notes') renderNotes();
           else renderAll();
           postAction('deleteRow', { tab: tab, id: id });
@@ -3535,7 +5052,9 @@
       var nowMs = Date.now();
       var el = document.getElementById('ssNext');
       var tonight = getTonightMeal();
-      var dinnerLine = tonight ? '<div class="ss-dinner-line"><strong>Tonight\'s Dinner:</strong> ' + esc(tonight.meal) + '</div>' : '';
+      var dinnerLine = tonight
+        ? '<div class="ss-dinner-line"><strong>Tonight\'s Dinner:</strong> ' + esc(tonight.meal) + (tonight.cook ? ' · Cook: ' + esc(tonight.cook) : '') + '</div>'
+        : '';
       if (!next) {
         el.innerHTML = '<div class="ss-next-label">Schedule</div><div class="ss-next-title">No upcoming events</div>' + dinnerLine;
         return;
@@ -3624,6 +5143,8 @@
     document.getElementById('saveChoreModalBtn').onclick = function(){
       var title = document.getElementById('cmTitle').value.trim();
       if (!title) { showToast('Please enter a chore title'); return; }
+      var timeOfDay = document.getElementById('cmTimeOfDay').value || 'morning';
+      var actionType = document.getElementById('cmActionType').value || '';
       var kind = document.getElementById('cmKind').value;
       var stars = Math.min(5, Math.max(1, Number(document.getElementById('cmStars').value || 1)));
       var freq = document.getElementById('cmFrequency').value;
@@ -3647,6 +5168,8 @@
       var prevMeta = existing && existing.meta ? existing.meta : {};
       var todayStr = dateKey(new Date());
       var newMeta = {
+        timeOfDay: timeOfDay,
+        actionType: actionType,
         kind: kind,
         frequency: freq,
         daysOfWeek: freq === 'days' ? (selectedDows.length ? selectedDows : [new Date().getDay()]) : [],
@@ -3687,6 +5210,7 @@
 
     document.getElementById('resetChoresBtn').onclick = function(){
       var today = new Date();
+      var todayStr = dateKey(today);
       var toSave = [];
       var toDelete = [];
       state.chores = (state.chores || []).map(normalizeChore).filter(function(c){
@@ -3705,6 +5229,11 @@
         }
         return true;
       });
+      var todayChoice = getLunchChoiceForDate(todayStr);
+      if (todayChoice.daughterPacked || todayChoice.sonPacked) {
+        var updatedLc = upsertLocalLunchChoice(todayStr, { daughterPacked: false, sonPacked: false });
+        postAction('saveLunchChoice', updatedLc);
+      }
       saveState();
       renderChores();
       toSave.forEach(function(c){ postAction('saveChore', { chore: serializeChoreForPost(c) }); });
@@ -3726,6 +5255,214 @@
       renderChores();
       removed.forEach(function(id){ postAction('deleteRow', { tab: 'Chores', id: id }); });
       showToast('Cleared completed one-time chores');
+    };
+
+    /* Meals, Lunch Picker, School Menu, Recipe Box & Pantry Check Wiring */
+    document.querySelectorAll('[data-meals-week]').forEach(function(btn){
+      btn.onclick = function(){
+        activeMealsWeekOffset = Number(btn.dataset.mealsWeek || 0);
+        renderMeals();
+      };
+    });
+    document.getElementById('openSchoolMenuBtn').onclick = function(){ openSchoolMenuModal(activeMealsWeekOffset); };
+    document.getElementById('openLunchPickerBtn').onclick = function(){ openLunchPickerModal(activeMealsWeekOffset); };
+    document.getElementById('addWeekGroceriesBtn').onclick = function(){
+      var weekDays = getWeekDateObjects(activeMealsWeekOffset);
+      var allIngs = [];
+      weekDays.forEach(function(d){
+        var rec = getMealRecordForDate(d);
+        if (rec.meal || (rec.meta && rec.meta.recipeId) || rec.notes) {
+          allIngs = allIngs.concat(getIngredientsForMealRecord(rec));
+        }
+      });
+      if (!allIngs.length) {
+        showToast('Plan at least one dinner or attach a recipe for this week first');
+        return;
+      }
+      openPantryCheckModal((activeMealsWeekOffset === 0 ? 'This Week\'s' : 'Next Week\'s') + ' Dinner Groceries', allIngs);
+    };
+
+    document.getElementById('recipeSearchInput').oninput = function(e){
+      recipeSearchQuery = e.target.value || '';
+      renderRecipes();
+    };
+    document.getElementById('recipeFavOnlyBtn').onclick = function(){
+      recipeFavOnly = !recipeFavOnly;
+      renderRecipes();
+    };
+    document.getElementById('openNewRecipeBtn').onclick = function(){ openRecipeModal(null); };
+
+    document.querySelectorAll('[data-lp-week]').forEach(function(btn){
+      btn.onclick = function(){
+        activeLunchPickerWeekOffset = Number(btn.dataset.lpWeek || 0);
+        renderLunchPickerModal();
+      };
+    });
+    document.getElementById('lpSyncMenuBtn').onclick = function(){
+      if (!config.nutrisliceUrl) {
+        document.getElementById('lunchPickerModal').classList.remove('open');
+        openSchoolMenuModal(activeLunchPickerWeekOffset);
+        return;
+      }
+      syncNutrisliceMenuNow(config.nutrisliceUrl, null);
+    };
+    document.getElementById('lpEditMenuBtn').onclick = function(){
+      document.getElementById('lunchPickerModal').classList.remove('open');
+      openSchoolMenuModal(activeLunchPickerWeekOffset);
+    };
+    document.getElementById('closeLunchPickerBtn').onclick = function(){
+      document.getElementById('lunchPickerModal').classList.remove('open');
+    };
+
+    document.querySelectorAll('[data-sm-week]').forEach(function(btn){
+      btn.onclick = function(){
+        activeSchoolMenuWeekOffset = Number(btn.dataset.smWeek || 0);
+        renderSchoolMenuEditRows();
+      };
+    });
+    document.getElementById('smFetchNutrisliceBtn').onclick = function(){
+      var urlVal = document.getElementById('smNutrisliceInput').value.trim();
+      syncNutrisliceMenuNow(urlVal, document.getElementById('smFetchFeedback'));
+    };
+    document.getElementById('smParsePasteBtn').onclick = function(){
+      var txt = document.getElementById('smPasteText').value;
+      var count = parsePastedSchoolMenu(txt, activeSchoolMenuWeekOffset);
+      if (count > 0) {
+        document.getElementById('smFetchFeedback').textContent = 'Parsed ' + count + ' day' + (count === 1 ? '' : 's') + ' into the form below. Click Save Menu to persist.';
+        showToast('Parsed ' + count + ' menu days');
+      } else {
+        showToast('No matching day lines found (use e.g. Mon: Chicken Tenders)');
+      }
+    };
+    document.getElementById('closeSchoolMenuBtn').onclick = function(){
+      document.getElementById('schoolMenuModal').classList.remove('open');
+    };
+    document.getElementById('saveSchoolMenuBtn').onclick = function(){
+      var urlVal = document.getElementById('smNutrisliceInput').value.trim();
+      if (urlVal !== (config.nutrisliceUrl || '')) {
+        config.nutrisliceUrl = urlVal;
+        localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
+      }
+      var batch = [];
+      document.querySelectorAll('#schoolMenuEditRows [data-sm-date]').forEach(function(row){
+        var dk = row.dataset.smDate;
+        var mainVal = row.querySelector('[data-sm-field="main"]').value.trim();
+        var sidesVal = row.querySelector('[data-sm-field="sides"]').value.trim();
+        var noSch = row.querySelector('[data-sm-field="noSchool"]').checked;
+        if (mainVal || sidesVal || noSch) {
+          batch.push({ date: dk, main: mainVal || (noSch ? 'No School' : ''), sides: sidesVal, noSchool: noSch, source: 'manual' });
+        }
+      });
+      if (batch.length) {
+        upsertLocalSchoolMenus(batch);
+        saveState();
+        postAction('saveSchoolMenuBatch', { menus: batch });
+      }
+      document.getElementById('schoolMenuModal').classList.remove('open');
+      renderMeals();
+      if (document.getElementById('lunchPickerModal').classList.contains('open')) renderLunchPickerModal();
+      showToast('School menu saved');
+    };
+
+    document.getElementById('closeRecipeModalBtn').onclick = function(){
+      document.getElementById('recipeModal').classList.remove('open');
+    };
+    document.getElementById('saveRecipeModalBtn').onclick = function(){
+      var title = document.getElementById('recTitle').value.trim();
+      if (!title) { showToast('Please enter a recipe title'); return; }
+      var url = document.getElementById('recUrl').value.trim();
+      var notes = document.getElementById('recNotes').value.trim();
+      var favorite = Boolean(document.getElementById('recFavorite').checked);
+      var rawLines = document.getElementById('recIngredients').value.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+      var ingredients = rawLines.map(function(line){
+        return { item: line, category: guessGroceryCategory(line) };
+      });
+      var existing = editingRecipeId
+        ? state.recipes.find(function(r){ return String(r.id) === String(editingRecipeId); })
+        : null;
+      var saved;
+      if (existing) {
+        existing.title = title;
+        existing.url = url;
+        existing.notes = notes;
+        existing.favorite = favorite;
+        existing.ingredients = ingredients;
+        saved = existing;
+      } else {
+        saved = normalizeRecipe({ id: uid(), title: title, url: url, notes: notes, favorite: favorite, ingredients: ingredients });
+        state.recipes.unshift(saved);
+      }
+      document.getElementById('recipeModal').classList.remove('open');
+      saveState();
+      renderRecipes();
+      renderMeals();
+      postAction('saveRecipe', { recipe: saved });
+      showToast(existing ? 'Recipe updated' : 'Recipe saved');
+    };
+
+    document.getElementById('drPickSaved').onchange = function(e){
+      var rid = e.target.value;
+      if (!rid) return;
+      var rec = (state.recipes || []).find(function(r){ return String(r.id) === String(rid); });
+      if (rec && rec.url) document.getElementById('drCustomUrl').value = rec.url;
+    };
+    document.getElementById('drCreateNewRecipeBtn').onclick = function(){
+      var dk = activeDinnerModalDateKey;
+      var dObj = dk ? parseLocalDateKey(dk) : null;
+      var mealRec = dObj ? getMealRecordForDate(dObj) : null;
+      document.getElementById('dinnerRecipeModal').classList.remove('open');
+      openRecipeModal(null);
+      if (mealRec && mealRec.meal) document.getElementById('recTitle').value = mealRec.meal;
+      var urlVal = document.getElementById('drCustomUrl').value.trim();
+      if (urlVal) document.getElementById('recUrl').value = urlVal;
+    };
+    document.getElementById('closeDinnerRecipeBtn').onclick = function(){
+      document.getElementById('dinnerRecipeModal').classList.remove('open');
+    };
+    document.getElementById('saveDinnerRecipeBtn').onclick = function(){
+      if (!activeDinnerModalDateKey) return;
+      var rid = document.getElementById('drPickSaved').value;
+      var customUrl = document.getElementById('drCustomUrl').value.trim();
+      var notesVal = document.getElementById('drNotes').value.trim();
+      var linked = rid ? (state.recipes || []).find(function(r){ return String(r.id) === String(rid); }) : null;
+      var patch = {
+        notes: notesVal,
+        meta: {
+          recipeId: rid || '',
+          recipeUrl: customUrl || (linked && linked.url) || ''
+        }
+      };
+      if (linked) patch.meal = linked.title;
+      upsertMealRecord(activeDinnerModalDateKey, patch);
+      document.getElementById('dinnerRecipeModal').classList.remove('open');
+      renderMeals();
+      showToast('Updated dinner recipe');
+    };
+
+    document.getElementById('pantrySelectAllBtn').onclick = function(){
+      pantryDraftItems.forEach(function(row){ row.selected = !row.alreadyOnList; });
+      renderPantryCheckList();
+    };
+    document.getElementById('closePantryCheckBtn').onclick = function(){
+      document.getElementById('pantryCheckModal').classList.remove('open');
+    };
+    document.getElementById('confirmPantryAddBtn').onclick = function(){
+      var chosen = pantryDraftItems.filter(function(r){ return r.selected; });
+      if (!chosen.length) {
+        showToast('No items selected');
+        return;
+      }
+      var added = [];
+      chosen.forEach(function(r){
+        var gItem = { id: uid(), category: r.category || 'Other', item: r.item, checked: false };
+        state.groceries.push(gItem);
+        added.push(gItem);
+      });
+      document.getElementById('pantryCheckModal').classList.remove('open');
+      saveState();
+      renderGroceries();
+      added.forEach(function(gItem){ postAction('addGrocery', gItem); });
+      showToast('Added ' + added.length + (added.length === 1 ? ' item' : ' items') + ' to Groceries');
     };
 
     /* Packing List Modal Wiring */
@@ -3956,6 +5693,7 @@
       document.getElementById('cfgIdleMinutes').value = String(config.idleMinutes == null ? 0 : config.idleMinutes);
       document.getElementById('cfgDaughterKeywords').value = config.daughterKeywords != null ? config.daughterKeywords : 'daughter';
       document.getElementById('cfgSonKeywords').value = config.sonKeywords != null ? config.sonKeywords : 'son';
+      document.getElementById('cfgNutrisliceUrl').value = config.nutrisliceUrl || '';
       syncNightTimesRowState();
       document.getElementById('settingsFeedback').textContent = '';
       settingsModal.classList.add('open');
@@ -3976,7 +5714,8 @@
         nightEnd: document.getElementById('cfgNightEnd').value || '06:30',
         idleMinutes: Number(document.getElementById('cfgIdleMinutes').value || 0),
         daughterKeywords: document.getElementById('cfgDaughterKeywords').value.trim() || 'daughter',
-        sonKeywords: document.getElementById('cfgSonKeywords').value.trim() || 'son'
+        sonKeywords: document.getElementById('cfgSonKeywords').value.trim() || 'son',
+        nutrisliceUrl: document.getElementById('cfgNutrisliceUrl').value.trim()
       };
       localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
       manualThemeOverride = null;
@@ -4083,20 +5822,36 @@
         return;
       }
       resetClearMealsBtn();
+      var weekDays = getWeekDateObjects(activeMealsWeekOffset);
+      var weekKeys = weekDays.map(dateKey);
       var toSave = [];
-      (state.meals || []).forEach(function(m){
-        if ((m.meal && m.meal.trim()) || (m.notes && m.notes.trim())) {
-          m.meal = '';
-          m.notes = '';
-          toSave.push(m);
+      weekKeys.forEach(function(dk){
+        var dObj = parseLocalDateKey(dk);
+        var rec = getMealRecordForDate(dObj);
+        if (rec.meal || rec.notes || (rec.meta && (rec.meta.breakfast || rec.meta.parentLunch || rec.meta.cook || rec.meta.recipeId || rec.meta.recipeUrl))) {
+          var cleared = upsertMealRecord(dk, {
+            meal: '',
+            notes: '',
+            meta: { breakfast: '', parentLunch: '', cook: '', recipeId: '', recipeUrl: '' }
+          });
+          toSave.push(cleared);
         }
       });
+      if (activeMealsWeekOffset === 0) {
+        (state.meals || []).forEach(function(m){
+          if (DEFAULT_DAYS.indexOf(m.day) !== -1 && (m.meal || m.notes)) {
+            m.meal = '';
+            m.notes = '';
+            m.meta = { breakfast: '', parentLunch: '', cook: '', recipeId: '', recipeUrl: '' };
+            postAction('saveMeal', m);
+          }
+        });
+      }
       saveState();
       renderMeals();
       renderNextUp();
       updateScreensaverNext();
-      toSave.forEach(function(m){ postAction('saveMeal', m); });
-      showToast('Cleared weekly dinner planner');
+      showToast('Cleared ' + (activeMealsWeekOffset === 0 ? 'this week\'s' : 'next week\'s') + ' meal plan');
     };
 
     document.getElementById('reloadUpdateBtn').onclick = function(){
