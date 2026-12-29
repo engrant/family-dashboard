@@ -9,6 +9,12 @@ const CONFIG = {
   // Do NOT commit your real token to a public GitHub repo.
   API_TOKEN: 'CHANGE_ME_TO_A_LONG_RANDOM_STRING',
 
+  // Optional: add your kids' first names here inside Apps Script ONLY
+  // (e.g. ['daughter', 'emma']) so calendar events mentioning them in
+  // the title or description are automatically tagged as kids' events.
+  DAUGHTER_KEYWORDS: ['daughter'],
+  SON_KEYWORDS: ['son'],
+
   // Calendar sync window
   DAYS_BACK: 15,
   DAYS_AHEAD: 65,

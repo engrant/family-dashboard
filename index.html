@@ -685,13 +685,97 @@
     }
     .toast.show { display: block; }
 
+    /* Batch 4: Dedicated Chores, Packing & Driver Controls */
+    .chores-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
+    .chore-row-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .chore-meta-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 0.72rem; color: var(--muted); }
+    .chore-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+      background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border);
+    }
+    .chore-pill.rot { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .chore-pill.onetime { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .chore-row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .schedule-section-title {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 12px 0 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .schedule-section-title:first-child { margin-top: 0; }
+    .schedule-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: var(--surface-soft);
+      border: 1px solid var(--border); margin-bottom: 6px; font-size: 0.84rem;
+    }
+    .schedule-item:last-child { margin-bottom: 0; }
+    .schedule-item-main { min-width: 0; flex: 1; }
+    .schedule-item-title { font-weight: 600; color: var(--text); word-break: break-word; }
+    .weekday-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .weekday-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .weekday-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .rot-people-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
+
+    .packing-col-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .packing-col-header h3 { margin: 0; font-size: 1rem; color: var(--text); }
+    .packing-col-sub { font-size: 0.78rem; color: var(--muted); }
+    .packing-list-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .packing-list-card:last-child { margin-bottom: 0; }
+    .packing-list-card.upcoming-active { border: 2px solid var(--accent); background: var(--today-bg); }
+    .packing-upcoming-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: var(--accent-soft); color: var(--accent-text);
+      border-radius: 9px; padding: 6px 10px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700;
+    }
+    .packing-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .packing-card-title { font-size: 1.02rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .packing-card-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .packing-card-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .packing-progress { margin-bottom: 8px; }
+    .packing-progress-text { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+
+    .pack-cal-badge {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; margin-left: 4px;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.71rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .pack-cal-badge.packed-done { background: var(--surface); color: var(--accent-text); }
+    .kid-tag-badge {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; margin-right: 4px;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.71rem; font-weight: 700;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+    .kid-tag-badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+    .driver-picker-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .driver-picker-group { display: flex; flex-direction: column; gap: 6px; }
+    .driver-custom-row { display: none; gap: 6px; margin-top: 4px; }
+    .driver-custom-row.open { display: flex; }
+    .driver-custom-row input { flex: 1; }
+
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
       .next-up-later { border-left: none; padding-left: 0; width: 100%; border-top: 1px solid var(--border); padding-top: 10px; }
     }
     @media (max-width: 980px) {
       .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .two-col { grid-template-columns: 1fr; }
+      .two-col, .chores-layout { grid-template-columns: 1fr; }
       .meal-row { grid-template-columns: 1fr; }
       .meal-actions { justify-content: flex-end; }
     }
@@ -710,14 +794,16 @@
       .topbar { padding: 10px 12px; gap: 8px; }
       .clock { font-size: 1.32rem; }
       .date-label { font-size: 0.8rem; }
-      .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; overflow: visible; }
-      .tab-btn { padding: 8px 6px; font-size: 0.82rem; text-align: center; }
+      .tabs { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; overflow: visible; }
+      .tab-btn { padding: 7px 2px; font-size: 0.76rem; text-align: center; }
       .actions { width: 100%; justify-content: flex-end; }
       main { padding: 12px; }
       .next-up-card { padding: 10px 12px; }
       .next-up-main { flex-direction: column; align-items: flex-start; gap: 6px; }
       .next-up-mini, .next-up-dinner { max-width: 100%; }
       .sync-retry-bar, .update-banner { padding: 8px 12px; }
+      .list-row.chore-due-row { flex-direction: column; align-items: stretch; gap: 7px; }
+      .list-row.chore-due-row .chore-row-actions { justify-content: flex-start; padding-left: 28px; }
     }
   </style>
 </head>
@@ -737,9 +823,10 @@
     </div>
     <nav class="tabs" aria-label="Dashboard sections">
       <button class="tab-btn active" data-tab="calendar">Calendar</button>
-      <button class="tab-btn" data-tab="chores">Chores &amp; Packing</button>
-      <button class="tab-btn" data-tab="meals">Meals &amp; Groceries</button>
-      <button class="tab-btn" data-tab="notes">Notes &amp; Lists</button>
+      <button class="tab-btn" data-tab="chores">Chores</button>
+      <button class="tab-btn" data-tab="packing">Packing</button>
+      <button class="tab-btn" data-tab="meals">Meals</button>
+      <button class="tab-btn" data-tab="notes">Notes</button>
     </nav>
     <div class="actions">
       <button class="btn" id="themeToggleBtn" type="button" title="Toggle dim night mode" aria-label="Toggle dim night mode">
@@ -782,36 +869,61 @@
     </section>
 
     <section id="view-chores" class="view">
-      <div class="two-col">
+      <div class="toolbar">
+        <h2 style="margin:0;">Family Chores</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="resetChoresBtn" type="button">Reset Today</button>
+          <button class="btn primary" id="openNewChoreBtn" type="button">+ New Chore</button>
+        </div>
+      </div>
+      <div class="chores-layout">
         <div class="card">
-          <div class="toolbar">
-            <h2 style="margin:0;">Daily Chores</h2>
-            <button class="btn" id="resetChoresBtn" type="button">Reset Today</button>
+          <div class="toolbar" style="margin-bottom:8px;">
+            <h3 style="margin:0; font-size:1.05rem;">Due Today</h3>
           </div>
           <div id="starsSummary" class="stars-summary"></div>
           <div class="chips" id="choreFilterChips" style="margin-bottom:10px;"></div>
           <div id="choreProgressWrap" class="chore-progress-wrap"></div>
           <div id="choresList"></div>
-          <form class="inline-form" id="addChoreForm">
-            <input type="text" id="choreTitle" placeholder="New chore..." required />
-            <select id="choreAssignee">
-              <option>Daughter</option><option>Son</option><option>Grant</option><option>Alyssa</option><option>Family</option>
-            </select>
-            <input type="number" id="choreStars" min="1" max="5" value="1" style="max-width:68px;" aria-label="Stars" />
-            <button class="btn primary" type="submit">Add</button>
-          </form>
         </div>
         <div class="card">
-          <div class="toolbar">
-            <h2 style="margin:0;">Packing Lists</h2>
+          <div class="toolbar" style="margin-bottom:6px;">
+            <h3 style="margin:0; font-size:1.05rem;">Schedule &amp; One-Time</h3>
+            <button class="btn sm" id="clearDoneOneTimeBtn" type="button" style="display:none;">Clear Done</button>
           </div>
-          <div class="chips" id="packingFilterChips" style="margin-bottom:12px;"></div>
-          <div id="packingList"></div>
-          <form class="inline-form" id="addPackingForm">
-            <input type="text" id="packingListName" placeholder="List (e.g. Soccer)" value="Soccer" style="max-width:140px;" />
-            <input type="text" id="packingItem" placeholder="Item to pack..." required />
-            <button class="btn primary" type="submit">Add</button>
-          </form>
+          <div id="choresSchedulePanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-packing" class="view">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0;">Packing Lists</h2>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <div class="chips" id="packingBagFilterChips"></div>
+          <button class="btn primary" id="openNewPackingListBtn" type="button">+ New Packing List</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="packing-col-header">
+            <div>
+              <h3>Calendar-Event Packing</h3>
+              <div class="packing-col-sub">Linked to recurring kids' activities or specific calendar events</div>
+            </div>
+          </div>
+          <div id="eventPackingContainer"></div>
+        </div>
+        <div>
+          <div class="packing-col-header">
+            <div>
+              <h3>Trip Packing</h3>
+              <div class="packing-col-sub">Multi-day getaways and reusable family trip checklists</div>
+            </div>
+          </div>
+          <div id="tripPackingContainer"></div>
         </div>
       </div>
     </section>
@@ -855,7 +967,7 @@
     <div class="modal">
       <h2>Sync &amp; Settings</h2>
       <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
-        Credentials are saved only in this device's <code>localStorage</code> and are never uploaded to GitHub.
+        Credentials and personal preferences are saved only in this device's <code>localStorage</code> and are never uploaded to GitHub.
       </p>
       <div class="field">
         <label for="cfgUrl">Apps Script Web App URL</label>
@@ -906,12 +1018,180 @@
           <option value="60">After 60 minutes</option>
         </select>
       </div>
+      <hr class="settings-divider" />
+      <h3 class="settings-subtitle">Kids' Calendar Description Keywords</h3>
+      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 8px 0;">
+        Comma-separated names to auto-tag calendar events mentioning your kids in the title or description (saved locally only).
+      </p>
+      <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="cfgDaughterKeywords">Daughter keywords</label>
+          <input type="text" id="cfgDaughterKeywords" placeholder="daughter, first name" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="cfgSonKeywords">Son keywords</label>
+          <input type="text" id="cfgSonKeywords" placeholder="son, first name" />
+        </div>
+      </div>
       <div id="settingsFeedback" style="font-size:0.84rem; color:var(--muted); min-height:1.2em;"></div>
       <div class="row-end">
         <button class="btn danger" type="button" id="clearCfgBtn">Clear Credentials</button>
         <button class="btn" type="button" id="testSyncBtn">Test &amp; Sync Now</button>
         <button class="btn primary" type="button" id="saveCfgBtn">Save</button>
         <button class="btn" type="button" id="closeSettingsBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="choreModal">
+    <div class="modal">
+      <h2 id="choreModalHeading">New Chore</h2>
+      <div class="field">
+        <label for="cmTitle">Chore Title</label>
+        <input type="text" id="cmTitle" placeholder="e.g. Empty dishwasher" />
+      </div>
+      <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="cmKind">Chore Type</label>
+          <select id="cmKind">
+            <option value="recurring">Recurring</option>
+            <option value="one-time">One-Time</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="cmStars">Stars (1–5)</label>
+          <input type="number" id="cmStars" min="1" max="5" value="1" />
+        </div>
+      </div>
+
+      <div id="cmOneTimeGroup" style="display:none;">
+        <div class="field">
+          <label for="cmDueDate">Due Date (optional)</label>
+          <input type="date" id="cmDueDate" />
+        </div>
+      </div>
+
+      <div id="cmRecurringGroup">
+        <div class="field">
+          <label for="cmFrequency">Recurrence Frequency</label>
+          <select id="cmFrequency">
+            <option value="daily">Every Day</option>
+            <option value="weekdays">Weekdays (Mon–Fri)</option>
+            <option value="weekends">Weekends (Sat–Sun)</option>
+            <option value="days">Specific Days of Week</option>
+            <option value="every_n">Every X Days</option>
+          </select>
+        </div>
+        <div class="field" id="cmDaysRow" style="display:none;">
+          <label>Select Days</label>
+          <div class="weekday-chips" id="cmWeekdayChips">
+            <button type="button" class="weekday-btn" data-dow="0">Sun</button>
+            <button type="button" class="weekday-btn" data-dow="1">Mon</button>
+            <button type="button" class="weekday-btn" data-dow="2">Tue</button>
+            <button type="button" class="weekday-btn" data-dow="3">Wed</button>
+            <button type="button" class="weekday-btn" data-dow="4">Thu</button>
+            <button type="button" class="weekday-btn" data-dow="5">Fri</button>
+            <button type="button" class="weekday-btn" data-dow="6">Sat</button>
+          </div>
+        </div>
+        <div class="field" id="cmIntervalRow" style="display:none;">
+          <label for="cmIntervalDays">Repeat Every (days)</label>
+          <input type="number" id="cmIntervalDays" min="2" max="30" value="2" />
+        </div>
+        <div class="field">
+          <label for="cmRotationMode">Assignment &amp; Rotation</label>
+          <select id="cmRotationMode">
+            <option value="fixed">Fixed person</option>
+            <option value="occurrence">Rotate each completion / turn</option>
+            <option value="daily">Rotate daily</option>
+            <option value="weekly">Rotate weekly</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="cmFixedAssigneeRow">
+        <label for="cmAssignee">Assigned To</label>
+        <select id="cmAssignee">
+          <option>Daughter</option><option>Son</option><option>Grant</option><option>Alyssa</option><option>Family</option>
+        </select>
+      </div>
+
+      <div class="field" id="cmRotationPeopleRow" style="display:none;">
+        <label>Rotate Between (choose 2 or more)</label>
+        <div class="rot-people-grid" id="cmRotationPeople"></div>
+      </div>
+
+      <div class="row-end">
+        <button class="btn" type="button" id="closeChoreModalBtn">Cancel</button>
+        <button class="btn primary" type="button" id="saveChoreModalBtn">Save Chore</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="packingListModal">
+    <div class="modal">
+      <h2 id="plModalHeading">New Packing List</h2>
+      <div class="field">
+        <label for="plName">List Name</label>
+        <input type="text" id="plName" placeholder="e.g. Soccer Gear or Beach Weekend" />
+      </div>
+      <div class="field">
+        <label for="plLinkType">Tied To</label>
+        <select id="plLinkType">
+          <option value="event">Calendar Event (Kids / Family)</option>
+          <option value="trip">Trip / Multi-Day Getaway</option>
+        </select>
+      </div>
+
+      <div id="plTripFields" style="display:none;">
+        <div class="field">
+          <label for="plTripDate">Departure Date (optional)</label>
+          <input type="date" id="plTripDate" />
+        </div>
+        <div class="field">
+          <label for="plTripNotes">Trip Notes (optional)</label>
+          <input type="text" id="plTripNotes" placeholder="e.g. 3 nights, check weather" />
+        </div>
+      </div>
+
+      <div id="plEventFields">
+        <div class="field">
+          <label for="plEventMode">Calendar Link Style</label>
+          <select id="plEventMode">
+            <option value="keyword">Recurring Activity Rule (Keyword Match)</option>
+            <option value="specific">Specific Upcoming Calendar Event</option>
+          </select>
+        </div>
+        <div id="plKeywordGroup">
+          <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="plEventKeyword">Event Keyword</label>
+              <input type="text" id="plEventKeyword" placeholder="e.g. Soccer, Swim" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="plEventProfile">Person / Kid Filter</label>
+              <select id="plEventProfile">
+                <option value="Any">Any Calendar Event</option>
+                <option value="Daughter">Daughter</option>
+                <option value="Son">Son</option>
+                <option value="Family">Family</option>
+                <option value="Grant">Grant</option>
+                <option value="Alyssa">Alyssa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="plSpecificGroup" style="display:none;">
+          <div class="field">
+            <label for="plSpecificEvent">Pick Calendar Event</label>
+            <select id="plSpecificEvent"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-end">
+        <button class="btn" type="button" id="closePlModalBtn">Cancel</button>
+        <button class="btn primary" type="button" id="savePlModalBtn">Save List</button>
       </div>
     </div>
   </div>
@@ -954,6 +1234,30 @@
       <h2 id="eventDetailTitle" style="margin:0 0 12px 0;"></h2>
       <div class="detail-section" id="eventDetailMeta"></div>
       <div class="detail-desc" id="eventDetailDesc" style="display:none;"></div>
+      <div class="driver-picker-box">
+        <div class="driver-picker-group">
+          <div class="detail-label">Driver Note</div>
+          <div class="chips" id="eventDriverChips">
+            <button type="button" class="chip" data-pick-driver="">None</button>
+            <button type="button" class="chip" data-pick-driver="Grant"><span class="dot" style="background:var(--grant)"></span>Grant</button>
+            <button type="button" class="chip" data-pick-driver="Alyssa"><span class="dot" style="background:var(--alyssa)"></span>Alyssa</button>
+            <button type="button" class="chip" data-pick-driver="__custom__">Fill in name...</button>
+          </div>
+          <div class="driver-custom-row" id="eventDriverCustomRow">
+            <input type="text" id="eventDriverCustomInput" placeholder="e.g. Grandma, Carpool..." />
+            <button type="button" class="btn sm primary" id="saveCustomDriverBtn">Save</button>
+          </div>
+        </div>
+        <div class="driver-picker-group">
+          <div class="detail-label">Kid Tag</div>
+          <div class="chips" id="eventKidTagChips">
+            <button type="button" class="chip" data-pick-kid="">None</button>
+            <button type="button" class="chip" data-pick-kid="Daughter"><span class="dot" style="background:var(--daughter)"></span>Daughter</button>
+            <button type="button" class="chip" data-pick-kid="Son"><span class="dot" style="background:var(--son)"></span>Son</button>
+            <button type="button" class="chip" data-pick-kid="Both">Both Kids</button>
+          </div>
+        </div>
+      </div>
       <div class="row-end">
         <button class="btn" type="button" id="eventDetailBackBtn" style="display:none;">← Back to Day</button>
         <button class="btn primary" type="button" id="closeEventDetailBtn">Close</button>
@@ -1010,7 +1314,9 @@
       autoNight: false,
       nightStart: '20:00',
       nightEnd: '06:30',
-      idleMinutes: 0
+      idleMinutes: 0,
+      daughterKeywords: 'daughter',
+      sonKeywords: 'son'
     };
 
     function buildDemoEvents() {
@@ -1032,24 +1338,56 @@
       var tmrwEnd = new Date(tmrwStart);
       tmrwEnd.setHours(16, 30, 0, 0);
       return [
-        { id: 'demo-allday', title: 'School Spirit Day', start: todayStart.toISOString(), end: todayEnd.toISOString(), allDay: true, location: 'Elementary School', description: 'Wear school colors or spirit shirt.', profile: 'Daughter' },
-        { id: 'demo-1', title: 'Soccer Practice', start: soccerStart.toISOString(), end: soccerEnd.toISOString(), allDay: false, location: 'Local Field', description: 'Bring cleats, shin guards, and a full water bottle. Field #3.', profile: 'Family', driver: 'Grant' },
+        { id: 'demo-allday', title: 'School Spirit Day', start: todayStart.toISOString(), end: todayEnd.toISOString(), allDay: true, location: 'Elementary School', description: 'Daughter: wear school colors or spirit shirt.', profile: 'Alyssa', kidTag: 'Daughter' },
+        { id: 'demo-1', title: 'Soccer Practice', start: soccerStart.toISOString(), end: soccerEnd.toISOString(), allDay: false, location: 'Local Field', description: 'Bring cleats, shin guards, and a full water bottle. Field #3.', profile: 'Family', kidTag: 'Daughter', driver: 'Grant' },
         { id: 'demo-2', title: 'Family Dinner', start: dinnerStart.toISOString(), end: dinnerEnd.toISOString(), allDay: false, location: 'Home', description: 'Taco night — check Weekly Dinner Planner for notes.', profile: 'Family' },
-        { id: 'demo-3', title: 'Library Book Return', start: tmrwStart.toISOString(), end: tmrwEnd.toISOString(), allDay: false, location: 'Main Branch', description: 'Return 3 picture books and pick up holds.', profile: 'Alyssa' }
+        { id: 'demo-3', title: 'Library Book Return', start: tmrwStart.toISOString(), end: tmrwEnd.toISOString(), allDay: false, location: 'Main Branch', description: 'Son: return 3 picture books and pick up holds.', profile: 'Alyssa', kidTag: 'Son' }
       ];
+    }
+
+    function isoDateOffset(days) {
+      var d = new Date();
+      d.setDate(d.getDate() + days);
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
     }
 
     var DEFAULT_DATA = {
       updatedAt: null,
       events: buildDemoEvents(),
       chores: [
-        { id: 'c-1', title: 'Empty dishwasher', assignee: 'Grant', done: false, stars: 1 },
-        { id: 'c-2', title: 'Put shoes away', assignee: 'Daughter', done: false, stars: 1 },
-        { id: 'c-3', title: 'Tidy living room', assignee: 'Son', done: false, stars: 2 }
+        {
+          id: 'c-1', title: 'Empty dishwasher', assignee: 'Grant', done: false, stars: 1,
+          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'occurrence', rotationOrder: ['Grant', 'Alyssa'], rotationIndex: 0 }
+        },
+        {
+          id: 'c-2', title: 'Put shoes away', assignee: 'Daughter', done: false, stars: 1,
+          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        },
+        {
+          id: 'c-3', title: 'Tidy living room', assignee: 'Son', done: false, stars: 2,
+          meta: { kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'weekly', rotationOrder: ['Son', 'Daughter'], rotationIndex: 0 }
+        },
+        {
+          id: 'c-4', title: 'Pack library books', assignee: 'Daughter', done: false, stars: 1,
+          meta: { kind: 'one-time', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: isoDateOffset(1), completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+        }
+      ],
+      packingLists: [
+        {
+          id: 'pl-soccer', name: 'Soccer', linkType: 'event',
+          meta: { eventMatchMode: 'keyword', eventKeyword: 'Soccer', eventProfile: 'Any', eventKey: '', eventTitle: '', eventStart: '' }
+        },
+        {
+          id: 'pl-trip', name: 'Weekend Getaway', linkType: 'trip',
+          meta: { tripDate: isoDateOffset(5), notes: '2 nights · check weather' }
+        }
       ],
       packing: [
-        { id: 'p-1', listName: 'Soccer', item: 'Cleats & shin guards', packed: false },
-        { id: 'p-2', listName: 'Soccer', item: 'Water bottle', packed: true }
+        { id: 'p-1', listName: 'Soccer', item: 'Cleats & shin guards', packed: false, meta: { assignee: 'Daughter' } },
+        { id: 'p-2', listName: 'Soccer', item: 'Water bottle', packed: true, meta: { assignee: 'Daughter' } },
+        { id: 'p-3', listName: 'Weekend Getaway', item: 'Phone chargers & power bank', packed: false, meta: { assignee: 'Everyone' } },
+        { id: 'p-4', listName: 'Weekend Getaway', item: 'Pajamas & toothbrushes', packed: false, meta: { assignee: 'Everyone' } }
       ],
       groceries: [
         { id: 'g-1', category: 'Dairy', item: 'Milk', checked: false },
@@ -1082,13 +1420,14 @@
 
     var config = Object.assign({}, DEFAULT_CONFIG, loadJson(STORAGE_KEYS.cfg, DEFAULT_CONFIG));
     var state = loadJson(STORAGE_KEYS.data, DEFAULT_DATA);
+    if (!Array.isArray(state.packingLists)) state.packingLists = [];
     var pendingOps = loadJson(STORAGE_KEYS.pendingOps, []);
     if (!Array.isArray(pendingOps)) pendingOps = [];
     var weatherData = loadJson(STORAGE_KEYS.weather, null);
 
     var activeProfile = 'All';
     var activeChoreFilter = 'All';
-    var activePackingFilter = 'All';
+    var activePackingBagFilter = 'All';
     var calMode = 'week';
     var refreshTimer = null;
     var weatherTimer = null;
@@ -1100,6 +1439,9 @@
     var isFlushingOps = false;
     var writeChain = Promise.resolve();
     var editingNoteId = null;
+    var editingChoreId = null;
+    var editingPackingListId = null;
+    var activeDetailEvent = null;
     var modalChecklistDraft = [];
     var manualThemeOverride = null;
     var lastActivityAt = Date.now();
@@ -1479,14 +1821,16 @@
         state = {
           updatedAt: data.updatedAt || new Date().toISOString(),
           events: Array.isArray(data.events) ? data.events : [],
-          chores: Array.isArray(data.chores) ? data.chores : [],
-          packing: Array.isArray(data.packing) ? data.packing : [],
+          chores: Array.isArray(data.chores) ? data.chores.map(normalizeChore) : [],
+          packingLists: Array.isArray(data.packingLists) ? data.packingLists.map(normalizePackingList) : [],
+          packing: Array.isArray(data.packing) ? data.packing.map(normalizePackingItem) : [],
           groceries: Array.isArray(data.groceries) ? data.groceries : [],
           meals: (Array.isArray(data.meals) && data.meals.length)
             ? data.meals
             : DEFAULT_DAYS.map(function(d){ return { day: d, meal: '', notes: '' }; }),
           notes: Array.isArray(data.notes) ? data.notes.map(normalizeNote) : []
         };
+        rolloverChoresIfNeeded(false);
         saveState();
         renderAll();
         var t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -1611,11 +1955,153 @@
         : 'https://www.google.com/maps/search/?api=1&query=' + q;
     }
 
+    function parseKeywordList(str, fallback) {
+      var raw = (str != null && String(str).trim() !== '') ? String(str) : fallback;
+      return raw.split(',').map(function(s){ return s.trim().toLowerCase(); }).filter(function(s){ return s.length > 0; });
+    }
+
+    function detectEventKidTagAuto(ev) {
+      if (!ev) return '';
+      if (ev.profile === 'Daughter' || ev.profile === 'Son') return ev.profile;
+      var hay = (String(ev.title || '') + ' ' + String(ev.description || '')).toLowerCase();
+      var dKws = parseKeywordList(config.daughterKeywords, 'daughter');
+      var sKws = parseKeywordList(config.sonKeywords, 'son');
+      var hasD = dKws.some(function(k){ return hay.indexOf(k) !== -1; });
+      var hasS = sKws.some(function(k){ return hay.indexOf(k) !== -1; });
+      if (hasD && hasS) return 'Both';
+      if (hasD) return 'Daughter';
+      if (hasS) return 'Son';
+      return '';
+    }
+
+    function getEventKidTag(ev) {
+      if (!ev) return '';
+      if (ev.kidTag === 'None') return '';
+      if (ev.kidTag) return String(ev.kidTag);
+      return detectEventKidTagAuto(ev);
+    }
+
+    function eventMatchesProfile(ev, profile) {
+      if (profile === 'All') return true;
+      if (ev.profile === profile) return true;
+      var kid = getEventKidTag(ev);
+      if (!kid) return false;
+      if (profile === 'Daughter' && (kid === 'Daughter' || kid === 'Both')) return true;
+      if (profile === 'Son' && (kid === 'Son' || kid === 'Both')) return true;
+      return false;
+    }
+
+    function isEventTodayOrTomorrow(ev) {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      return eventOccursOnDay(ev, today) || eventOccursOnDay(ev, tomorrow);
+    }
+
+    function packingListMatchesEvent(list, ev) {
+      if (!list || list.linkType !== 'event' || !ev) return false;
+      var meta = list.meta || {};
+      if (meta.eventMatchMode === 'specific') {
+        if (meta.eventKey && eventKey(ev) === meta.eventKey) return true;
+        if (meta.eventTitle && ev.title === meta.eventTitle && meta.eventStart && ev.start === meta.eventStart) return true;
+        return false;
+      }
+      var kw = String(meta.eventKeyword || '').trim().toLowerCase();
+      if (!kw) return false;
+      var hay = (String(ev.title || '') + ' ' + String(ev.description || '')).toLowerCase();
+      if (hay.indexOf(kw) === -1) return false;
+      var prof = meta.eventProfile || 'Any';
+      if (prof === 'Any') return true;
+      return eventMatchesProfile(ev, prof);
+    }
+
+    function getMatchingPackingSummaryForEvent(ev) {
+      if (!ev) return null;
+      var lists = ensureAllPackingLists();
+      var matched = lists.filter(function(l){ return packingListMatchesEvent(l, ev); });
+      if (!matched.length) return null;
+      var first = matched[0];
+      var items = (state.packing || []).filter(function(p){ return String(p.listName || 'General') === String(first.name); });
+      var packed = items.filter(function(p){ return isTruthyFlag(p.packed); }).length;
+      return { listName: first.name, packed: packed, total: items.length };
+    }
+
+    function renderEventPackingBadgeHtml(ev) {
+      if (!isEventTodayOrTomorrow(ev)) return '';
+      var summary = getMatchingPackingSummaryForEvent(ev);
+      if (!summary || !summary.total) return '';
+      var allPacked = summary.packed === summary.total;
+      return '<span class="pack-cal-badge' + (allPacked ? ' packed-done' : '') + '" data-jump-packing="' + esc(summary.listName) + '" title="Linked packing list: ' + esc(summary.listName) + '">' +
+        (allPacked ? 'Packed ✓' : 'Pack: ' + summary.packed + '/' + summary.total) +
+      '</span>';
+    }
+
+    function renderKidBadgeHtml(ev) {
+      var kid = getEventKidTag(ev);
+      if (!kid || kid === ev.profile) return '';
+      var dot = kid === 'Both'
+        ? '<span class="dot" style="background:var(--daughter)"></span><span class="dot" style="background:var(--son)"></span>'
+        : '<span class="dot" style="background:' + (PROFILE_COLORS[kid] || '#2c6e63') + '"></span>';
+      return '<span class="kid-tag-badge">' + dot + esc(kid === 'Both' ? 'Both Kids' : kid) + '</span>';
+    }
+
+    function updateEventDriverAndKidUI(ev) {
+      var driver = String(ev.driver || '').trim();
+      var kid = getEventKidTag(ev);
+      var isCustom = driver && driver !== 'Grant' && driver !== 'Alyssa';
+      document.querySelectorAll('#eventDriverChips [data-pick-driver]').forEach(function(btn){
+        var val = btn.dataset.pickDriver;
+        var active = (val === '__custom__' && isCustom) || (val !== '__custom__' && val === driver);
+        btn.classList.toggle('active', active);
+      });
+      var customRow = document.getElementById('eventDriverCustomRow');
+      var customInput = document.getElementById('eventDriverCustomInput');
+      if (isCustom) {
+        customRow.classList.add('open');
+        customInput.value = driver;
+      } else {
+        customRow.classList.remove('open');
+        customInput.value = '';
+      }
+      document.querySelectorAll('#eventKidTagChips [data-pick-kid]').forEach(function(btn){
+        btn.classList.toggle('active', btn.dataset.pickKid === kid);
+      });
+    }
+
+    function persistActiveEventMeta(newDriver, newKidTag) {
+      if (!activeDetailEvent) return;
+      var k = eventKey(activeDetailEvent);
+      activeDetailEvent.driver = newDriver;
+      activeDetailEvent.kidTag = newKidTag;
+      (state.events || []).forEach(function(e){
+        if (eventKey(e) === k) {
+          e.driver = newDriver;
+          e.kidTag = newKidTag;
+        }
+      });
+      saveState();
+      renderCalendar();
+      renderPacking();
+      openEventDetailModal(activeDetailEvent, lastDayDrawerDate);
+      postAction('saveEventMeta', {
+        eventKey: k,
+        driver: newDriver,
+        kidTag: newKidTag,
+        notes: activeDetailEvent.driverNotes || ''
+      });
+    }
+
     function openEventDetailModal(ev, fromDayDate) {
       if (!ev) return;
+      activeDetailEvent = ev;
       lastDayDrawerDate = fromDayDate || null;
       var color = PROFILE_COLORS[ev.profile] || '#2c6e63';
+      var kid = getEventKidTag(ev);
       var badgesHtml = '<span class="badge"><span class="dot" style="background:' + color + '"></span>' + esc(ev.profile || 'Family') + '</span>';
+      if (kid && kid !== ev.profile) {
+        badgesHtml += '<span class="badge">' + (kid === 'Both' ? 'Both Kids' : esc(kid)) + '</span>';
+      }
       if (ev.allDay) badgesHtml += '<span class="allday-pill">All day</span>';
       if (ev.driver) badgesHtml += '<span class="driver-tag" style="margin-top:0;">Driver: ' + esc(ev.driver) + '</span>';
       document.getElementById('eventDetailBadges').innerHTML = badgesHtml;
@@ -1636,7 +2122,22 @@
           '</div></div>' +
           '<a class="maps-link" href="' + esc(buildMapsUrl(ev.location)) + '" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a></div>';
       }
+      var packSummary = getMatchingPackingSummaryForEvent(ev);
+      if (packSummary) {
+        metaHtml +=
+          '<div class="detail-row"><div><div class="detail-label">Linked Packing List</div><div class="detail-value">' +
+            esc(packSummary.listName) + ' (' + packSummary.packed + '/' + packSummary.total + ' packed)' +
+          '</div></div>' +
+          '<button type="button" class="btn sm" id="eventDetailOpenPackBtn">Open Packing →</button></div>';
+      }
       document.getElementById('eventDetailMeta').innerHTML = metaHtml;
+      var openPackBtn = document.getElementById('eventDetailOpenPackBtn');
+      if (openPackBtn) {
+        openPackBtn.onclick = function(){
+          document.getElementById('eventDetailModal').classList.remove('open');
+          switchToTab('packing');
+        };
+      }
 
       var descEl = document.getElementById('eventDetailDesc');
       var descText = (ev.description || '').trim();
@@ -1647,6 +2148,8 @@
         descEl.textContent = '';
         descEl.style.display = 'none';
       }
+
+      updateEventDriverAndKidUI(ev);
 
       var backBtn = document.getElementById('eventDetailBackBtn');
       backBtn.style.display = lastDayDrawerDate ? 'inline-flex' : 'none';
@@ -1664,7 +2167,7 @@
       document.getElementById('dayDrawerWx').innerHTML = renderDayForecastHtml(dayDate);
 
       var events = (state.events || []).filter(function(ev){
-        return activeProfile === 'All' || ev.profile === activeProfile;
+        return eventMatchesProfile(ev, activeProfile);
       });
       var dayEvs = sortDayEvents(events.filter(function(ev){ return eventOccursOnDay(ev, dayDate); }));
       var listEl = document.getElementById('dayDrawerList');
@@ -1672,6 +2175,13 @@
         ? dayEvs.map(renderEventCard).join('')
         : '<div style="color:var(--muted); font-size:0.9rem; padding:6px 2px;">No events scheduled for this day.</div>';
 
+      listEl.querySelectorAll('[data-jump-packing]').forEach(function(badge){
+        badge.onclick = function(e){
+          e.stopPropagation();
+          document.getElementById('dayDrawerModal').classList.remove('open');
+          switchToTab('packing');
+        };
+      });
       listEl.querySelectorAll('[data-event-key]').forEach(function(el){
         el.onclick = function(){
           var ev = renderedEventMap[el.dataset.eventKey];
@@ -1683,6 +2193,12 @@
 
     function bindEventClickHandlers(root) {
       if (!root) return;
+      root.querySelectorAll('[data-jump-packing]').forEach(function(badge){
+        badge.onclick = function(e){
+          e.stopPropagation();
+          switchToTab('packing');
+        };
+      });
       root.querySelectorAll('[data-event-key]').forEach(function(el){
         el.onclick = function(){
           var ev = renderedEventMap[el.dataset.eventKey];
@@ -1742,7 +2258,7 @@
       var container = document.getElementById('nextUpContainer');
       if (!container) return;
       var filtered = (state.events || []).filter(function(ev){
-        return activeProfile === 'All' || ev.profile === activeProfile;
+        return eventMatchesProfile(ev, activeProfile);
       });
       var upcoming = getUpcomingEvents(filtered);
       var nowMs = Date.now();
@@ -1801,6 +2317,7 @@
               '<div class="next-up-title-row">' +
                 '<span class="next-up-title">' + esc(primary.title) + '</span>' +
                 (primary.driver ? '<span class="driver-tag" style="margin-top:0;">Driver: ' + esc(primary.driver) + '</span>' : '') +
+                renderEventPackingBadgeHtml(primary) +
               '</div>' +
               '<div class="next-up-meta">' +
                 '<span>' + esc(formatRelativeDay(primary)) + ' · ' + esc(formatTimeRange(primary)) + '</span>' +
@@ -1831,6 +2348,9 @@
     function renderEventCard(ev) {
       var color = PROFILE_COLORS[ev.profile] || '#2c6e63';
       var k = registerRenderedEvent(ev);
+      var tagsHtml = renderKidBadgeHtml(ev) +
+        (ev.driver ? '<span class="driver-tag">Driver: ' + esc(ev.driver) + '</span>' : '') +
+        renderEventPackingBadgeHtml(ev);
       if (ev.allDay) {
         return '<div class="event-item all-day" style="border-left-color:' + color + '" data-event-key="' + esc(k) + '" role="button" tabindex="0">' +
           '<div class="allday-row">' +
@@ -1839,7 +2359,7 @@
           '</div>' +
           '<div class="event-title">' + esc(ev.title) + '</div>' +
           (ev.location ? '<div class="event-meta">' + esc(ev.location) + '</div>' : '') +
-          (ev.driver ? '<span class="driver-tag">Driver: ' + esc(ev.driver) + '</span>' : '') +
+          (tagsHtml ? '<div>' + tagsHtml + '</div>' : '') +
         '</div>';
       }
       return '<div class="event-item timed" style="border-left-color:' + color + '" data-event-key="' + esc(k) + '" role="button" tabindex="0">' +
@@ -1850,7 +2370,7 @@
         '</div>' +
         '<div class="event-title">' + esc(ev.title) + '</div>' +
         (ev.location ? '<div class="event-meta">' + esc(ev.location) + '</div>' : '') +
-        (ev.driver ? '<span class="driver-tag">Driver: ' + esc(ev.driver) + '</span>' : '') +
+        (tagsHtml ? '<div>' + tagsHtml + '</div>' : '') +
       '</div>';
     }
 
@@ -1858,7 +2378,7 @@
       renderedEventMap = {};
       renderNextUp();
       var container = document.getElementById('calendarContainer');
-      var events = (state.events || []).filter(function(ev){ return activeProfile === 'All' || ev.profile === activeProfile; });
+      var events = (state.events || []).filter(function(ev){ return eventMatchesProfile(ev, activeProfile); });
       var today = new Date(), html = '';
 
       if (calMode === 'week') {
@@ -1984,15 +2504,196 @@
       updateScreensaverNext();
     }
 
-    /* ==================== CHORES ==================== */
+    /* ==================== CHORES (RECURRING, ROTATION, ONE-TIME) ==================== */
+    var DOW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function parseLocalDateKey(str) {
+      if (!str || typeof str !== 'string') return null;
+      var parts = str.split('-');
+      if (parts.length !== 3) return null;
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function daysBetweenKeys(fromKey, toKey) {
+      var a = parseLocalDateKey(fromKey);
+      var b = parseLocalDateKey(toKey);
+      if (!a || !b) return 0;
+      var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+      var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+      return Math.round((utcB - utcA) / 86400000);
+    }
+
+    function mondayKeyOf(str) {
+      var d = parseLocalDateKey(str) || new Date();
+      var day = d.getDay();
+      var diff = day === 0 ? -6 : (1 - day);
+      d.setDate(d.getDate() + diff);
+      return dateKey(d);
+    }
+
+    function positiveMod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function normalizeChore(c) {
+      var rawMeta = c.meta;
+      if (!rawMeta && typeof c.metaJson === 'string' && c.metaJson) {
+        try { rawMeta = JSON.parse(c.metaJson); } catch (e) { rawMeta = {}; }
+      }
+      if (!rawMeta || typeof rawMeta !== 'object') rawMeta = {};
+      var todayStr = dateKey(new Date());
+      var kind = rawMeta.kind === 'one-time' ? 'one-time' : 'recurring';
+      var freq = rawMeta.frequency || 'daily';
+      var rotMode = rawMeta.rotationMode || 'fixed';
+      var rotOrder = Array.isArray(rawMeta.rotationOrder) ? rawMeta.rotationOrder.filter(Boolean) : [];
+      return {
+        id: c.id || uid(),
+        title: c.title || 'Chore',
+        assignee: (c.assignee || 'Family').trim() || 'Family',
+        done: isTruthyFlag(c.done),
+        stars: Math.max(1, Number(c.stars || 1)),
+        meta: {
+          kind: kind,
+          frequency: freq,
+          daysOfWeek: Array.isArray(rawMeta.daysOfWeek) ? rawMeta.daysOfWeek.map(Number) : [],
+          intervalDays: Math.max(2, Number(rawMeta.intervalDays || 2)),
+          startDate: rawMeta.startDate || todayStr,
+          dueDate: rawMeta.dueDate || '',
+          completedDate: rawMeta.completedDate || '',
+          rotationMode: kind === 'one-time' ? 'fixed' : rotMode,
+          rotationOrder: rotOrder,
+          rotationIndex: Number(rawMeta.rotationIndex || 0)
+        }
+      };
+    }
+
+    function serializeChoreForPost(c) {
+      return {
+        id: c.id,
+        title: c.title,
+        assignee: getChoreAssignee(c, new Date()),
+        done: Boolean(c.done),
+        stars: Number(c.stars || 1),
+        meta: c.meta || {}
+      };
+    }
+
+    function getChoreRotationIdx(chore, dateObj) {
+      var m = chore.meta || {};
+      var order = m.rotationOrder || [];
+      if (m.kind === 'one-time' || m.rotationMode === 'fixed' || order.length < 2) return -1;
+      var targetKey = dateKey(dateObj || new Date());
+      var base = Number(m.rotationIndex || 0);
+      if (m.rotationMode === 'daily') {
+        return positiveMod(base + daysBetweenKeys(m.startDate || targetKey, targetKey), order.length);
+      }
+      if (m.rotationMode === 'weekly') {
+        var weeks = Math.floor(daysBetweenKeys(mondayKeyOf(m.startDate || targetKey), mondayKeyOf(targetKey)) / 7);
+        return positiveMod(base + weeks, order.length);
+      }
+      return positiveMod(base, order.length);
+    }
+
+    function getChoreAssignee(chore, dateObj) {
+      var m = chore.meta || {};
+      var idx = getChoreRotationIdx(chore, dateObj);
+      if (idx === -1) return (chore.assignee || 'Family').trim() || 'Family';
+      return m.rotationOrder[idx] || chore.assignee || 'Family';
+    }
+
+    function getChoreNextAssignee(chore, dateObj) {
+      var m = chore.meta || {};
+      var idx = getChoreRotationIdx(chore, dateObj);
+      if (idx === -1 || !m.rotationOrder || m.rotationOrder.length < 2) return '';
+      return m.rotationOrder[(idx + 1) % m.rotationOrder.length];
+    }
+
+    function isChoreDueToday(chore, todayDate) {
+      var d = todayDate || new Date();
+      var todayStr = dateKey(d);
+      var m = chore.meta || {};
+      if (m.kind === 'one-time') {
+        if (chore.done && m.completedDate && m.completedDate < todayStr) return false;
+        if (m.dueDate && m.dueDate > todayStr) return false;
+        return true;
+      }
+      var dow = d.getDay();
+      if (m.frequency === 'weekdays') return dow >= 1 && dow <= 5;
+      if (m.frequency === 'weekends') return dow === 0 || dow === 6;
+      if (m.frequency === 'days') {
+        return (m.daysOfWeek || []).length ? m.daysOfWeek.indexOf(dow) !== -1 : true;
+      }
+      if (m.frequency === 'every_n') {
+        var diff = Math.abs(daysBetweenKeys(m.startDate || todayStr, todayStr));
+        return diff % Math.max(2, Number(m.intervalDays || 2)) === 0;
+      }
+      return true;
+    }
+
+    function formatChoreScheduleLabel(chore) {
+      var m = chore.meta || {};
+      if (m.kind === 'one-time') {
+        if (m.dueDate) {
+          var dd = parseLocalDateKey(m.dueDate);
+          return 'One-time · Due ' + (dd ? dd.toLocaleDateString([], { month: 'short', day: 'numeric' }) : m.dueDate);
+        }
+        return 'One-time';
+      }
+      if (m.frequency === 'weekdays') return 'Weekdays';
+      if (m.frequency === 'weekends') return 'Weekends';
+      if (m.frequency === 'days') {
+        var names = (m.daysOfWeek || []).slice().sort().map(function(i){ return DOW_SHORT[i]; });
+        return names.length ? names.join(', ') : 'Weekly';
+      }
+      if (m.frequency === 'every_n') return 'Every ' + Math.max(2, Number(m.intervalDays || 2)) + ' days';
+      return 'Daily';
+    }
+
+    function formatRotationLabel(chore) {
+      var m = chore.meta || {};
+      if (m.kind === 'one-time' || m.rotationMode === 'fixed' || !m.rotationOrder || m.rotationOrder.length < 2) return '';
+      var modeLabel = m.rotationMode === 'occurrence' ? 'Each turn' : (m.rotationMode === 'daily' ? 'Daily rot.' : 'Weekly rot.');
+      var nextPerson = getChoreNextAssignee(chore, new Date());
+      return modeLabel + (nextPerson ? ' · Next: ' + nextPerson : '');
+    }
+
+    function rolloverChoresIfNeeded(syncToCloud) {
+      state.chores = (state.chores || []).map(normalizeChore);
+      var todayStr = dateKey(new Date());
+      var changed = [];
+      state.chores.forEach(function(c){
+        if (c.meta.kind === 'recurring' && c.done && c.meta.completedDate && c.meta.completedDate < todayStr) {
+          c.done = false;
+          c.meta.completedDate = '';
+          if (c.meta.rotationMode === 'occurrence' && c.meta.rotationOrder.length > 1) {
+            c.meta.rotationIndex = (c.meta.rotationIndex + 1) % c.meta.rotationOrder.length;
+          }
+          c.assignee = getChoreAssignee(c, new Date());
+          changed.push(c);
+        }
+      });
+      if (changed.length) {
+        saveState();
+        if (syncToCloud) {
+          changed.forEach(function(c){ postAction('saveChore', { chore: serializeChoreForPost(c) }); });
+        }
+      }
+    }
+
     function renderChores() {
-      var chores = state.chores || [];
-      var doneStars = chores.filter(function(c){ return isTruthyFlag(c.done); }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
-      var totalStars = chores.reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
+      state.chores = (state.chores || []).map(normalizeChore);
+      var today = new Date();
+      var todayStr = dateKey(today);
+      var allChores = state.chores;
+      var dueToday = allChores.filter(function(c){ return isChoreDueToday(c, today); });
+
+      var doneStars = dueToday.filter(function(c){ return c.done; }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
+      var totalStars = dueToday.reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
 
       var peopleOrder = CHORE_PEOPLE.slice();
-      chores.forEach(function(c){
-        var person = (c.assignee || 'Family').trim() || 'Family';
+      dueToday.forEach(function(c){
+        var person = getChoreAssignee(c, today);
         if (peopleOrder.indexOf(person) === -1) peopleOrder.push(person);
       });
 
@@ -2002,8 +2703,8 @@
 
       var summaryHtml = '<span class="star-pill total' + (activeChoreFilter === 'All' ? ' active-filter' : '') + '" data-chore-filter="All" role="button" tabindex="0">Total <span class="star-val">' + doneStars + '/' + totalStars + ' ★</span></span>';
       summaryHtml += peopleOrder.map(function(person){
-        var personChores = chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === person; });
-        var pDone = personChores.filter(function(c){ return isTruthyFlag(c.done); }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
+        var personChores = dueToday.filter(function(c){ return getChoreAssignee(c, today) === person; });
+        var pDone = personChores.filter(function(c){ return c.done; }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
         var pTotal = personChores.reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
         var color = PROFILE_COLORS[person] || '#2c6e63';
         return '<span class="star-pill' + (activeChoreFilter === person ? ' active-filter' : '') + '" data-chore-filter="' + esc(person) + '" role="button" tabindex="0"><span class="dot" style="background:' + color + '"></span>' +
@@ -2024,12 +2725,6 @@
           el.onclick = function(){
             var target = el.dataset.choreFilter;
             activeChoreFilter = (el.classList.contains('star-pill') && target !== 'All' && activeChoreFilter === target) ? 'All' : target;
-            if (activeChoreFilter !== 'All') {
-              var sel = document.getElementById('choreAssignee');
-              for (var i = 0; i < sel.options.length; i++) {
-                if (sel.options[i].value === activeChoreFilter) { sel.value = activeChoreFilter; break; }
-              }
-            }
             renderChores();
           };
         });
@@ -2038,12 +2733,12 @@
       bindChoreFilterClicks(filterChipsEl);
 
       var visibleChores = activeChoreFilter === 'All'
-        ? chores
-        : chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === activeChoreFilter; });
+        ? dueToday
+        : dueToday.filter(function(c){ return getChoreAssignee(c, today) === activeChoreFilter; });
 
       var progEl = document.getElementById('choreProgressWrap');
       var vTotal = visibleChores.length;
-      var vDone = visibleChores.filter(function(c){ return isTruthyFlag(c.done); }).length;
+      var vDone = visibleChores.filter(function(c){ return c.done; }).length;
       var pct = vTotal > 0 ? Math.round((vDone / vTotal) * 100) : 0;
       var fillColor = activeChoreFilter === 'All' ? 'var(--accent)' : (PROFILE_COLORS[activeChoreFilter] || 'var(--accent)');
       var scopeLabel = activeChoreFilter === 'All' ? 'Family progress' : (esc(activeChoreFilter) + '\'s progress');
@@ -2054,98 +2749,485 @@
         '</div>' +
         '<div class="chore-progress-track"><div class="chore-progress-fill" style="width:' + pct + '%; background:' + fillColor + ';"></div></div>';
 
-      document.getElementById('choresList').innerHTML = visibleChores.map(function(c){
-        var isDone = isTruthyFlag(c.done);
-        var pColor = PROFILE_COLORS[c.assignee] || '#2c6e63';
-        return '<div class="list-row"><label class="list-left"><input type="checkbox" ' + (isDone ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
-          '<span class="' + (isDone ? 'done-text' : '') + '">' + esc(c.title) + '</span></label>' +
-          '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(c.assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
-          '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button></div>';
-      }).join('') || '<div style="color:var(--muted);">No chores' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + ' yet.</div>';
+      var listEl = document.getElementById('choresList');
+      listEl.innerHTML = visibleChores.map(function(c){
+        var assignee = getChoreAssignee(c, today);
+        var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
+        var schedLabel = formatChoreScheduleLabel(c);
+        var rotLabel = formatRotationLabel(c);
+        var isOneTime = c.meta.kind === 'one-time';
+        var canSwap = !isOneTime && c.meta.rotationMode !== 'fixed' && c.meta.rotationOrder.length > 1;
+        return '<div class="list-row chore-due-row">' +
+          '<label class="list-left">' +
+            '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
+            '<div class="chore-row-content">' +
+              '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
+              '<div class="chore-meta-line">' +
+                '<span class="chore-pill' + (isOneTime ? ' onetime' : '') + '">' + esc(schedLabel) + '</span>' +
+                (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</label>' +
+          '<div class="chore-row-actions">' +
+            '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
+            (canSwap ? '<button class="btn sm" type="button" data-swap-chore="' + esc(c.id) + '" title="Pass turn to next person">⇄</button>' : '') +
+            '<button class="btn sm" type="button" data-edit-chore="' + esc(c.id) + '">Edit</button>' +
+            '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button>' +
+          '</div></div>';
+      }).join('') || '<div style="color:var(--muted); padding:6px 2px;">No chores due today' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + '.</div>';
 
-      document.querySelectorAll('[data-toggle-chore]').forEach(function(cb){
+      // Right column: Schedule & One-Time Panel
+      var recurringChores = allChores.filter(function(c){ return c.meta.kind === 'recurring'; });
+      var oneTimeChores = allChores.filter(function(c){ return c.meta.kind === 'one-time'; });
+      var doneOneTime = oneTimeChores.filter(function(c){ return c.done; });
+      var clearDoneBtn = document.getElementById('clearDoneOneTimeBtn');
+      clearDoneBtn.style.display = doneOneTime.length ? 'inline-flex' : 'none';
+
+      var panelHtml = '<div class="schedule-section-title"><span>Recurring Chores (' + recurringChores.length + ')</span></div>';
+      panelHtml += recurringChores.length ? recurringChores.map(function(c){
+        var assignee = getChoreAssignee(c, today);
+        var dueNow = isChoreDueToday(c, today);
+        var rotLabel = formatRotationLabel(c);
+        return '<div class="schedule-item">' +
+          '<div class="schedule-item-main">' +
+            '<div class="schedule-item-title">' + esc(c.title) + '</div>' +
+            '<div class="chore-meta-line" style="margin-top:3px;">' +
+              '<span class="chore-pill">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
+              (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '<span class="chore-pill">' + esc(assignee) + '</span>') +
+              (!dueNow ? '<span class="chore-pill">Off today</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<button class="btn sm" type="button" data-edit-chore="' + esc(c.id) + '">Edit</button>' +
+        '</div>';
+      }).join('') : '<div style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">No recurring chores configured yet.</div>';
+
+      panelHtml += '<div class="schedule-section-title"><span>One-Time Chores (' + oneTimeChores.length + ')</span></div>';
+      panelHtml += oneTimeChores.length ? oneTimeChores.map(function(c){
+        var assignee = getChoreAssignee(c, today);
+        var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
+        return '<div class="schedule-item">' +
+          '<div class="schedule-item-main">' +
+            '<div class="schedule-item-title ' + (c.done ? 'done-text' : '') + '">' + esc(c.title) + '</div>' +
+            '<div class="chore-meta-line" style="margin-top:3px;">' +
+              '<span class="chore-pill onetime">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
+              '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:4px;">' +
+            '<button class="btn sm" type="button" data-edit-chore="' + esc(c.id) + '">Edit</button>' +
+            '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') : '<div style="color:var(--muted); font-size:0.84rem;">No one-time chores yet.</div>';
+
+      var schedulePanel = document.getElementById('choresSchedulePanel');
+      schedulePanel.innerHTML = panelHtml;
+
+      listEl.querySelectorAll('[data-toggle-chore]').forEach(function(cb){
         cb.onchange = function(){
           var item = state.chores.find(function(c){ return String(c.id) === cb.dataset.toggleChore; });
           if (!item) return;
           item.done = cb.checked;
+          item.meta.completedDate = item.done ? todayStr : '';
+          var assignee = getChoreAssignee(item, today);
+          item.assignee = assignee;
           saveState();
           renderChores();
-          postAction('toggleChore', { id: item.id, done: item.done });
+          postAction('toggleChore', { id: item.id, done: item.done, assignee: assignee, meta: item.meta });
           if (item.done) {
-            var assignee = (item.assignee || 'Family').trim() || 'Family';
-            var personChores = state.chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === assignee; });
-            if (personChores.length && personChores.every(function(c){ return isTruthyFlag(c.done); })) {
+            var personDue = state.chores.filter(function(c){ return isChoreDueToday(c, today) && getChoreAssignee(c, today) === assignee; });
+            if (personDue.length && personDue.every(function(c){ return c.done; })) {
               showToast(assignee + ' finished all chores today!');
             }
           }
         };
       });
-      bindDeleteButtons(document.getElementById('choresList'));
+
+      listEl.querySelectorAll('[data-swap-chore]').forEach(function(btn){
+        btn.onclick = function(){
+          var item = state.chores.find(function(c){ return String(c.id) === btn.dataset.swapChore; });
+          if (!item || !item.meta.rotationOrder || item.meta.rotationOrder.length < 2) return;
+          item.meta.rotationIndex = (Number(item.meta.rotationIndex || 0) + 1) % item.meta.rotationOrder.length;
+          item.assignee = getChoreAssignee(item, today);
+          saveState();
+          renderChores();
+          postAction('saveChore', { chore: serializeChoreForPost(item) });
+          showToast('Swapped turn to ' + item.assignee);
+        };
+      });
+
+      document.getElementById('view-chores').querySelectorAll('[data-edit-chore]').forEach(function(btn){
+        btn.onclick = function(){
+          var item = state.chores.find(function(c){ return String(c.id) === btn.dataset.editChore; });
+          if (item) openChoreModal(item);
+        };
+      });
+      bindDeleteButtons(document.getElementById('view-chores'));
     }
 
-    /* ==================== PACKING LISTS ==================== */
-    function renderPacking() {
-      var items = state.packing || [];
-      var listNames = [];
-      items.forEach(function(p){
-        var name = (p.listName || 'General').trim() || 'General';
-        if (listNames.indexOf(name) === -1) listNames.push(name);
-      });
-      listNames.sort(function(a, b){ return a.localeCompare(b); });
+    function syncChoreModalVisibility() {
+      var kind = document.getElementById('cmKind').value;
+      var freq = document.getElementById('cmFrequency').value;
+      var rotMode = document.getElementById('cmRotationMode').value;
+      var isOneTime = kind === 'one-time';
+      document.getElementById('cmOneTimeGroup').style.display = isOneTime ? 'block' : 'none';
+      document.getElementById('cmRecurringGroup').style.display = isOneTime ? 'none' : 'block';
+      document.getElementById('cmDaysRow').style.display = (!isOneTime && freq === 'days') ? 'block' : 'none';
+      document.getElementById('cmIntervalRow').style.display = (!isOneTime && freq === 'every_n') ? 'block' : 'none';
+      var isRotating = !isOneTime && rotMode !== 'fixed';
+      document.getElementById('cmFixedAssigneeRow').style.display = isRotating ? 'none' : 'block';
+      document.getElementById('cmRotationPeopleRow').style.display = isRotating ? 'block' : 'none';
+    }
 
-      if (activePackingFilter !== 'All' && listNames.indexOf(activePackingFilter) === -1) {
-        activePackingFilter = 'All';
+    function openChoreModal(chore) {
+      var c = chore ? normalizeChore(chore) : null;
+      editingChoreId = c ? c.id : null;
+      document.getElementById('choreModalHeading').textContent = c ? 'Edit Chore' : 'New Chore';
+      document.getElementById('cmTitle').value = c ? c.title : '';
+      document.getElementById('cmStars').value = c ? Number(c.stars || 1) : 1;
+      document.getElementById('cmKind').value = c ? c.meta.kind : 'recurring';
+      document.getElementById('cmDueDate').value = c ? (c.meta.dueDate || '') : '';
+      document.getElementById('cmFrequency').value = c ? c.meta.frequency : 'daily';
+      document.getElementById('cmIntervalDays').value = c ? Number(c.meta.intervalDays || 2) : 2;
+      document.getElementById('cmRotationMode').value = c ? c.meta.rotationMode : 'fixed';
+      var defaultAssignee = c ? c.assignee : (activeChoreFilter !== 'All' ? activeChoreFilter : 'Daughter');
+      document.getElementById('cmAssignee').value = defaultAssignee;
+
+      var selectedDows = c ? (c.meta.daysOfWeek || []) : [1, 3, 5];
+      document.querySelectorAll('#cmWeekdayChips [data-dow]').forEach(function(btn){
+        btn.classList.toggle('active', selectedDows.indexOf(Number(btn.dataset.dow)) !== -1);
+      });
+
+      var rotSelected = (c && c.meta.rotationOrder && c.meta.rotationOrder.length)
+        ? c.meta.rotationOrder
+        : ['Daughter', 'Son'];
+      var rotEl = document.getElementById('cmRotationPeople');
+      rotEl.innerHTML = CHORE_PEOPLE.map(function(p){
+        var checked = rotSelected.indexOf(p) !== -1;
+        return '<label class="chip ' + (checked ? 'active' : '') + '" data-rot-person="' + esc(p) + '">' +
+          '<span class="dot" style="background:' + (PROFILE_COLORS[p] || '#2c6e63') + '"></span>' + esc(p) +
+        '</label>';
+      }).join('');
+      rotEl.querySelectorAll('[data-rot-person]').forEach(function(lbl){
+        lbl.onclick = function(){ lbl.classList.toggle('active'); };
+      });
+
+      syncChoreModalVisibility();
+      document.getElementById('choreModal').classList.add('open');
+    }
+
+    /* ==================== PACKING LISTS (TRIPS & CALENDAR EVENTS) ==================== */
+    var PACKING_BAGS = ['Everyone', 'Daughter', 'Son', 'Grant', 'Alyssa'];
+
+    function normalizePackingList(l) {
+      var rawMeta = l.meta;
+      if (!rawMeta && typeof l.metaJson === 'string' && l.metaJson) {
+        try { rawMeta = JSON.parse(l.metaJson); } catch (e) { rawMeta = {}; }
+      }
+      if (!rawMeta || typeof rawMeta !== 'object') rawMeta = {};
+      var linkType = l.linkType === 'event' ? 'event' : 'trip';
+      return {
+        id: l.id || uid(),
+        name: (l.name || 'General').trim() || 'General',
+        linkType: linkType,
+        meta: {
+          tripDate: rawMeta.tripDate || '',
+          notes: rawMeta.notes || '',
+          eventMatchMode: rawMeta.eventMatchMode === 'specific' ? 'specific' : 'keyword',
+          eventKeyword: rawMeta.eventKeyword || '',
+          eventProfile: rawMeta.eventProfile || 'Any',
+          eventKey: rawMeta.eventKey || '',
+          eventTitle: rawMeta.eventTitle || '',
+          eventStart: rawMeta.eventStart || ''
+        }
+      };
+    }
+
+    function normalizePackingItem(p) {
+      var rawMeta = p.meta;
+      if (!rawMeta && typeof p.metaJson === 'string' && p.metaJson) {
+        try { rawMeta = JSON.parse(p.metaJson); } catch (e) { rawMeta = {}; }
+      }
+      if (!rawMeta || typeof rawMeta !== 'object') rawMeta = {};
+      return {
+        id: p.id || uid(),
+        listName: (p.listName || 'General').trim() || 'General',
+        item: p.item || '',
+        packed: isTruthyFlag(p.packed),
+        meta: {
+          assignee: rawMeta.assignee || 'Everyone'
+        }
+      };
+    }
+
+    function ensureAllPackingLists() {
+      state.packingLists = (state.packingLists || []).map(normalizePackingList);
+      state.packing = (state.packing || []).map(normalizePackingItem);
+      var existingNames = state.packingLists.map(function(l){ return l.name.toLowerCase(); });
+      state.packing.forEach(function(p){
+        var name = p.listName || 'General';
+        if (existingNames.indexOf(name.toLowerCase()) === -1) {
+          existingNames.push(name.toLowerCase());
+          var isLegacySoccer = name.toLowerCase() === 'soccer';
+          state.packingLists.push(normalizePackingList({
+            id: 'legacy-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+            name: name,
+            linkType: isLegacySoccer ? 'event' : 'trip',
+            meta: isLegacySoccer ? { eventMatchMode: 'keyword', eventKeyword: 'Soccer', eventProfile: 'Any' } : {}
+          }));
+        }
+      });
+      return state.packingLists;
+    }
+
+    function findUpcomingEventsForPackingList(list) {
+      if (list.linkType !== 'event') return [];
+      var now = new Date();
+      var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      return (state.events || []).filter(function(ev){
+        if (!packingListMatchesEvent(list, ev)) return false;
+        var s = new Date(ev.start).getTime();
+        var e = ev.end ? new Date(ev.end).getTime() : s + 3600000;
+        return e >= todayStart;
+      }).sort(function(a, b){ return String(a.start || '').localeCompare(String(b.start || '')); });
+    }
+
+    function formatTripCountdown(tripDateStr) {
+      if (!tripDateStr) return '';
+      var diff = daysBetweenKeys(dateKey(new Date()), tripDateStr);
+      if (diff === 0) return 'Today!';
+      if (diff === 1) return 'Tomorrow';
+      if (diff > 1) return 'In ' + diff + ' days';
+      return Math.abs(diff) + 'd ago';
+    }
+
+    function renderPackingListCard(list, matchedEvents) {
+      var allItems = (state.packing || []).filter(function(p){ return p.listName === list.name; });
+      var visibleItems = activePackingBagFilter === 'All'
+        ? allItems
+        : allItems.filter(function(p){ return (p.meta && p.meta.assignee ? p.meta.assignee : 'Everyone') === activePackingBagFilter; });
+      var packedCount = allItems.filter(function(p){ return p.packed; }).length;
+      var totalCount = allItems.length;
+      var pct = totalCount > 0 ? Math.round((packedCount / totalCount) * 100) : 0;
+
+      var nextMatch = matchedEvents && matchedEvents.length ? matchedEvents[0] : null;
+      var isSoon = nextMatch ? isEventTodayOrTomorrow(nextMatch) : false;
+
+      var bannerHtml = '';
+      if (nextMatch) {
+        bannerHtml = '<div class="packing-upcoming-banner">' +
+          '<span>' + (isSoon ? 'Upcoming: ' : 'Next match: ') + esc(nextMatch.title) + ' · ' + esc(formatRelativeDay(nextMatch)) + (nextMatch.allDay ? ' (All day)' : ' ' + esc(formatShortTime(nextMatch.start))) + '</span>' +
+          (nextMatch.driver ? '<span class="driver-tag" style="margin-top:0;">Driver: ' + esc(nextMatch.driver) + '</span>' : '') +
+        '</div>';
       }
 
-      var chipsEl = document.getElementById('packingFilterChips');
-      var filterOptions = ['All'].concat(listNames);
-      chipsEl.innerHTML = filterOptions.map(function(name){
-        return '<button type="button" class="chip ' + (activePackingFilter === name ? 'active' : '') + '" data-pack-filter="' + esc(name) + '">' + esc(name) + '</button>';
+      var metaLine = '';
+      if (list.linkType === 'event') {
+        if (list.meta.eventMatchMode === 'specific') {
+          metaLine = list.meta.eventTitle ? ('Pinned to: ' + list.meta.eventTitle) : 'Pinned calendar event';
+        } else {
+          metaLine = 'Auto-matches "' + (list.meta.eventKeyword || list.name) + '"' +
+            (list.meta.eventProfile && list.meta.eventProfile !== 'Any' ? ' · ' + list.meta.eventProfile : ' · Any calendar');
+        }
+      } else {
+        var parts = [];
+        if (list.meta.tripDate) {
+          var td = parseLocalDateKey(list.meta.tripDate);
+          parts.push('Departs ' + (td ? td.toLocaleDateString([], { month: 'short', day: 'numeric' }) : list.meta.tripDate));
+        }
+        if (list.meta.notes) parts.push(list.meta.notes);
+        metaLine = parts.join(' · ') || 'Trip checklist';
+      }
+
+      var countdownBadge = (list.linkType === 'trip' && list.meta.tripDate)
+        ? '<span class="chore-pill rot">' + esc(formatTripCountdown(list.meta.tripDate)) + '</span>'
+        : '';
+
+      var rowsHtml = visibleItems.map(function(p){
+        var bag = (p.meta && p.meta.assignee) ? p.meta.assignee : 'Everyone';
+        var bagDot = PROFILE_COLORS[bag] ? '<span class="dot" style="background:' + PROFILE_COLORS[bag] + '"></span>' : '';
+        return '<div class="list-row">' +
+          '<label class="list-left"><input type="checkbox" ' + (p.packed ? 'checked' : '') + ' data-toggle-pack="' + esc(p.id) + '" />' +
+          '<span class="' + (p.packed ? 'done-text' : '') + '">' + esc(p.item) + '</span></label>' +
+          '<span class="badge">' + bagDot + esc(bag) + '</span>' +
+          '<button class="btn sm" type="button" data-del-tab="Packing" data-del-id="' + esc(p.id) + '" aria-label="Delete packing item">✕</button>' +
+        '</div>';
+      }).join('') || '<div style="color:var(--muted); font-size:0.84rem; padding:4px 0;">No items' + (activePackingBagFilter !== 'All' ? ' for ' + esc(activePackingBagFilter) : '') + ' yet.</div>';
+
+      var defaultBag = activePackingBagFilter !== 'All' ? activePackingBagFilter : 'Everyone';
+      var bagOptions = PACKING_BAGS.map(function(b){
+        return '<option value="' + esc(b) + '"' + (b === defaultBag ? ' selected' : '') + '>' + esc(b) + '</option>';
       }).join('');
-      chipsEl.querySelectorAll('[data-pack-filter]').forEach(function(btn){
+
+      return '<div class="packing-list-card' + (isSoon ? ' upcoming-active' : '') + '">' +
+        bannerHtml +
+        '<div class="packing-card-head">' +
+          '<div>' +
+            '<div class="packing-card-title">' + esc(list.name) + countdownBadge + '</div>' +
+            '<div class="packing-card-meta">' + esc(metaLine) + '</div>' +
+          '</div>' +
+          '<div class="packing-card-actions">' +
+            '<button class="btn sm" type="button" data-reset-pack-list="' + esc(list.name) + '" title="Uncheck all items in this list">Reset</button>' +
+            '<button class="btn sm" type="button" data-edit-pack-list="' + esc(list.id) + '">Edit</button>' +
+            '<button class="btn sm" type="button" data-del-pack-list="' + esc(list.id) + '" data-del-pack-name="' + esc(list.name) + '" aria-label="Delete packing list">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="packing-progress">' +
+          '<div class="packing-progress-text"><span>' + packedCount + ' of ' + totalCount + ' packed</span><span>' + pct + '%</span></div>' +
+          '<div class="chore-progress-track"><div class="chore-progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '</div>' +
+        '<div>' + rowsHtml + '</div>' +
+        '<form class="inline-form" data-add-pack-for="' + esc(list.name) + '">' +
+          '<input type="text" placeholder="Add item to ' + esc(list.name) + '..." required />' +
+          '<select aria-label="Bag or person">' + bagOptions + '</select>' +
+          '<button class="btn sm primary" type="submit">Add</button>' +
+        '</form>' +
+      '</div>';
+    }
+
+    function renderPacking() {
+      var lists = ensureAllPackingLists();
+
+      var bagChipsEl = document.getElementById('packingBagFilterChips');
+      var bagFilters = ['All'].concat(PACKING_BAGS);
+      bagChipsEl.innerHTML = bagFilters.map(function(b){
+        var dot = PROFILE_COLORS[b] ? '<span class="dot" style="background:' + PROFILE_COLORS[b] + '"></span>' : '';
+        return '<button type="button" class="chip ' + (activePackingBagFilter === b ? 'active' : '') + '" data-bag-filter="' + esc(b) + '">' + dot + (b === 'All' ? 'All Bags' : esc(b)) + '</button>';
+      }).join('');
+      bagChipsEl.querySelectorAll('[data-bag-filter]').forEach(function(btn){
         btn.onclick = function(){
-          activePackingFilter = btn.dataset.packFilter;
-          if (activePackingFilter !== 'All') {
-            document.getElementById('packingListName').value = activePackingFilter;
-          }
+          activePackingBagFilter = btn.dataset.bagFilter;
           renderPacking();
         };
       });
 
-      var visibleLists = activePackingFilter === 'All' ? listNames : [activePackingFilter];
-      var listContainer = document.getElementById('packingList');
+      var eventLists = lists.filter(function(l){ return l.linkType === 'event'; }).map(function(l){
+        var matches = findUpcomingEventsForPackingList(l);
+        return { list: l, matches: matches, soon: matches.length > 0 && isEventTodayOrTomorrow(matches[0]) };
+      }).sort(function(a, b){
+        if (a.soon !== b.soon) return a.soon ? -1 : 1;
+        var sa = a.matches.length ? a.matches[0].start : '9999';
+        var sb = b.matches.length ? b.matches[0].start : '9999';
+        if (sa !== sb) return sa.localeCompare(sb);
+        return a.list.name.localeCompare(b.list.name);
+      });
 
-      if (!items.length) {
-        listContainer.innerHTML = '<div style="color:var(--muted);">No packing items yet.</div>';
-        return;
-      }
+      var tripLists = lists.filter(function(l){ return l.linkType === 'trip'; }).sort(function(a, b){
+        var da = a.meta.tripDate || '9999-99-99';
+        var db = b.meta.tripDate || '9999-99-99';
+        if (da !== db) return da.localeCompare(db);
+        return a.name.localeCompare(b.name);
+      });
 
-      listContainer.innerHTML = visibleLists.map(function(groupName){
-        var groupItems = items.filter(function(p){ return ((p.listName || 'General').trim() || 'General') === groupName; });
-        if (!groupItems.length) return '';
-        var packedCount = groupItems.filter(function(p){ return isTruthyFlag(p.packed); }).length;
-        return '<div class="list-group">' +
-          '<div class="list-group-header"><span>' + esc(groupName) + '</span><span class="list-group-count">' + packedCount + '/' + groupItems.length + ' packed</span></div>' +
-          groupItems.map(function(p){
-            var isPacked = isTruthyFlag(p.packed);
-            return '<div class="list-row"><label class="list-left"><input type="checkbox" ' + (isPacked ? 'checked' : '') + ' data-toggle-pack="' + esc(p.id) + '" />' +
-              '<span class="' + (isPacked ? 'done-text' : '') + '">' + esc(p.item) + '</span></label>' +
-              '<button class="btn sm" type="button" data-del-tab="Packing" data-del-id="' + esc(p.id) + '" aria-label="Delete packing item">✕</button></div>';
-          }).join('') +
-        '</div>';
-      }).join('') || '<div style="color:var(--muted);">No items in this list.</div>';
+      document.getElementById('eventPackingContainer').innerHTML = eventLists.length
+        ? eventLists.map(function(entry){ return renderPackingListCard(entry.list, entry.matches); }).join('')
+        : '<div class="card" style="color:var(--muted);">No calendar-event packing lists yet. Click <strong>+ New Packing List</strong> to tie a checklist to Soccer, Swim, or a specific event.</div>';
 
-      listContainer.querySelectorAll('[data-toggle-pack]').forEach(function(cb){
+      document.getElementById('tripPackingContainer').innerHTML = tripLists.length
+        ? tripLists.map(function(l){ return renderPackingListCard(l, []); }).join('')
+        : '<div class="card" style="color:var(--muted);">No trip packing lists yet. Click <strong>+ New Packing List</strong> to start a trip checklist.</div>';
+
+      var viewPacking = document.getElementById('view-packing');
+      viewPacking.querySelectorAll('[data-toggle-pack]').forEach(function(cb){
         cb.onchange = function(){
           var item = state.packing.find(function(p){ return String(p.id) === cb.dataset.togglePack; });
           if (!item) return;
           item.packed = cb.checked;
           saveState();
           renderPacking();
+          renderCalendar();
           postAction('togglePacking', { id: item.id, packed: item.packed });
         };
       });
-      bindDeleteButtons(listContainer);
+
+      viewPacking.querySelectorAll('[data-add-pack-for]').forEach(function(form){
+        form.onsubmit = function(e){
+          e.preventDefault();
+          var listName = form.dataset.addPackFor;
+          var input = form.querySelector('input');
+          var sel = form.querySelector('select');
+          var text = input.value.trim();
+          if (!text) return;
+          var itemObj = { id: uid(), listName: listName, item: text, packed: false, meta: { assignee: sel ? sel.value : 'Everyone' } };
+          state.packing.push(itemObj);
+          input.value = '';
+          saveState();
+          renderPacking();
+          renderCalendar();
+          postAction('addPacking', itemObj);
+        };
+      });
+
+      viewPacking.querySelectorAll('[data-reset-pack-list]').forEach(function(btn){
+        btn.onclick = function(){
+          var listName = btn.dataset.resetPackList;
+          state.packing.forEach(function(p){ if (p.listName === listName) p.packed = false; });
+          saveState();
+          renderPacking();
+          renderCalendar();
+          postAction('resetPackingList', { listName: listName });
+          showToast('Reset ' + listName + ' items');
+        };
+      });
+
+      viewPacking.querySelectorAll('[data-edit-pack-list]').forEach(function(btn){
+        btn.onclick = function(){
+          var list = state.packingLists.find(function(l){ return String(l.id) === btn.dataset.editPackList; });
+          if (list) openPackingListModal(list);
+        };
+      });
+
+      viewPacking.querySelectorAll('[data-del-pack-list]').forEach(function(btn){
+        btn.onclick = function(){
+          var id = btn.dataset.delPackList;
+          var name = btn.dataset.delPackName;
+          state.packingLists = state.packingLists.filter(function(l){ return String(l.id) !== String(id); });
+          state.packing = state.packing.filter(function(p){ return p.listName !== name; });
+          saveState();
+          renderPacking();
+          renderCalendar();
+          postAction('deletePackingList', { id: id, listName: name });
+          showToast('Deleted ' + name);
+        };
+      });
+
+      bindDeleteButtons(viewPacking);
+    }
+
+    function syncPackingModalVisibility() {
+      var linkType = document.getElementById('plLinkType').value;
+      var evMode = document.getElementById('plEventMode').value;
+      document.getElementById('plTripFields').style.display = linkType === 'trip' ? 'block' : 'none';
+      document.getElementById('plEventFields').style.display = linkType === 'event' ? 'block' : 'none';
+      document.getElementById('plKeywordGroup').style.display = (linkType === 'event' && evMode === 'keyword') ? 'block' : 'none';
+      document.getElementById('plSpecificGroup').style.display = (linkType === 'event' && evMode === 'specific') ? 'block' : 'none';
+    }
+
+    function openPackingListModal(list) {
+      var l = list ? normalizePackingList(list) : null;
+      editingPackingListId = l ? l.id : null;
+      document.getElementById('plModalHeading').textContent = l ? 'Edit Packing List' : 'New Packing List';
+      document.getElementById('plName').value = l ? l.name : '';
+      document.getElementById('plLinkType').value = l ? l.linkType : 'event';
+      document.getElementById('plTripDate').value = l ? (l.meta.tripDate || '') : '';
+      document.getElementById('plTripNotes').value = l ? (l.meta.notes || '') : '';
+      document.getElementById('plEventMode').value = l ? (l.meta.eventMatchMode || 'keyword') : 'keyword';
+      document.getElementById('plEventKeyword').value = l ? (l.meta.eventKeyword || '') : '';
+      document.getElementById('plEventProfile').value = l ? (l.meta.eventProfile || 'Any') : 'Any';
+
+      var upcoming = getUpcomingEvents(state.events || []).slice(0, 30);
+      var evSel = document.getElementById('plSpecificEvent');
+      evSel.innerHTML = upcoming.length
+        ? upcoming.map(function(ev){
+            var k = eventKey(ev);
+            var label = ev.title + ' (' + formatRelativeDay(ev) + (ev.allDay ? '' : ' ' + formatShortTime(ev.start)) + ')';
+            var selected = l && l.meta.eventKey === k ? ' selected' : '';
+            return '<option value="' + esc(k) + '"' + selected + '>' + esc(label) + '</option>';
+          }).join('')
+        : '<option value="">No upcoming calendar events</option>';
+
+      syncPackingModalVisibility();
+      document.getElementById('packingListModal').classList.add('open');
     }
 
     /* ==================== MEALS ==================== */
@@ -2431,7 +3513,7 @@
           state[key] = (state[key] || []).filter(function(x){ return String(x.id) !== String(id); });
           saveState();
           if (tab === 'Chores') renderChores();
-          else if (tab === 'Packing') renderPacking();
+          else if (tab === 'Packing') { renderPacking(); renderCalendar(); }
           else if (tab === 'Groceries') renderGroceries();
           else if (tab === 'Notes') renderNotes();
           else renderAll();
@@ -2480,12 +3562,7 @@
 
     /* ==================== EVENT WIRING ==================== */
     document.querySelectorAll('.tab-btn').forEach(function(btn){
-      btn.onclick = function(){
-        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
-        document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
-        btn.classList.add('active');
-        document.getElementById('view-' + btn.dataset.tab).classList.add('active');
-      };
+      btn.onclick = function(){ switchToTab(btn.dataset.tab); };
     });
 
     document.querySelectorAll('[data-calmode]').forEach(function(btn){
@@ -2532,48 +3609,189 @@
       }
     };
 
-    document.getElementById('addChoreForm').onsubmit = function(e){
-      e.preventDefault();
-      var titleEl = document.getElementById('choreTitle');
-      var title = titleEl.value.trim();
-      if (!title) return;
-      var chore = {
-        id: uid(),
-        title: title,
-        assignee: document.getElementById('choreAssignee').value,
-        done: false,
-        stars: Number(document.getElementById('choreStars').value || 1)
+    /* Chore Modal Wiring */
+    document.getElementById('openNewChoreBtn').onclick = function(){ openChoreModal(null); };
+    document.getElementById('closeChoreModalBtn').onclick = function(){
+      document.getElementById('choreModal').classList.remove('open');
+    };
+    ['cmKind', 'cmFrequency', 'cmRotationMode'].forEach(function(id){
+      document.getElementById(id).onchange = syncChoreModalVisibility;
+    });
+    document.querySelectorAll('#cmWeekdayChips [data-dow]').forEach(function(btn){
+      btn.onclick = function(){ btn.classList.toggle('active'); };
+    });
+
+    document.getElementById('saveChoreModalBtn').onclick = function(){
+      var title = document.getElementById('cmTitle').value.trim();
+      if (!title) { showToast('Please enter a chore title'); return; }
+      var kind = document.getElementById('cmKind').value;
+      var stars = Math.min(5, Math.max(1, Number(document.getElementById('cmStars').value || 1)));
+      var freq = document.getElementById('cmFrequency').value;
+      var rotMode = kind === 'one-time' ? 'fixed' : document.getElementById('cmRotationMode').value;
+      var selectedDows = [];
+      document.querySelectorAll('#cmWeekdayChips [data-dow].active').forEach(function(b){
+        selectedDows.push(Number(b.dataset.dow));
+      });
+      var rotPeople = [];
+      document.querySelectorAll('#cmRotationPeople [data-rot-person].active').forEach(function(lbl){
+        rotPeople.push(lbl.dataset.rotPerson);
+      });
+      if (rotMode !== 'fixed' && rotPeople.length < 2) {
+        showToast('Select at least 2 people to rotate between');
+        return;
+      }
+
+      var existing = editingChoreId
+        ? state.chores.find(function(c){ return String(c.id) === String(editingChoreId); })
+        : null;
+      var prevMeta = existing && existing.meta ? existing.meta : {};
+      var todayStr = dateKey(new Date());
+      var newMeta = {
+        kind: kind,
+        frequency: freq,
+        daysOfWeek: freq === 'days' ? (selectedDows.length ? selectedDows : [new Date().getDay()]) : [],
+        intervalDays: Math.max(2, Number(document.getElementById('cmIntervalDays').value || 2)),
+        startDate: prevMeta.startDate || todayStr,
+        dueDate: kind === 'one-time' ? (document.getElementById('cmDueDate').value || '') : '',
+        completedDate: prevMeta.completedDate || '',
+        rotationMode: rotMode,
+        rotationOrder: rotMode !== 'fixed' ? rotPeople : [],
+        rotationIndex: prevMeta.rotationIndex || 0
       };
-      state.chores.push(chore);
-      e.target.reset();
-      document.getElementById('choreStars').value = 1;
+      var fixedAssignee = document.getElementById('cmAssignee').value;
+      var saved;
+      if (existing) {
+        existing.title = title;
+        existing.stars = stars;
+        existing.meta = newMeta;
+        existing.assignee = rotMode !== 'fixed' ? getChoreAssignee(existing, new Date()) : fixedAssignee;
+        saved = existing;
+      } else {
+        saved = normalizeChore({
+          id: uid(),
+          title: title,
+          assignee: rotMode !== 'fixed' ? rotPeople[0] : fixedAssignee,
+          done: false,
+          stars: stars,
+          meta: newMeta
+        });
+        saved.assignee = getChoreAssignee(saved, new Date());
+        state.chores.push(saved);
+      }
+      document.getElementById('choreModal').classList.remove('open');
       saveState();
       renderChores();
-      postAction('addChore', chore);
+      postAction('saveChore', { chore: serializeChoreForPost(saved) });
+      showToast(existing ? 'Chore updated' : 'Chore added');
     };
 
     document.getElementById('resetChoresBtn').onclick = function(){
-      state.chores.forEach(function(c){ c.done = false; });
+      var today = new Date();
+      var toSave = [];
+      var toDelete = [];
+      state.chores = (state.chores || []).map(normalizeChore).filter(function(c){
+        if (c.meta.kind === 'one-time' && c.done) {
+          toDelete.push(c.id);
+          return false;
+        }
+        if (c.meta.kind === 'recurring' && c.done) {
+          c.done = false;
+          c.meta.completedDate = '';
+          if (c.meta.rotationMode === 'occurrence' && c.meta.rotationOrder.length > 1) {
+            c.meta.rotationIndex = (c.meta.rotationIndex + 1) % c.meta.rotationOrder.length;
+          }
+          c.assignee = getChoreAssignee(c, today);
+          toSave.push(c);
+        }
+        return true;
+      });
       saveState();
       renderChores();
-      postAction('resetChores');
-      showToast('Chores reset for today');
+      toSave.forEach(function(c){ postAction('saveChore', { chore: serializeChoreForPost(c) }); });
+      toDelete.forEach(function(id){ postAction('deleteRow', { tab: 'Chores', id: id }); });
+      showToast('Chores reset & rotations advanced');
     };
 
-    document.getElementById('addPackingForm').onsubmit = function(e){
-      e.preventDefault();
-      var itemText = document.getElementById('packingItem').value.trim();
-      if (!itemText) return;
-      var listName = document.getElementById('packingListName').value.trim() || 'General';
-      var item = { id: uid(), listName: listName, item: itemText, packed: false };
-      state.packing.push(item);
-      document.getElementById('packingItem').value = '';
-      if (activePackingFilter !== 'All' && activePackingFilter !== listName) {
-        activePackingFilter = listName;
+    document.getElementById('clearDoneOneTimeBtn').onclick = function(){
+      var removed = [];
+      state.chores = (state.chores || []).map(normalizeChore).filter(function(c){
+        if (c.meta.kind === 'one-time' && c.done) {
+          removed.push(c.id);
+          return false;
+        }
+        return true;
+      });
+      if (!removed.length) return;
+      saveState();
+      renderChores();
+      removed.forEach(function(id){ postAction('deleteRow', { tab: 'Chores', id: id }); });
+      showToast('Cleared completed one-time chores');
+    };
+
+    /* Packing List Modal Wiring */
+    document.getElementById('openNewPackingListBtn').onclick = function(){ openPackingListModal(null); };
+    document.getElementById('closePlModalBtn').onclick = function(){
+      document.getElementById('packingListModal').classList.remove('open');
+    };
+    document.getElementById('plLinkType').onchange = syncPackingModalVisibility;
+    document.getElementById('plEventMode').onchange = syncPackingModalVisibility;
+
+    document.getElementById('savePlModalBtn').onclick = function(){
+      var name = document.getElementById('plName').value.trim();
+      if (!name) { showToast('Please enter a list name'); return; }
+      var linkType = document.getElementById('plLinkType').value;
+      var meta = {};
+      if (linkType === 'trip') {
+        meta = {
+          tripDate: document.getElementById('plTripDate').value || '',
+          notes: document.getElementById('plTripNotes').value.trim()
+        };
+      } else {
+        var evMode = document.getElementById('plEventMode').value;
+        if (evMode === 'specific') {
+          var selKey = document.getElementById('plSpecificEvent').value;
+          var matchedEv = (state.events || []).find(function(ev){ return eventKey(ev) === selKey; });
+          meta = {
+            eventMatchMode: 'specific',
+            eventKey: selKey,
+            eventTitle: matchedEv ? matchedEv.title : '',
+            eventStart: matchedEv ? matchedEv.start : ''
+          };
+        } else {
+          meta = {
+            eventMatchMode: 'keyword',
+            eventKeyword: document.getElementById('plEventKeyword').value.trim() || name,
+            eventProfile: document.getElementById('plEventProfile').value || 'Any'
+          };
+        }
       }
+
+      var existing = editingPackingListId
+        ? state.packingLists.find(function(l){ return String(l.id) === String(editingPackingListId); })
+        : null;
+      var prevName = existing ? existing.name : '';
+      var saved;
+      if (existing) {
+        if (prevName && prevName !== name) {
+          (state.packing || []).forEach(function(p){ if (p.listName === prevName) p.listName = name; });
+        }
+        existing.name = name;
+        existing.linkType = linkType;
+        existing.meta = normalizePackingList({ name: name, linkType: linkType, meta: meta }).meta;
+        saved = existing;
+      } else {
+        saved = normalizePackingList({ id: uid(), name: name, linkType: linkType, meta: meta });
+        state.packingLists.push(saved);
+      }
+
+      document.getElementById('packingListModal').classList.remove('open');
       saveState();
       renderPacking();
-      postAction('addPacking', item);
+      renderCalendar();
+      postAction('savePackingList', {
+        list: { id: saved.id, name: saved.name, linkType: saved.linkType, meta: saved.meta, previousName: prevName }
+      });
+      showToast(existing ? 'Packing list updated' : 'Packing list created');
     };
 
     document.getElementById('addGroceryForm').onsubmit = function(e){
@@ -2666,6 +3884,54 @@
       document.getElementById('dayDrawerModal').classList.remove('open');
     };
 
+    document.querySelectorAll('#eventDriverChips [data-pick-driver]').forEach(function(btn){
+      btn.onclick = function(){
+        if (!activeDetailEvent) return;
+        var val = btn.dataset.pickDriver;
+        var customRow = document.getElementById('eventDriverCustomRow');
+        var customInput = document.getElementById('eventDriverCustomInput');
+        if (val === '__custom__') {
+          document.querySelectorAll('#eventDriverChips [data-pick-driver]').forEach(function(b){
+            b.classList.toggle('active', b === btn);
+          });
+          customRow.classList.add('open');
+          var cur = String(activeDetailEvent.driver || '').trim();
+          customInput.value = (cur && cur !== 'Grant' && cur !== 'Alyssa') ? cur : '';
+          customInput.focus();
+          return;
+        }
+        persistActiveEventMeta(val, activeDetailEvent.kidTag || '');
+        showToast(val ? ('Driver set to ' + val) : 'Driver cleared');
+      };
+    });
+
+    function saveCustomDriverFromInput() {
+      if (!activeDetailEvent) return;
+      var customVal = document.getElementById('eventDriverCustomInput').value.trim();
+      persistActiveEventMeta(customVal, activeDetailEvent.kidTag || '');
+      showToast(customVal ? ('Driver set to ' + customVal) : 'Driver cleared');
+    }
+    document.getElementById('saveCustomDriverBtn').onclick = saveCustomDriverFromInput;
+    document.getElementById('eventDriverCustomInput').onkeydown = function(e){
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveCustomDriverFromInput();
+      }
+    };
+
+    document.querySelectorAll('#eventKidTagChips [data-pick-kid]').forEach(function(btn){
+      btn.onclick = function(){
+        if (!activeDetailEvent) return;
+        var val = btn.dataset.pickKid;
+        var tagToSave = val;
+        if (!val) {
+          tagToSave = detectEventKidTagAuto(activeDetailEvent) ? 'None' : '';
+        }
+        persistActiveEventMeta(String(activeDetailEvent.driver || '').trim(), tagToSave);
+        showToast(val ? ('Tagged for ' + (val === 'Both' ? 'Both Kids' : val)) : 'Kid tag cleared');
+      };
+    });
+
     document.querySelectorAll('.modal-backdrop').forEach(function(backdrop){
       backdrop.onclick = function(e){
         if (e.target === backdrop) backdrop.classList.remove('open');
@@ -2688,6 +3954,8 @@
       document.getElementById('cfgNightStart').value = config.nightStart || '20:00';
       document.getElementById('cfgNightEnd').value = config.nightEnd || '06:30';
       document.getElementById('cfgIdleMinutes').value = String(config.idleMinutes == null ? 0 : config.idleMinutes);
+      document.getElementById('cfgDaughterKeywords').value = config.daughterKeywords != null ? config.daughterKeywords : 'daughter';
+      document.getElementById('cfgSonKeywords').value = config.sonKeywords != null ? config.sonKeywords : 'son';
       syncNightTimesRowState();
       document.getElementById('settingsFeedback').textContent = '';
       settingsModal.classList.add('open');
@@ -2706,13 +3974,17 @@
         autoNight: Boolean(document.getElementById('cfgAutoNight').checked),
         nightStart: document.getElementById('cfgNightStart').value || '20:00',
         nightEnd: document.getElementById('cfgNightEnd').value || '06:30',
-        idleMinutes: Number(document.getElementById('cfgIdleMinutes').value || 0)
+        idleMinutes: Number(document.getElementById('cfgIdleMinutes').value || 0),
+        daughterKeywords: document.getElementById('cfgDaughterKeywords').value.trim() || 'daughter',
+        sonKeywords: document.getElementById('cfgSonKeywords').value.trim() || 'son'
       };
       localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
       manualThemeOverride = null;
       lastActivityAt = Date.now();
       scheduleAutoRefresh();
       evaluateAutoNightMode();
+      renderCalendar();
+      renderPacking();
     }
     document.getElementById('saveCfgBtn').onclick = function(){
       saveConfigFromInputs();
@@ -2863,6 +4135,7 @@
     weatherTimer = setInterval(function(){ fetchWeather(true); }, WEATHER_REFRESH_MS);
     updateClock();
     setInterval(updateClock, 15000);
+    rolloverChoresIfNeeded(false);
     renderAll();
     scheduleAutoRefresh();
     if (config.webAppUrl && config.apiToken) {
