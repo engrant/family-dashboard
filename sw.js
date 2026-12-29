@@ -1,10 +1,32 @@
-const CACHE_NAME = 'family-dashboard-v1';
+const CACHE_NAME = 'family-dashboard-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
+
+const BYPASS_HOSTS = [
+  'script.google.com',
+  'script.googleusercontent.com',
+  'api.open-meteo.com'
+];
+
+function shouldBypass(request) {
+  if (request.method !== 'GET') return true;
+  try {
+    const url = new URL(request.url);
+    if (BYPASS_HOSTS.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) {
+      return true;
+    }
+  } catch (e) {
+    // Fall back to substring check if URL parsing fails
+  }
+  return BYPASS_HOSTS.some(host => request.url.indexOf(host) !== -1);
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -29,8 +51,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const { request } = event;
 
-  // Never cache POST requests or Google Apps Script API calls
-  if (request.method !== 'GET' || request.url.includes('script.google.com') || request.url.includes('script.googleusercontent.com')) {
+  // Never cache POST requests or live API calls (Apps Script / Open-Meteo)
+  if (shouldBypass(request)) {
     return;
   }
 
@@ -39,8 +61,10 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', clone));
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put('./index.html', clone));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html'))
