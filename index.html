@@ -361,30 +361,80 @@
     .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
     .month-cell {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; min-height: 94px; padding: 6px; font-size: 0.78rem;
-      cursor: pointer; transition: border-color 0.15s ease, transform 0.12s ease;
+      border-radius: 10px; min-height: 98px; padding: 0; font-size: 0.78rem;
+      cursor: pointer; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
     .month-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
     .month-cell.alt-month { background: var(--surface-soft); }
     .month-cell.past { opacity: 0.65; }
     .month-cell.today { border: 2px solid var(--accent); background: var(--today-bg); opacity: 1; }
+    .month-top-band {
+      padding: 6px 6px 4px 6px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .month-top-band.has-allday {
+      background: var(--surface-soft); border-bottom: 1px solid var(--border); padding-bottom: 5px;
+    }
+    .month-cell.alt-month .month-top-band.has-allday { background: var(--surface-hover); }
+    .month-cell.today .month-top-band.has-allday { background: var(--today-header); }
     .month-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .month-head-right { display: inline-flex; align-items: center; gap: 4px; }
     .month-cell-num { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
     .month-tag {
-      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       color: var(--accent-text); background: var(--accent-soft);
       padding: 1px 5px; border-radius: 999px; white-space: nowrap;
+    }
+    .month-allday-label {
+      font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); white-space: nowrap;
     }
     .month-cell.today .month-cell-num {
       background: var(--accent); color: #fff; min-width: 22px; height: 22px;
       border-radius: 999px; padding: 0 5px; font-size: 0.74rem;
     }
-    .month-dot-row { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
-    .month-pill {
+    .month-allday-list { display: flex; flex-direction: column; gap: 3px; }
+    .month-allday-pill {
       display: block; width: 100%; white-space: nowrap; overflow: hidden;
-      text-overflow: ellipsis; border-radius: 4px; padding: 2px 5px; color: #fff; font-size: 0.7rem; font-weight: 600;
+      text-overflow: ellipsis; border-radius: 4px; padding: 2px 5px; color: #fff;
+      font-size: 0.69rem; font-weight: 600; line-height: 1.25;
     }
-    .month-pill.all-day-pill { font-style: italic; opacity: 0.92; }
+    .month-timed-body {
+      padding: 4px 6px 6px 6px; display: flex; flex-direction: column; gap: 3px; flex: 1;
+    }
+    .month-timed-row {
+      display: flex; align-items: center; gap: 4px; font-size: 0.7rem; line-height: 1.25;
+      color: var(--text); min-width: 0;
+    }
+    .month-timed-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .month-timed-time {
+      color: var(--muted); font-size: 0.66rem; font-weight: 600;
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .month-timed-title {
+      font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+    }
+    .month-more { font-size: 0.66rem; color: var(--muted); font-weight: 600; padding-left: 2px; }
+
+    /* Update Available Banner */
+    .update-banner {
+      display: none; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      padding: 8px 18px; background: var(--accent-soft); color: var(--accent-text);
+      border-bottom: 1px solid var(--border); font-size: 0.85rem; font-weight: 600;
+    }
+    .update-banner.visible { display: flex; }
+
+    /* Tonight's Dinner Chip in Next Up */
+    .next-up-dinner {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent-text);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; max-width: 260px;
+      transition: filter 0.15s ease;
+    }
+    .next-up-dinner:hover { filter: brightness(0.96); }
+    .next-up-dinner-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Event Detail & Day Drawer Modals */
     .next-up-main.clickable { cursor: pointer; }
@@ -426,17 +476,41 @@
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .stars-summary {
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .star-pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
       background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
     }
+    .star-pill:hover { border-color: var(--accent); }
     .star-pill.total { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .star-pill.active-filter { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .star-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .star-pill .star-val { color: var(--muted); font-variant-numeric: tabular-nums; }
     .star-pill.total .star-val { color: var(--accent-text); }
+
+    .chore-progress-wrap {
+      margin-bottom: 12px; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px;
+    }
+    .chore-progress-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px;
+    }
+    .chore-progress-head strong { color: var(--text); }
+    .chore-done-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .chore-progress-track {
+      height: 8px; border-radius: 999px; background: var(--border); overflow: hidden;
+    }
+    .chore-progress-fill {
+      height: 100%; border-radius: 999px; background: var(--accent);
+      transition: width 0.3s ease;
+    }
 
     .list-group { margin-bottom: 12px; }
     .list-group:last-child { margin-bottom: 0; }
@@ -525,10 +599,16 @@
 
     /* Meals */
     .meal-row {
-      display: grid; grid-template-columns: 112px 1fr 1fr auto;
-      gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 118px 1fr 1fr auto;
+      gap: 8px; align-items: center; padding: 9px 6px; border-bottom: 1px solid var(--border);
+      border-radius: 10px;
     }
     .meal-row:last-child { border-bottom: none; }
+    .meal-row.today-meal {
+      background: var(--today-bg); border: 1px solid var(--accent); margin: 4px 0; padding: 9px 8px;
+    }
+    .meal-day-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meal-actions { display: flex; gap: 5px; align-items: center; }
 
     /* Modals */
     .modal-backdrop {
@@ -590,6 +670,10 @@
     }
     .ss-next-title { font-size: 1.2rem; font-weight: 700; }
     .ss-next-meta { font-size: 0.95rem; opacity: 0.88; margin-top: 3px; }
+    .ss-dinner-line {
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.9rem; opacity: 0.92;
+    }
     .ss-hint { margin-top: 10px; font-size: 0.84rem; opacity: 0.65; }
 
     /* Toast */
@@ -609,13 +693,20 @@
       .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
       .meal-row { grid-template-columns: 1fr; }
+      .meal-actions { justify-content: flex-end; }
     }
     @media (max-width: 560px) {
       .week-grid { grid-template-columns: 1fr; }
       .day-col { min-height: auto; }
-      .month-cell { min-height: 64px; padding: 4px; }
+      .month-cell { min-height: 68px; }
+      .month-top-band { padding: 4px 4px 3px 4px; gap: 2px; }
+      .month-top-band.has-allday { padding-bottom: 4px; }
+      .month-timed-body { padding: 3px 4px 4px 4px; gap: 2px; }
       .month-cell-head { flex-wrap: wrap; gap: 2px; }
-      .month-tag { font-size: 0.56rem; padding: 1px 4px; }
+      .month-tag { font-size: 0.54rem; padding: 1px 4px; }
+      .month-allday-label, .month-timed-time { display: none; }
+      .month-allday-pill { font-size: 0.62rem; padding: 1px 3px; }
+      .month-timed-row { font-size: 0.64rem; gap: 3px; }
       .topbar { padding: 10px 12px; gap: 8px; }
       .clock { font-size: 1.32rem; }
       .date-label { font-size: 0.8rem; }
@@ -625,8 +716,8 @@
       main { padding: 12px; }
       .next-up-card { padding: 10px 12px; }
       .next-up-main { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .next-up-mini { max-width: 100%; }
-      .sync-retry-bar { padding: 8px 12px; }
+      .next-up-mini, .next-up-dinner { max-width: 100%; }
+      .sync-retry-bar, .update-banner { padding: 8px 12px; }
     }
   </style>
 </head>
@@ -660,6 +751,14 @@
     </div>
   </header>
 
+  <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+    <div>A newer version of Family Dashboard is ready.</div>
+    <div class="sync-retry-actions">
+      <button class="btn sm primary" id="reloadUpdateBtn" type="button">Reload Now</button>
+      <button class="btn sm" id="dismissUpdateBtn" type="button">Dismiss</button>
+    </div>
+  </div>
+
   <div class="sync-retry-bar" id="syncRetryBar" role="status" aria-live="polite">
     <div class="sync-retry-msg" id="syncRetryMsg"></div>
     <div class="sync-retry-actions">
@@ -690,6 +789,8 @@
             <button class="btn" id="resetChoresBtn" type="button">Reset Today</button>
           </div>
           <div id="starsSummary" class="stars-summary"></div>
+          <div class="chips" id="choreFilterChips" style="margin-bottom:10px;"></div>
+          <div id="choreProgressWrap" class="chore-progress-wrap"></div>
           <div id="choresList"></div>
           <form class="inline-form" id="addChoreForm">
             <input type="text" id="choreTitle" placeholder="New chore..." required />
@@ -718,7 +819,10 @@
     <section id="view-meals" class="view">
       <div class="two-col">
         <div class="card">
-          <h2 style="margin-top:0;">Weekly Dinner Planner</h2>
+          <div class="toolbar">
+            <h2 style="margin:0;">Weekly Dinner Planner</h2>
+            <button class="btn sm" id="clearMealsBtn" type="button">Clear Week</button>
+          </div>
           <div id="mealsContainer"></div>
         </div>
         <div class="card">
@@ -983,10 +1087,13 @@
     var weatherData = loadJson(STORAGE_KEYS.weather, null);
 
     var activeProfile = 'All';
+    var activeChoreFilter = 'All';
     var activePackingFilter = 'All';
     var calMode = 'week';
     var refreshTimer = null;
     var weatherTimer = null;
+    var clearMealsConfirmTimer = null;
+    var swRegistration = null;
     var ssTimer = null;
     var ssIdx = 0;
     var toastTimer = null;
@@ -1584,6 +1691,53 @@
       });
     }
 
+    function switchToTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(function(b){
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view').forEach(function(v){
+        v.classList.toggle('active', v.id === 'view-' + tabName);
+      });
+    }
+
+    function getTodayWeekdayName() {
+      var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return names[new Date().getDay()];
+    }
+
+    function getTonightMeal() {
+      var todayName = getTodayWeekdayName();
+      var meals = state.meals || [];
+      for (var i = 0; i < meals.length; i++) {
+        if (String(meals[i].day || '').toLowerCase() === todayName.toLowerCase()) {
+          var mealText = String(meals[i].meal || '').trim();
+          if (mealText) return { day: meals[i].day, meal: mealText, notes: String(meals[i].notes || '').trim() };
+        }
+      }
+      return null;
+    }
+
+    function formatShortTime(isoStr) {
+      var d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '';
+      var h = d.getHours();
+      var m = d.getMinutes();
+      var suffix = h >= 12 ? 'p' : 'a';
+      h = h % 12;
+      if (h === 0) h = 12;
+      return m === 0 ? (h + suffix) : (h + ':' + pad2(m) + suffix);
+    }
+
+    function renderTonightDinnerHtml() {
+      var tonight = getTonightMeal();
+      if (!tonight) return '';
+      var icon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>';
+      return '<button type="button" class="next-up-dinner" id="nextUpDinnerBtn" title="Tonight\'s dinner — tap to open Meals">' +
+        icon +
+        '<span class="next-up-dinner-text">Dinner: ' + esc(tonight.meal) + '</span>' +
+      '</button>';
+    }
+
     function renderNextUp() {
       var container = document.getElementById('nextUpContainer');
       if (!container) return;
@@ -1592,6 +1746,7 @@
       });
       var upcoming = getUpcomingEvents(filtered);
       var nowMs = Date.now();
+      var dinnerHtml = renderTonightDinnerHtml();
 
       if (!upcoming.length) {
         container.innerHTML =
@@ -1603,7 +1758,10 @@
                 '<div class="next-up-meta">No upcoming events' + (activeProfile !== 'All' ? ' for ' + esc(activeProfile) : '') + '.</div>' +
               '</div>' +
             '</div>' +
+            (dinnerHtml ? '<div class="next-up-later">' + dinnerHtml + '</div>' : '') +
           '</div>';
+        var emptyDinnerBtn = document.getElementById('nextUpDinnerBtn');
+        if (emptyDinnerBtn) emptyDinnerBtn.onclick = function(){ switchToTab('meals'); };
         return;
       }
 
@@ -1614,9 +1772,9 @@
       var rest = upcoming.slice(1, 3);
 
       var laterHtml = '';
-      if (rest.length) {
+      if (rest.length || dinnerHtml) {
         laterHtml = '<div class="next-up-later">' +
-          '<span class="next-up-later-label">Later</span>' +
+          (rest.length ? '<span class="next-up-later-label">Later</span>' : '') +
           rest.map(function(ev){
             var k = registerRenderedEvent(ev);
             var c = PROFILE_COLORS[ev.profile] || '#2c6e63';
@@ -1631,6 +1789,7 @@
               '<span class="next-up-mini-time">' + esc(timeLabel) + '</span>' +
             '</div>';
           }).join('') +
+          dinnerHtml +
         '</div>';
       }
 
@@ -1653,6 +1812,8 @@
           laterHtml +
         '</div>';
       bindEventClickHandlers(container);
+      var dinnerBtn = document.getElementById('nextUpDinnerBtn');
+      if (dinnerBtn) dinnerBtn.onclick = function(){ switchToTab('meals'); };
     }
 
     function renderProfileChips() {
@@ -1762,19 +1923,53 @@
           var showMonthTag = idx === 0 || dm.getDate() === 1;
           var monthShort = showMonthTag ? dm.toLocaleDateString([], { month: 'short' }) : '';
           var evs = sortDayEvents(events.filter(function(ev){ return eventOccursOnDay(ev, dm); }));
+          var allDayEvs = evs.filter(function(ev){ return Boolean(ev.allDay); });
+          var timedEvs = evs.filter(function(ev){ return !ev.allDay; });
+          var hasAllDay = allDayEvs.length > 0;
+          var maxAllDay = 2;
+          var maxTimed = hasAllDay ? 2 : 3;
           var cellClasses = 'month-cell' + (isAltMonth ? ' alt-month' : '') + (isPast ? ' past' : '') + (isTodayM ? ' today' : '');
-          html += '<div class="' + cellClasses + '" data-day-key="' + dateKey(dm) + '" role="button" tabindex="0">' +
-            '<div class="month-cell-head">' +
-              '<span class="month-cell-num">' + dm.getDate() + '</span>' +
-              (showMonthTag ? '<span class="month-tag">' + esc(monthShort) + '</span>' : '') +
-            '</div>' +
-            '<div class="month-dot-row">' +
-              evs.slice(0, 3).map(function(ev){
-                return '<span class="month-pill' + (ev.allDay ? ' all-day-pill' : '') + '" style="background:' + (PROFILE_COLORS[ev.profile] || '#2c6e63') + '">' +
-                  (ev.allDay ? '★ ' : '') + esc(ev.title) + '</span>';
+
+          var allDayHtml = '';
+          if (hasAllDay) {
+            allDayHtml = '<div class="month-allday-list">' +
+              allDayEvs.slice(0, maxAllDay).map(function(ev){
+                return '<span class="month-allday-pill" style="background:' + (PROFILE_COLORS[ev.profile] || '#2c6e63') + '">' +
+                  esc(ev.title) + '</span>';
               }).join('') +
-              (evs.length > 3 ? '<span style="font-size:0.68rem; color:var(--muted); font-weight:600;">+' + (evs.length - 3) + ' more</span>' : '') +
-            '</div></div>';
+              (allDayEvs.length > maxAllDay ? '<span class="month-more">+' + (allDayEvs.length - maxAllDay) + ' more</span>' : '') +
+            '</div>';
+          }
+
+          var timedHtml = '';
+          if (timedEvs.length) {
+            timedHtml = '<div class="month-timed-body">' +
+              timedEvs.slice(0, maxTimed).map(function(ev){
+                var c = PROFILE_COLORS[ev.profile] || '#2c6e63';
+                var st = formatShortTime(ev.start);
+                return '<div class="month-timed-row">' +
+                  '<span class="month-timed-dot" style="background:' + c + '"></span>' +
+                  (st ? '<span class="month-timed-time">' + esc(st) + '</span>' : '') +
+                  '<span class="month-timed-title">' + esc(ev.title) + '</span>' +
+                '</div>';
+              }).join('') +
+              (timedEvs.length > maxTimed ? '<span class="month-more">+' + (timedEvs.length - maxTimed) + ' more</span>' : '') +
+            '</div>';
+          }
+
+          html += '<div class="' + cellClasses + '" data-day-key="' + dateKey(dm) + '" role="button" tabindex="0">' +
+            '<div class="month-top-band' + (hasAllDay ? ' has-allday' : '') + '">' +
+              '<div class="month-cell-head">' +
+                '<span class="month-cell-num">' + dm.getDate() + '</span>' +
+                '<span class="month-head-right">' +
+                  (hasAllDay ? '<span class="month-allday-label">All Day</span>' : '') +
+                  (showMonthTag ? '<span class="month-tag">' + esc(monthShort) + '</span>' : '') +
+                '</span>' +
+              '</div>' +
+              allDayHtml +
+            '</div>' +
+            timedHtml +
+          '</div>';
         }
         container.innerHTML = html + '</div>';
         container.querySelectorAll('[data-day-key]').forEach(function(cell){
@@ -1801,25 +1996,72 @@
         if (peopleOrder.indexOf(person) === -1) peopleOrder.push(person);
       });
 
-      var summaryHtml = '<span class="star-pill total">Total <span class="star-val">' + doneStars + '/' + totalStars + ' ★</span></span>';
+      if (activeChoreFilter !== 'All' && peopleOrder.indexOf(activeChoreFilter) === -1) {
+        activeChoreFilter = 'All';
+      }
+
+      var summaryHtml = '<span class="star-pill total' + (activeChoreFilter === 'All' ? ' active-filter' : '') + '" data-chore-filter="All" role="button" tabindex="0">Total <span class="star-val">' + doneStars + '/' + totalStars + ' ★</span></span>';
       summaryHtml += peopleOrder.map(function(person){
         var personChores = chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === person; });
         var pDone = personChores.filter(function(c){ return isTruthyFlag(c.done); }).reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
         var pTotal = personChores.reduce(function(s, c){ return s + Number(c.stars || 1); }, 0);
         var color = PROFILE_COLORS[person] || '#2c6e63';
-        return '<span class="star-pill"><span class="dot" style="background:' + color + '"></span>' +
+        return '<span class="star-pill' + (activeChoreFilter === person ? ' active-filter' : '') + '" data-chore-filter="' + esc(person) + '" role="button" tabindex="0"><span class="dot" style="background:' + color + '"></span>' +
           esc(person) + ' <span class="star-val">' + pDone + '/' + pTotal + ' ★</span></span>';
       }).join('');
-      document.getElementById('starsSummary').innerHTML = summaryHtml;
+      var summaryEl = document.getElementById('starsSummary');
+      summaryEl.innerHTML = summaryHtml;
 
-      document.getElementById('choresList').innerHTML = chores.map(function(c){
+      var filterChipsEl = document.getElementById('choreFilterChips');
+      var filterOptions = ['All'].concat(peopleOrder);
+      filterChipsEl.innerHTML = filterOptions.map(function(p){
+        var dot = p === 'All' ? '' : '<span class="dot" style="background:' + (PROFILE_COLORS[p] || '#2c6e63') + '"></span>';
+        return '<button type="button" class="chip ' + (activeChoreFilter === p ? 'active' : '') + '" data-chore-filter="' + esc(p) + '">' + dot + esc(p) + '</button>';
+      }).join('');
+
+      function bindChoreFilterClicks(root) {
+        root.querySelectorAll('[data-chore-filter]').forEach(function(el){
+          el.onclick = function(){
+            var target = el.dataset.choreFilter;
+            activeChoreFilter = (el.classList.contains('star-pill') && target !== 'All' && activeChoreFilter === target) ? 'All' : target;
+            if (activeChoreFilter !== 'All') {
+              var sel = document.getElementById('choreAssignee');
+              for (var i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === activeChoreFilter) { sel.value = activeChoreFilter; break; }
+              }
+            }
+            renderChores();
+          };
+        });
+      }
+      bindChoreFilterClicks(summaryEl);
+      bindChoreFilterClicks(filterChipsEl);
+
+      var visibleChores = activeChoreFilter === 'All'
+        ? chores
+        : chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === activeChoreFilter; });
+
+      var progEl = document.getElementById('choreProgressWrap');
+      var vTotal = visibleChores.length;
+      var vDone = visibleChores.filter(function(c){ return isTruthyFlag(c.done); }).length;
+      var pct = vTotal > 0 ? Math.round((vDone / vTotal) * 100) : 0;
+      var fillColor = activeChoreFilter === 'All' ? 'var(--accent)' : (PROFILE_COLORS[activeChoreFilter] || 'var(--accent)');
+      var scopeLabel = activeChoreFilter === 'All' ? 'Family progress' : (esc(activeChoreFilter) + '\'s progress');
+      progEl.innerHTML =
+        '<div class="chore-progress-head">' +
+          '<span><strong>' + scopeLabel + ':</strong> ' + vDone + ' of ' + vTotal + ' done (' + pct + '%)</span>' +
+          (vTotal > 0 && vDone === vTotal ? '<span class="chore-done-badge">All done!</span>' : '') +
+        '</div>' +
+        '<div class="chore-progress-track"><div class="chore-progress-fill" style="width:' + pct + '%; background:' + fillColor + ';"></div></div>';
+
+      document.getElementById('choresList').innerHTML = visibleChores.map(function(c){
         var isDone = isTruthyFlag(c.done);
         var pColor = PROFILE_COLORS[c.assignee] || '#2c6e63';
         return '<div class="list-row"><label class="list-left"><input type="checkbox" ' + (isDone ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
           '<span class="' + (isDone ? 'done-text' : '') + '">' + esc(c.title) + '</span></label>' +
           '<span class="badge"><span class="dot" style="background:' + pColor + '"></span>' + esc(c.assignee) + ' · ' + Number(c.stars || 1) + '★</span>' +
           '<button class="btn sm" type="button" data-del-tab="Chores" data-del-id="' + esc(c.id) + '" aria-label="Delete chore">✕</button></div>';
-      }).join('') || '<div style="color:var(--muted);">No chores yet.</div>';
+      }).join('') || '<div style="color:var(--muted);">No chores' + (activeChoreFilter !== 'All' ? ' for ' + esc(activeChoreFilter) : '') + ' yet.</div>';
 
       document.querySelectorAll('[data-toggle-chore]').forEach(function(cb){
         cb.onchange = function(){
@@ -1829,6 +2071,13 @@
           saveState();
           renderChores();
           postAction('toggleChore', { id: item.id, done: item.done });
+          if (item.done) {
+            var assignee = (item.assignee || 'Family').trim() || 'Family';
+            var personChores = state.chores.filter(function(c){ return ((c.assignee || 'Family').trim() || 'Family') === assignee; });
+            if (personChores.length && personChores.every(function(c){ return isTruthyFlag(c.done); })) {
+              showToast(assignee + ' finished all chores today!');
+            }
+          }
         };
       });
       bindDeleteButtons(document.getElementById('choresList'));
@@ -1902,11 +2151,17 @@
     /* ==================== MEALS ==================== */
     function renderMeals() {
       var container = document.getElementById('mealsContainer');
+      var todayName = getTodayWeekdayName().toLowerCase();
       container.innerHTML = (state.meals || []).map(function(m, idx){
-        return '<div class="meal-row"><strong>' + esc(m.day) + '</strong>' +
+        var isTodayMeal = String(m.day || '').toLowerCase() === todayName;
+        return '<div class="meal-row' + (isTodayMeal ? ' today-meal' : '') + '">' +
+          '<div class="meal-day-wrap"><strong>' + esc(m.day) + '</strong>' + (isTodayMeal ? '<span class="today-badge">Today</span>' : '') + '</div>' +
           '<input type="text" value="' + esc(m.meal) + '" placeholder="Dinner..." data-meal-idx="' + idx + '" data-meal-field="meal" />' +
-          '<input type="text" value="' + esc(m.notes) + '" placeholder="Notes..." data-meal-idx="' + idx + '" data-meal-field="notes" />' +
-          '<button class="btn" type="button" data-save-meal="' + idx + '">Save</button></div>';
+          '<input type="text" value="' + esc(m.notes) + '" placeholder="Notes or ingredients..." data-meal-idx="' + idx + '" data-meal-field="notes" />' +
+          '<div class="meal-actions">' +
+            '<button class="btn sm" type="button" data-meal-to-groc="' + idx + '" title="Add ingredients (comma-separated Notes) or meal to Groceries">+ Groceries</button>' +
+            '<button class="btn sm primary" type="button" data-save-meal="' + idx + '">Save</button>' +
+          '</div></div>';
       }).join('');
       container.querySelectorAll('[data-save-meal]').forEach(function(btn){
         btn.onclick = function(){
@@ -1914,8 +2169,36 @@
           state.meals[idx].meal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="meal"]').value.trim();
           state.meals[idx].notes = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="notes"]').value.trim();
           saveState();
+          renderNextUp();
+          updateScreensaverNext();
           showToast('Saved ' + state.meals[idx].day + ' dinner');
           postAction('saveMeal', state.meals[idx]);
+        };
+      });
+      container.querySelectorAll('[data-meal-to-groc]').forEach(function(btn){
+        btn.onclick = function(){
+          var idx = Number(btn.dataset.mealToGroc);
+          var mealVal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="meal"]').value.trim();
+          var notesVal = container.querySelector('[data-meal-idx="' + idx + '"][data-meal-field="notes"]').value.trim();
+          var rawItems = notesVal
+            ? notesVal.split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; })
+            : (mealVal ? [mealVal] : []);
+          if (!rawItems.length) {
+            showToast('Enter a dinner or comma-separated ingredients first');
+            return;
+          }
+          var added = [];
+          rawItems.forEach(function(text){
+            var gItem = { id: uid(), category: 'Other', item: text, checked: false };
+            state.groceries.push(gItem);
+            added.push(gItem);
+          });
+          saveState();
+          renderGroceries();
+          added.forEach(function(gItem){
+            postAction('addGrocery', gItem);
+          });
+          showToast('Added ' + added.length + (added.length === 1 ? ' item' : ' items') + ' to Groceries');
         };
       });
     }
@@ -2169,8 +2452,10 @@
       var next = upcoming[0];
       var nowMs = Date.now();
       var el = document.getElementById('ssNext');
+      var tonight = getTonightMeal();
+      var dinnerLine = tonight ? '<div class="ss-dinner-line"><strong>Tonight\'s Dinner:</strong> ' + esc(tonight.meal) + '</div>' : '';
       if (!next) {
-        el.innerHTML = '<div class="ss-next-label">Schedule</div><div class="ss-next-title">No upcoming events</div>';
+        el.innerHTML = '<div class="ss-next-label">Schedule</div><div class="ss-next-title">No upcoming events</div>' + dinnerLine;
         return;
       }
       var liveNow = isEventHappeningNow(next, nowMs);
@@ -2178,7 +2463,8 @@
       el.innerHTML =
         '<div class="ss-next-label">' + (liveNow ? 'Happening Now' : 'Next Up') + ' · ' + esc(formatRelativeDay(next)) + '</div>' +
         '<div class="ss-next-title"><span class="next-up-dot" style="background:' + pColor + '; vertical-align:middle; margin-right:8px;"></span>' + esc(next.title) + '</div>' +
-        '<div class="ss-next-meta">' + esc(formatTimeRange(next)) + (next.location ? ' · ' + esc(next.location) : '') + '</div>';
+        '<div class="ss-next-meta">' + esc(formatTimeRange(next)) + (next.location ? ' · ' + esc(next.location) : '') + '</div>' +
+        dinnerLine;
     }
 
     function renderAll() {
@@ -2508,6 +2794,46 @@
       }
     });
 
+    var clearMealsBtn = document.getElementById('clearMealsBtn');
+    function resetClearMealsBtn() {
+      clearMealsBtn.textContent = 'Clear Week';
+      clearMealsBtn.classList.remove('danger');
+      clearMealsBtn.dataset.confirming = '';
+      if (clearMealsConfirmTimer) clearTimeout(clearMealsConfirmTimer);
+      clearMealsConfirmTimer = null;
+    }
+    clearMealsBtn.onclick = function(){
+      if (clearMealsBtn.dataset.confirming !== '1') {
+        clearMealsBtn.dataset.confirming = '1';
+        clearMealsBtn.textContent = 'Confirm Clear?';
+        clearMealsBtn.classList.add('danger');
+        clearMealsConfirmTimer = setTimeout(resetClearMealsBtn, 4000);
+        return;
+      }
+      resetClearMealsBtn();
+      var toSave = [];
+      (state.meals || []).forEach(function(m){
+        if ((m.meal && m.meal.trim()) || (m.notes && m.notes.trim())) {
+          m.meal = '';
+          m.notes = '';
+          toSave.push(m);
+        }
+      });
+      saveState();
+      renderMeals();
+      renderNextUp();
+      updateScreensaverNext();
+      toSave.forEach(function(m){ postAction('saveMeal', m); });
+      showToast('Cleared weekly dinner planner');
+    };
+
+    document.getElementById('reloadUpdateBtn').onclick = function(){
+      window.location.reload();
+    };
+    document.getElementById('dismissUpdateBtn').onclick = function(){
+      document.getElementById('updateBanner').classList.remove('visible');
+    };
+
     window.addEventListener('online', function(){
       if (pendingOps.length && config.webAppUrl && config.apiToken) {
         flushPendingOps(false).then(function(ok){
@@ -2521,6 +2847,9 @@
       if (!document.hidden) {
         updateClock();
         fetchWeather(false);
+        if (swRegistration && swRegistration.update) {
+          swRegistration.update().catch(function(){});
+        }
         if (screensaver.classList.contains('open')) requestScreenWakeLock();
         if (config.webAppUrl && config.apiToken) syncFromCloud(false);
       }
@@ -2542,7 +2871,18 @@
       setSyncStatus('Local Mode', '');
     }
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+      var hadSwController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if (hadSwController) {
+          document.getElementById('updateBanner').classList.add('visible');
+        }
+        hadSwController = true;
+      });
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('./sw.js').then(function(reg){
+          swRegistration = reg;
+        }).catch(function(){});
+      });
     }
   </script>
 </body>
