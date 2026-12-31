@@ -55,6 +55,20 @@ function setupSheets() {
   }
 }
 
+// Run this once in the Apps Script Editor to authorize UrlFetchApp (external requests)
+// and verify your Nutrislice menu pull in the Execution Log.
+function authorizeAndTestNutrislice() {
+  const url = String(CONFIG.NUTRISLICE_MENU_URL || '').trim();
+  if (!url || url.includes('YOUR_')) {
+    // Still touch UrlFetchApp with a harmless public check so Google prompts for UrlFetch permission
+    UrlFetchApp.fetch('https://api.open-meteo.com/v1/forecast?latitude=35.2271&longitude=-80.8431&current=temperature_2m', { muteHttpExceptions: true });
+    Logger.log('UrlFetchApp permission authorized! Paste your Nutrislice URL in CONFIG.NUTRISLICE_MENU_URL or in Dashboard Settings.');
+    return;
+  }
+  const menus = fetchNutrisliceForDates_(url, null, new Date().toISOString());
+  Logger.log('Fetched ' + menus.length + ' menu days: ' + JSON.stringify(menus, null, 2));
+}
+
 // ==================== API ENDPOINTS ====================
 function doGet(e) {
   if (!isAuthorized_(e)) return jsonResponse_({ error: 'Unauthorized' });
@@ -259,6 +273,8 @@ function doPost(e) {
         return jsonResponse_({ error: 'Unknown action: ' + body.action });
     }
     return jsonResponse_({ ok: true, updatedAt: now, ...extra });
+  } catch (err) {
+    return jsonResponse_({ error: String(err && err.message ? err.message : err) });
   } finally {
     lock.releaseLock();
   }
@@ -333,15 +349,17 @@ function detectKidTag_(ev) {
 
 // ==================== NUTRISLICE MENU IMPORT ====================
 function parseNutrisliceUrl_(rawUrl) {
-  const url = String(rawUrl || '').trim();
-  // Standard web URL: https://{district}.nutrislice.com/menu/{school}/{menuType}[/{date}]
-  let m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/menu\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
-  if (m && m[2].toLowerCase() !== 'api') {
+  let url = String(rawUrl || '').trim();
+  if (!url) return null;
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  // Direct API URL: https://{district}.api.nutrislice.com/menu/api/weeks/school/{school}/menu-type/{menuType}/...
+  let m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
+  if (m) {
     return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
   }
-  // Direct API URL: https://{district}.api.nutrislice.com/menu/api/weeks/school/{school}/menu-type/{menuType}/...
-  m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
-  if (m) {
+  // Standard web URL: https://{district}.nutrislice.com/menu/{school}/{menuType}[/{date}]
+  m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/(?:print-menu|menu)\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
+  if (m && m[2].toLowerCase() !== 'api') {
     return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
   }
   return null;
@@ -366,6 +384,8 @@ function fetchNutrisliceForDates_(menuUrl, datesArg, now) {
   }
 
   const byDate = {};
+  let okCount = 0;
+  let lastHttpErr = '';
   anchorDates.forEach(dateStr => {
     const parts = dateStr.split('-');
     if (parts.length !== 3) return;
@@ -374,15 +394,28 @@ function fetchNutrisliceForDates_(menuUrl, datesArg, now) {
       '/' + parts[0] + '/' + parts[1] + '/' + parts[2] + '/?format=json';
     const resp = UrlFetchApp.fetch(apiUrl, {
       muteHttpExceptions: true,
-      headers: { 'Accept': 'application/json' }
+      followRedirects: true,
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; FamilyDashboard/1.0)'
+      }
     });
-    if (resp.getResponseCode() !== 200) return;
+    const code = resp.getResponseCode();
+    if (code !== 200) {
+      lastHttpErr = 'HTTP ' + code + ' for ' + parsedUrl.school + '/' + parsedUrl.menuType;
+      return;
+    }
+    okCount++;
     const json = safeParseJson_(resp.getContentText(), null);
     if (!json || !Array.isArray(json.days)) return;
     parseNutrisliceWeekJson_(json).forEach(entry => {
       byDate[entry.date] = entry;
     });
   });
+
+  if (okCount === 0 && lastHttpErr) {
+    throw new Error('Nutrislice request failed (' + lastHttpErr + '). Check your school & menu-type URL.');
+  }
 
   const menus = Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
   if (menus.length) {
@@ -395,13 +428,17 @@ function isNutrisliceNoise_(name, section) {
   const n = String(name || '').toLowerCase();
   const s = String(section || '').toLowerCase();
   if (/milk|condiment|beverage|drink/.test(s)) return true;
-  if (/^(1%|2%|fat free|low fat|skim|chocolate|strawberry|white)?\s*milk\b/.test(n)) return true;
-  if (/\b(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|jelly|jam|butter|margarine|sour cream|taco sauce|salsa packet|margarine)\b/.test(n)) return true;
+  if (/\bmilk\b/.test(n) && !/milkshake/.test(n)) return true;
+  if (/^(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|butter|margarine|sour cream|taco sauce|salsa packet)\b/.test(n)) return true;
   return false;
 }
 
 function parseNutrisliceWeekJson_(json) {
-  const out = [];
+  const parsedDays = [];
+  const entreeFreq = {};
+  const sideFreq = {};
+  let schoolDayCount = 0;
+
   (json.days || []).forEach(day => {
     if (!day || !day.date) return;
     const items = Array.isArray(day.menu_items) ? day.menu_items : [];
@@ -438,8 +475,9 @@ function parseNutrisliceWeekJson_(json) {
 
       if (fallbackFoods.indexOf(name) === -1) fallbackFoods.push(name);
 
-      const isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(currentSection.toLowerCase());
-      const isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(currentSection.toLowerCase());
+      const secLower = currentSection.toLowerCase();
+      const isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(secLower);
+      const isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(secLower);
 
       if (isEntreeCat && !isSideCat) {
         if (entrees.indexOf(name) === -1) entrees.push(name);
@@ -449,16 +487,36 @@ function parseNutrisliceWeekJson_(json) {
     });
 
     if (holidayText && !entrees.length && !fallbackFoods.length) {
-      out.push({ date: String(day.date), main: holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+      parsedDays.push({ date: String(day.date), holidayText: holidayText, entrees: [], sides: [], fallbackFoods: [] });
       return;
     }
 
-    const pickedEntrees = entrees.length ? entrees.slice(0, 4) : fallbackFoods.slice(0, 3);
-    const pickedSides = sides.filter(s => pickedEntrees.indexOf(s) === -1).slice(0, 4);
-    if (!pickedEntrees.length && !pickedSides.length) return;
+    const baseEntrees = entrees.length ? entrees : fallbackFoods;
+    if (!baseEntrees.length && !sides.length) return;
+
+    schoolDayCount++;
+    baseEntrees.forEach(n => { entreeFreq[n] = (entreeFreq[n] || 0) + 1; });
+    sides.forEach(n => { sideFreq[n] = (sideFreq[n] || 0) + 1; });
+    parsedDays.push({ date: String(day.date), holidayText: '', entrees: baseEntrees, sides: sides });
+  });
+
+  // Items appearing on >=4 days of a 4-5 day school week are standing daily alternates (e.g. Yogurt Bag, Hummus, Raisels)
+  const repeatThreshold = schoolDayCount >= 4 ? 4 : 99;
+  const out = [];
+  parsedDays.forEach(pd => {
+    if (pd.holidayText) {
+      out.push({ date: pd.date, main: pd.holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+      return;
+    }
+    const rotatingEntrees = pd.entrees.filter(n => (entreeFreq[n] || 0) < repeatThreshold);
+    const pickedEntrees = (rotatingEntrees.length ? rotatingEntrees : pd.entrees).slice(0, 4);
+
+    const rotatingSides = pd.sides.filter(n => pickedEntrees.indexOf(n) === -1 && (sideFreq[n] || 0) < repeatThreshold);
+    const allSides = pd.sides.filter(n => pickedEntrees.indexOf(n) === -1);
+    const pickedSides = (rotatingSides.length ? rotatingSides : allSides).slice(0, 4);
 
     out.push({
-      date: String(day.date),
+      date: pd.date,
       main: pickedEntrees.join(' / '),
       sides: pickedSides.join(', '),
       noSchool: false,

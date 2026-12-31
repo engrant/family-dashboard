@@ -2392,7 +2392,16 @@
         body: JSON.stringify(body)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
+      var raw = await res.text();
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (parseErr) {
+        if (/UrlFetchApp|script\.external_request|permission/i.test(raw)) {
+          throw new Error('Apps Script needs permission to call UrlFetchApp.fetch');
+        }
+        throw new Error('Apps Script returned a non-JSON error page (redeploy latest Code.gs & authorize permissions)');
+      }
       if (data && data.error) throw new Error(data.error);
       return data;
     }
@@ -4892,12 +4901,14 @@
 
     function parseNutrisliceUrlClient(rawUrl) {
       var url = String(rawUrl || '').trim();
-      var m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/menu\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
-      if (m && m[2].toLowerCase() !== 'api') {
+      if (!url) return null;
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      var m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
+      if (m) {
         return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
       }
-      m = url.match(/^https?:\/\/([a-z0-9-]+)\.api\.nutrislice\.com\/menu\/api\/weeks\/school\/([a-z0-9-]+)\/menu-type\/([a-z0-9-]+)/i);
-      if (m) {
+      m = url.match(/^https?:\/\/([a-z0-9-]+)\.(?:api\.)?nutrislice\.com\/(?:print-menu|menu)\/([a-z0-9-]+)\/([a-z0-9-]+)/i);
+      if (m && m[2].toLowerCase() !== 'api') {
         return { district: m[1].toLowerCase(), school: m[2].toLowerCase(), menuType: m[3].toLowerCase() };
       }
       return null;
@@ -4907,13 +4918,16 @@
       var n = String(name || '').toLowerCase();
       var s = String(section || '').toLowerCase();
       if (/milk|condiment|beverage|drink/.test(s)) return true;
-      if (/^(1%|2%|fat free|low fat|skim|chocolate|strawberry|white)?\s*milk\b/.test(n)) return true;
-      if (/\b(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|jelly|jam|butter|margarine|sour cream|taco sauce)\b/.test(n)) return true;
+      if (/\bmilk\b/.test(n) && !/milkshake/.test(n)) return true;
+      if (/^(ketchup|mustard|mayonnaise|mayo|ranch|dressing|bbq sauce|hot sauce|syrup|butter|margarine|sour cream|taco sauce|salsa packet)\b/.test(n)) return true;
       return false;
     }
 
     function parseNutrisliceWeekJsonClient(json) {
-      var out = [];
+      var parsedDays = [];
+      var entreeFreq = {};
+      var sideFreq = {};
+      var schoolDayCount = 0;
       (json && json.days || []).forEach(function(day){
         if (!day || !day.date) return;
         var items = Array.isArray(day.menu_items) ? day.menu_items : [];
@@ -4944,8 +4958,9 @@
           if (!name || isNutrisliceNoiseClient(name, currentSection)) return;
           if (cat === 'milk' || cat === 'beverage' || cat === 'condiment') return;
           if (fallbackFoods.indexOf(name) === -1) fallbackFoods.push(name);
-          var isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(currentSection.toLowerCase());
-          var isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(currentSection.toLowerCase());
+          var secLower = currentSection.toLowerCase();
+          var isEntreeCat = /entree|main|pizza|sandwich|hot/.test(cat) || /entree|main|lunch|choice|hot|featured/.test(secLower);
+          var isSideCat = /side|veg|fruit|salad|grain|bread|dessert/.test(cat) || /side|veg|fruit|salad|grain|extra/.test(secLower);
           if (isEntreeCat && !isSideCat) {
             if (entrees.indexOf(name) === -1) entrees.push(name);
           } else if (isSideCat) {
@@ -4953,14 +4968,31 @@
           }
         });
         if (holidayText && !entrees.length && !fallbackFoods.length) {
-          out.push({ date: String(day.date), main: holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+          parsedDays.push({ date: String(day.date), holidayText: holidayText, entrees: [], sides: [] });
           return;
         }
-        var pickedEntrees = entrees.length ? entrees.slice(0, 4) : fallbackFoods.slice(0, 3);
-        var pickedSides = sides.filter(function(s){ return pickedEntrees.indexOf(s) === -1; }).slice(0, 4);
-        if (!pickedEntrees.length && !pickedSides.length) return;
+        var baseEntrees = entrees.length ? entrees : fallbackFoods;
+        if (!baseEntrees.length && !sides.length) return;
+        schoolDayCount++;
+        baseEntrees.forEach(function(n){ entreeFreq[n] = (entreeFreq[n] || 0) + 1; });
+        sides.forEach(function(n){ sideFreq[n] = (sideFreq[n] || 0) + 1; });
+        parsedDays.push({ date: String(day.date), holidayText: '', entrees: baseEntrees, sides: sides });
+      });
+
+      var repeatThreshold = schoolDayCount >= 4 ? 4 : 99;
+      var out = [];
+      parsedDays.forEach(function(pd){
+        if (pd.holidayText) {
+          out.push({ date: pd.date, main: pd.holidayText, sides: '', noSchool: true, source: 'nutrislice' });
+          return;
+        }
+        var rotatingEntrees = pd.entrees.filter(function(n){ return (entreeFreq[n] || 0) < repeatThreshold; });
+        var pickedEntrees = (rotatingEntrees.length ? rotatingEntrees : pd.entrees).slice(0, 4);
+        var rotatingSides = pd.sides.filter(function(n){ return pickedEntrees.indexOf(n) === -1 && (sideFreq[n] || 0) < repeatThreshold; });
+        var allSides = pd.sides.filter(function(n){ return pickedEntrees.indexOf(n) === -1; });
+        var pickedSides = (rotatingSides.length ? rotatingSides : allSides).slice(0, 4);
         out.push({
-          date: String(day.date),
+          date: pd.date,
           main: pickedEntrees.join(' / '),
           sides: pickedSides.join(', '),
           noSchool: false,
@@ -4968,6 +5000,18 @@
         });
       });
       return out;
+    }
+
+    function summarizeSyncedSchoolMenus(menus) {
+      if (!menus || !menus.length) {
+        return 'Connected to Nutrislice, but no menu items are published for these weeks yet.';
+      }
+      var schoolCount = menus.filter(function(m){ return !m.noSchool; }).length;
+      var holidayCount = menus.filter(function(m){ return m.noSchool; }).length;
+      if (schoolCount && holidayCount) {
+        return 'Synced ' + schoolCount + ' school lunch day' + (schoolCount === 1 ? '' : 's') + ' and ' + holidayCount + ' break/holiday day' + (holidayCount === 1 ? '' : 's') + ' from Nutrislice!';
+      }
+      return 'Synced ' + menus.length + ' menu day' + (menus.length === 1 ? '' : 's') + ' from Nutrislice!';
     }
 
     async function syncNutrisliceMenuNow(rawUrl, feedbackEl) {
@@ -4992,7 +5036,7 @@
       ];
       if (feedbackEl) feedbackEl.textContent = 'Fetching school lunch menu from Nutrislice...';
 
-      // Prefer Apps Script server-side proxy when connected (no CORS restrictions + persists to Sheet)
+      // Use Apps Script server-side proxy when connected (Nutrislice blocks direct browser CORS)
       if (config.webAppUrl && config.apiToken) {
         try {
           var resp = await sendPostRequest('fetchNutrisliceMenu', { menuUrl: targetUrl, dates: anchorDates });
@@ -5002,19 +5046,29 @@
             renderMeals();
             if (document.getElementById('schoolMenuModal').classList.contains('open')) renderSchoolMenuEditRows();
             if (document.getElementById('lunchPickerModal').classList.contains('open')) renderLunchPickerModal();
-            var msg = resp.menus.length
-              ? ('Synced ' + resp.menus.length + ' menu day' + (resp.menus.length === 1 ? '' : 's') + ' from Nutrislice!')
-              : 'Connected to Nutrislice, but no menu items are published for these weeks yet (e.g. school break).';
+            var msg = summarizeSyncedSchoolMenus(resp.menus);
             if (feedbackEl) feedbackEl.textContent = msg;
             showToast(resp.menus.length ? ('Synced ' + resp.menus.length + ' school menu days') : 'No published menu days for selected weeks');
             return true;
           }
+          throw new Error('Unexpected response from Apps Script');
         } catch (err) {
-          // Fall through to direct browser fetch in case Apps Script hasn't been redeployed yet
+          var rawMsg = (err && err.message) ? String(err.message) : 'Request failed';
+          var helpfulMsg;
+          if (/UrlFetchApp|permission|external_request/i.test(rawMsg)) {
+            helpfulMsg = 'Apps Script needs one-time permission for external requests: open Apps Script Editor, run authorizeAndTestNutrislice() once, click Allow, then retry.';
+          } else if (/Unknown action/i.test(rawMsg)) {
+            helpfulMsg = 'Apps Script is running an older version. Paste the latest Code.gs and click Deploy → Manage deployments → Edit → New version.';
+          } else {
+            helpfulMsg = 'Apps Script Nutrislice sync failed: ' + rawMsg;
+          }
+          if (feedbackEl) feedbackEl.textContent = helpfulMsg;
+          showToast(helpfulMsg);
+          return false;
         }
       }
 
-      // Direct client-side fallback
+      // Local Mode (no Apps Script connected): attempt direct fetch, or show clear guidance
       try {
         var collected = [];
         for (var i = 0; i < anchorDates.length; i++) {
@@ -5032,17 +5086,15 @@
         renderMeals();
         if (document.getElementById('schoolMenuModal').classList.contains('open')) renderSchoolMenuEditRows();
         if (document.getElementById('lunchPickerModal').classList.contains('open')) renderLunchPickerModal();
-        var doneMsg = collected.length
-          ? ('Imported ' + collected.length + ' menu days from Nutrislice!')
-          : 'Reached Nutrislice, but no items were listed for these weeks (e.g. holiday break).';
+        var doneMsg = summarizeSyncedSchoolMenus(collected);
         if (feedbackEl) feedbackEl.textContent = doneMsg;
         showToast(collected.length ? ('Imported ' + collected.length + ' menu days') : 'No menu items found for these weeks');
         return true;
       } catch (e) {
         if (feedbackEl) {
-          feedbackEl.textContent = 'Nutrislice blocked direct browser fetch (CORS). Connect & redeploy Apps Script for automatic server-side import, or paste the menu below.';
+          feedbackEl.textContent = 'Nutrislice requires server-side fetch (CORS). Connect your Apps Script Web App in Settings for 1-click import, or use Paste Menu below.';
         }
-        showToast('Use Apps Script sync or Paste Menu below');
+        showToast('Connect Apps Script for Nutrislice sync or use Paste Menu');
         return false;
       }
     }
