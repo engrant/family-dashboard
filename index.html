@@ -1066,9 +1066,128 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 0.84rem; font-weight: 800; color: var(--text);
     }
+
+    /* Batch 7: Notes Tab Badge, Home Maintenance & Recipe Import */
+    .tab-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .tab-badge {
+      display: none; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; line-height: 18px; text-align: center;
+      background: #d97706; color: #fff;
+    }
+    .tab-badge.visible { display: inline-flex; align-items: center; justify-content: center; }
+    .tab-badge.has-overdue { background: #dc2626; }
+    .tab-btn.active .tab-badge { background: #d97706; color: #fff; }
+    .tab-btn.active .tab-badge.has-overdue { background: #dc2626; color: #fff; }
+
+    .notes-section-divider {
+      margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border);
+    }
+    .maint-toolbar-left {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .maint-summary-pill {
+      font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
+    }
+    .maint-summary-pill.warn { background: rgba(217, 119, 6, 0.14); border-color: rgba(217, 119, 6, 0.35); color: #b45309; }
+    .maint-summary-pill.danger { background: rgba(220, 38, 38, 0.13); border-color: rgba(220, 38, 38, 0.35); color: #b91c1c; }
+    [data-theme="night"] .maint-summary-pill.warn { color: #fbbf24; }
+    [data-theme="night"] .maint-summary-pill.danger { color: #f87171; }
+
+    .maint-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px;
+      margin-top: 10px;
+    }
+    .maint-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 12px; padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .maint-card.overdue { border-left-color: #dc2626; }
+    .maint-card.due-soon { border-left-color: #d97706; }
+    .maint-card.completed { border-left-color: #16a34a; opacity: 0.76; }
+    .maint-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .maint-title { font-weight: 800; font-size: 0.98rem; line-height: 1.25; }
+    .maint-status-pill {
+      flex-shrink: 0; font-size: 0.72rem; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; background: var(--surface-soft); color: var(--muted);
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+    .maint-status-pill.overdue { background: rgba(220, 38, 38, 0.14); color: #b91c1c; border-color: rgba(220, 38, 38, 0.35); }
+    .maint-status-pill.due-soon { background: rgba(217, 119, 6, 0.15); color: #b45309; border-color: rgba(217, 119, 6, 0.35); }
+    .maint-status-pill.completed { background: rgba(22, 163, 74, 0.14); color: #15803d; border-color: rgba(22, 163, 74, 0.3); }
+    [data-theme="night"] .maint-status-pill.overdue { color: #f87171; }
+    [data-theme="night"] .maint-status-pill.due-soon { color: #fbbf24; }
+    [data-theme="night"] .maint-status-pill.completed { color: #4ade80; }
+    .maint-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem;
+    }
+    .maint-tag {
+      padding: 2px 8px; border-radius: 999px; background: var(--surface-soft);
+      border: 1px solid var(--border); color: var(--muted); font-weight: 600;
+    }
+    .maint-dates {
+      font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .maint-notes-box {
+      font-size: 0.82rem; color: var(--text); background: var(--surface-soft);
+      border-radius: 8px; padding: 7px 10px; border: 1px solid var(--border);
+      white-space: pre-wrap; line-height: 1.38;
+    }
+    .maint-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: auto; padding-top: 4px;
+    }
+    .maint-actions-right { display: flex; gap: 6px; }
+
+    .month-chips {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 4px;
+    }
+    .season-chips {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px;
+    }
+    .month-btn {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 8px; padding: 7px 4px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .month-btn.active {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+
+    .url-fetch-row {
+      display: flex; gap: 6px; align-items: stretch;
+    }
+    .url-fetch-row input { flex: 1; min-width: 0; }
+    .import-feedback {
+      font-size: 0.78rem; color: var(--muted); margin-top: 5px; min-height: 16px;
+    }
+    .import-feedback.err { color: #dc2626; }
+    .import-feedback.ok { color: #15803d; }
+    [data-theme="night"] .import-feedback.err { color: #f87171; }
+    [data-theme="night"] .import-feedback.ok { color: #4ade80; }
+    .recipe-paste-details {
+      border: 1px dashed var(--border); border-radius: 10px; padding: 8px 10px;
+      margin-bottom: 12px; background: var(--surface-soft);
+    }
+    .recipe-paste-details summary {
+      cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--accent);
+      user-select: none;
+    }
+    .recipe-paste-body {
+      margin-top: 8px; display: flex; flex-direction: column; gap: 7px;
+    }
+
     @media (max-width: 560px) {
-      .celeb-kids-grid, .time-range-row { grid-template-columns: 1fr; }
+      .celeb-kids-grid, .time-range-row, .maint-grid { grid-template-columns: 1fr; }
+      .month-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .url-fetch-row { flex-direction: column; }
       .row-end { flex-wrap: wrap; }
+      .tab-badge { min-width: 15px; height: 15px; font-size: 0.62rem; line-height: 15px; padding: 0 4px; }
       .celeb-banner { font-size: 0.88rem; padding: 8px 14px; max-width: 92vw; white-space: normal; text-align: center; }
     }
   </style>
@@ -1092,7 +1211,7 @@
       <button class="tab-btn" data-tab="chores">Chores</button>
       <button class="tab-btn" data-tab="packing">Packing</button>
       <button class="tab-btn" data-tab="meals">Meals</button>
-      <button class="tab-btn" data-tab="notes">Notes</button>
+      <button class="tab-btn" data-tab="notes"><span>Notes</span><span class="tab-badge" id="notesTabBadge" aria-label="Home maintenance items due soon"></span></button>
     </nav>
     <div class="actions">
       <button class="btn" id="themeToggleBtn" type="button" title="Toggle dim night mode" aria-label="Toggle dim night mode">
@@ -1254,6 +1373,18 @@
         <button class="btn primary" id="openNewNoteBtn" type="button">+ New Note</button>
       </div>
       <div class="notes-grid" id="notesGrid"></div>
+
+      <div class="notes-section-divider" id="maintenanceSection">
+        <div class="toolbar">
+          <div class="maint-toolbar-left">
+            <h2 style="margin:0;">Home Maintenance &amp; Seasonal Reminders</h2>
+            <span class="maint-summary-pill" id="maintSummaryPill">All caught up</span>
+          </div>
+          <button class="btn primary" id="openNewMaintBtn" type="button">+ New Reminder</button>
+        </div>
+        <div class="chips" id="maintCategoryChips" style="margin-bottom:8px;"></div>
+        <div class="maint-grid" id="maintList"></div>
+      </div>
     </section>
   </main>
 
@@ -1736,12 +1867,25 @@
     <div class="modal">
       <h2 id="recipeModalHeading">New Recipe</h2>
       <div class="field">
+        <label for="recUrl">Online Recipe Link (optional — tap Fetch to auto-fill ingredients)</label>
+        <div class="url-fetch-row">
+          <input type="url" id="recUrl" placeholder="https://..." />
+          <button class="btn" type="button" id="fetchRecipeUrlBtn">Fetch from URL</button>
+        </div>
+        <div class="import-feedback" id="recImportFeedback" aria-live="polite"></div>
+      </div>
+      <details class="recipe-paste-details" id="recPasteDetails">
+        <summary>Paste Recipe Text (from Gemini or Web)</summary>
+        <div class="recipe-paste-body">
+          <textarea id="recPasteText" rows="4" placeholder="Paste a recipe from Gemini or any website (title, link, and ingredients) and tap Extract..."></textarea>
+          <div class="row-end">
+            <button class="btn sm primary" type="button" id="recParsePasteBtn">Extract into Form</button>
+          </div>
+        </div>
+      </details>
+      <div class="field">
         <label for="recTitle">Recipe Title</label>
         <input type="text" id="recTitle" placeholder="e.g. Sheet-Pan Chicken Fajitas" />
-      </div>
-      <div class="field">
-        <label for="recUrl">Online Recipe Link (optional)</label>
-        <input type="url" id="recUrl" placeholder="https://..." />
       </div>
       <div class="field">
         <label for="recIngredients">Ingredients (one per line — auto-sorted for Groceries)</label>
@@ -1758,6 +1902,93 @@
       <div class="row-end">
         <button class="btn" type="button" id="closeRecipeModalBtn">Cancel</button>
         <button class="btn primary" type="button" id="saveRecipeModalBtn">Save Recipe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="maintenanceModal">
+    <div class="modal">
+      <h2 id="maintModalHeading">New Home Maintenance Reminder</h2>
+      <div class="field">
+        <label for="maintTitle">Task / Reminder</label>
+        <input type="text" id="maintTitle" placeholder="e.g. Change furnace / HVAC filter" />
+      </div>
+      <div class="field">
+        <label for="maintCategory">Category</label>
+        <select id="maintCategory">
+          <option value="Lawn &amp; Yard">Lawn &amp; Yard</option>
+          <option value="HVAC &amp; Plumbing">HVAC &amp; Plumbing</option>
+          <option value="Safety">Safety</option>
+          <option value="Inside">Inside</option>
+          <option value="Exterior">Exterior</option>
+          <option value="Auto">Auto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="maintCadenceType">Recurrence</label>
+        <select id="maintCadenceType">
+          <option value="interval">Every X Months</option>
+          <option value="months">Specific Months (e.g. Mar &amp; Sep)</option>
+          <option value="seasons">Seasonal (Spring / Summer / Fall / Winter)</option>
+          <option value="once">One-Time Future Reminder</option>
+        </select>
+      </div>
+      <div class="field" id="maintIntervalWrap">
+        <label for="maintIntervalMonths">Repeat Every</label>
+        <select id="maintIntervalMonths">
+          <option value="1">Every 1 month</option>
+          <option value="2">Every 2 months</option>
+          <option value="3" selected>Every 3 months (Quarterly)</option>
+          <option value="4">Every 4 months</option>
+          <option value="6">Every 6 months (Twice a year)</option>
+          <option value="12">Every 12 months (Annually)</option>
+          <option value="18">Every 18 months</option>
+          <option value="24">Every 24 months (Every 2 years)</option>
+        </select>
+      </div>
+      <div class="field" id="maintMonthsWrap" style="display:none;">
+        <label>Select Months</label>
+        <div class="month-chips" id="maintMonthChips">
+          <button type="button" class="month-btn" data-maint-month="1">Jan</button>
+          <button type="button" class="month-btn" data-maint-month="2">Feb</button>
+          <button type="button" class="month-btn" data-maint-month="3">Mar</button>
+          <button type="button" class="month-btn" data-maint-month="4">Apr</button>
+          <button type="button" class="month-btn" data-maint-month="5">May</button>
+          <button type="button" class="month-btn" data-maint-month="6">Jun</button>
+          <button type="button" class="month-btn" data-maint-month="7">Jul</button>
+          <button type="button" class="month-btn" data-maint-month="8">Aug</button>
+          <button type="button" class="month-btn" data-maint-month="9">Sep</button>
+          <button type="button" class="month-btn" data-maint-month="10">Oct</button>
+          <button type="button" class="month-btn" data-maint-month="11">Nov</button>
+          <button type="button" class="month-btn" data-maint-month="12">Dec</button>
+        </div>
+      </div>
+      <div class="field" id="maintSeasonsWrap" style="display:none;">
+        <label>Select Seasons</label>
+        <div class="season-chips" id="maintSeasonChips">
+          <button type="button" class="month-btn" data-maint-season="spring">Spring (Mar)</button>
+          <button type="button" class="month-btn" data-maint-season="summer">Summer (Jun)</button>
+          <button type="button" class="month-btn" data-maint-season="fall">Fall (Sep)</button>
+          <button type="button" class="month-btn" data-maint-season="winter">Winter (Dec)</button>
+        </div>
+      </div>
+      <div class="time-range-row" style="margin-bottom:10px;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="maintNextDue">Next Due Date</label>
+          <input type="date" id="maintNextDue" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="maintLastDone">Last Done (optional)</label>
+          <input type="date" id="maintLastDone" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="maintNotes">Notes / Specs (optional)</label>
+        <textarea id="maintNotes" rows="2" placeholder="e.g. Filter size: 20x25x1 MERV 11 · Buy 2-pack"></textarea>
+      </div>
+      <div class="row-end">
+        <button class="btn" type="button" id="closeMaintModalBtn">Cancel</button>
+        <button class="btn primary" type="button" id="saveMaintModalBtn">Save Reminder</button>
       </div>
     </div>
   </div>
@@ -2053,8 +2284,51 @@
             { id: 'ni-2', text: 'Add weekly meals & chores', done: false }
           ]
         }
+      ],
+      maintenance: [
+        {
+          id: 'm-hvac',
+          title: 'Change furnace / HVAC air filters',
+          category: 'HVAC & Plumbing',
+          notes: 'Check filter size on return vent (e.g. 20x25x1 MERV 11)',
+          lastDone: isoDateOffset(-85),
+          nextDue: isoDateOffset(5),
+          meta: { cadence: 'interval', intervalMonths: 3 }
+        },
+        {
+          id: 'm-smoke',
+          title: 'Test smoke & CO alarms + swap batteries',
+          category: 'Safety',
+          notes: 'Check hallway, bedrooms, and basement detectors',
+          lastDone: isoDateOffset(-162),
+          nextDue: isoDateOffset(18),
+          meta: { cadence: 'interval', intervalMonths: 6 }
+        },
+        {
+          id: 'm-lawn',
+          title: 'Fertilize & aerate lawn',
+          category: 'Lawn & Yard',
+          notes: 'Spring pre-emergent + Fall overseeding & starter fertilizer',
+          lastDone: isoDateOffset(-110),
+          nextDue: isoDateOffset(65),
+          meta: { cadence: 'months', months: [3, 9] }
+        },
+        {
+          id: 'm-trees',
+          title: 'Trim trees & bushes',
+          category: 'Lawn & Yard',
+          notes: 'Prune ornamental shrubs and clear limbs away from roof',
+          lastDone: isoDateOffset(-140),
+          nextDue: isoDateOffset(95),
+          meta: { cadence: 'seasons', seasons: ['spring', 'fall'] }
+        }
       ]
     };
+
+    var MAINT_CATEGORIES = ['Lawn & Yard', 'HVAC & Plumbing', 'Safety', 'Inside', 'Exterior', 'Auto'];
+    var MAINT_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MAINT_SEASON_MONTHS = { spring: 3, summer: 6, fall: 9, winter: 12 };
+    var MAINT_SEASON_LABELS = { spring: 'Spring', summer: 'Summer', fall: 'Fall', winter: 'Winter' };
 
     function loadJson(key, fallback) {
       try {
@@ -2071,6 +2345,7 @@
     if (!Array.isArray(state.recipes)) state.recipes = [];
     if (!Array.isArray(state.schoolMenus)) state.schoolMenus = [];
     if (!Array.isArray(state.lunchChoices)) state.lunchChoices = [];
+    if (!Array.isArray(state.maintenance)) state.maintenance = [];
     var pendingOps = loadJson(STORAGE_KEYS.pendingOps, []);
     if (!Array.isArray(pendingOps)) pendingOps = [];
     var weatherData = loadJson(STORAGE_KEYS.weather, null);
@@ -2078,6 +2353,7 @@
     var activeProfile = 'All';
     var activeChoreFilter = 'All';
     var activePackingBagFilter = 'All';
+    var activeMaintCategory = 'All';
     var activeMealsWeekOffset = 0;
     var activeLunchPickerWeekOffset = 1;
     var activeSchoolMenuWeekOffset = 0;
@@ -2097,6 +2373,7 @@
     var isFlushingOps = false;
     var writeChain = Promise.resolve();
     var editingNoteId = null;
+    var editingMaintId = null;
     var editingChoreId = null;
     var editingPackingListId = null;
     var activeDetailEvent = null;
@@ -2496,7 +2773,8 @@
           recipes: Array.isArray(data.recipes) ? data.recipes.map(normalizeRecipe) : [],
           schoolMenus: Array.isArray(data.schoolMenus) ? data.schoolMenus : [],
           lunchChoices: Array.isArray(data.lunchChoices) ? data.lunchChoices : [],
-          notes: Array.isArray(data.notes) ? data.notes.map(normalizeNote) : []
+          notes: Array.isArray(data.notes) ? data.notes.map(normalizeNote) : [],
+          maintenance: Array.isArray(data.maintenance) ? data.maintenance.map(normalizeMaintenance) : []
         };
         rolloverChoresIfNeeded(false);
         saveState();
@@ -4723,16 +5001,24 @@
 
     function normalizeRecipe(r) {
       var rawIngs = r.ingredients;
-      if (!Array.isArray(rawIngs) && typeof r.ingredientsJson === 'string' && r.ingredientsJson) {
-        try { rawIngs = JSON.parse(r.ingredientsJson); } catch (e) { rawIngs = []; }
+      if (!Array.isArray(rawIngs) && typeof r.ingredientsJson === 'string' && r.ingredientsJson.trim()) {
+        var rawStr = r.ingredientsJson.trim();
+        try {
+          var parsedIng = JSON.parse(rawStr);
+          if (Array.isArray(parsedIng)) rawIngs = parsedIng;
+        } catch (e) {}
+        if (!Array.isArray(rawIngs)) {
+          rawIngs = /[\r\n;]/.test(rawStr) ? rawStr.split(/[\r\n;]+/) : rawStr.split(',');
+        }
       }
       if (!Array.isArray(rawIngs)) rawIngs = [];
       var ings = rawIngs.map(function(entry){
         if (typeof entry === 'string') {
-          var txt = entry.trim();
+          var txt = entry.replace(/^[\s\-*•·\u2022]+/, '').replace(/^\d+[.)]\s+/, '').trim();
           return txt ? { item: txt, category: guessGroceryCategory(txt) } : null;
         }
-        var name = entry && entry.item ? String(entry.item).trim() : '';
+        var rawName = entry ? (entry.item || entry.name || entry.text || '') : '';
+        var name = String(rawName).trim();
         if (!name) return null;
         return { item: name, category: (entry.category && GROCERY_CATEGORIES.indexOf(entry.category) !== -1) ? entry.category : guessGroceryCategory(name) };
       }).filter(Boolean);
@@ -5622,6 +5908,13 @@
       bindDeleteButtons(grid);
     }
 
+    function setRecipeImportFeedback(msg, kind) {
+      var el = document.getElementById('recImportFeedback');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.className = 'import-feedback' + (kind ? (' ' + kind) : '');
+    }
+
     function openRecipeModal(recipe) {
       var r = recipe ? normalizeRecipe(recipe) : null;
       editingRecipeId = r ? r.id : null;
@@ -5631,7 +5924,99 @@
       document.getElementById('recIngredients').value = r ? r.ingredients.map(function(i){ return i.item; }).join('\n') : '';
       document.getElementById('recNotes').value = r ? (r.notes || '') : '';
       document.getElementById('recFavorite').checked = r ? Boolean(r.favorite) : false;
+      document.getElementById('recPasteText').value = '';
+      var pasteDetails = document.getElementById('recPasteDetails');
+      if (pasteDetails) pasteDetails.open = false;
+      setRecipeImportFeedback('', '');
       document.getElementById('recipeModal').classList.add('open');
+    }
+
+    function parsePastedRecipeText(rawText) {
+      var text = String(rawText || '').trim();
+      var result = { title: '', url: '', ingredients: [], notes: '' };
+      if (!text) return result;
+
+      var urlMatch = text.match(/https?:\/\/[^\s)>"']+/i);
+      if (urlMatch) {
+        result.url = urlMatch[0].replace(/[.,;]+$/, '');
+      }
+
+      var lines = text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+      var noteParts = [];
+      var inIngSection = false;
+      var foundIngHeading = false;
+      var stopIngSection = false;
+      var bulletFallback = [];
+
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        var cleanLine = line.replace(/^#+\s*/, '').replace(/^\*{1,2}(.+?)\*{1,2}$/, '$1').trim();
+
+        if (/^https?:\/\//i.test(cleanLine) && cleanLine.indexOf(' ') === -1) {
+          continue;
+        }
+        var urlLabelMatch = cleanLine.match(/^(?:url|link|source)\s*[:\-]\s*(https?:\/\/\S+)/i);
+        if (urlLabelMatch) {
+          if (!result.url) result.url = urlLabelMatch[1].replace(/[.,;]+$/, '');
+          continue;
+        }
+        var titleLabelMatch = cleanLine.match(/^(?:recipe(?:\s+name|\s+title)?|title)\s*[:\-]\s*(.+)$/i);
+        if (titleLabelMatch) {
+          if (!result.title) result.title = titleLabelMatch[1].replace(/^\*{1,2}|\*{1,2}$/g, '').trim();
+          continue;
+        }
+        if (/^(?:prep(?:\s*time)?|cook(?:\s*time)?|total(?:\s*time)?|servings?|serves?|yield|time)\s*[:\-]/i.test(cleanLine)) {
+          noteParts.push(cleanLine.replace(/\*{1,2}/g, ''));
+          continue;
+        }
+        if (/^(?:ingredients?)\s*:?\s*$/i.test(cleanLine)) {
+          inIngSection = true;
+          foundIngHeading = true;
+          stopIngSection = false;
+          continue;
+        }
+        if (/^(?:ingredients?)\s*[:\-]\s*(.+)$/i.test(cleanLine)) {
+          var inlineIng = cleanLine.replace(/^(?:ingredients?)\s*[:\-]\s*/i, '').trim();
+          if (inlineIng) {
+            inlineIng.split(/[,;]+/).forEach(function(part){
+              var p = part.trim();
+              if (p) result.ingredients.push(p);
+            });
+          }
+          inIngSection = true;
+          foundIngHeading = true;
+          continue;
+        }
+        if (/^(?:instructions?|directions?|steps?|method|preparation|how to make|notes?)\s*:?\s*$/i.test(cleanLine)) {
+          inIngSection = false;
+          stopIngSection = true;
+          continue;
+        }
+
+        if (!result.title && !inIngSection && !/^[-*•·\u2022]/.test(line) && !/^\d+[.)]\s/.test(line)) {
+          result.title = cleanLine.replace(/:$/, '').trim();
+          continue;
+        }
+
+        if (inIngSection && !stopIngSection) {
+          var ingClean = line.replace(/^[\s\-*•·\u2022]+/, '').replace(/^\[\s*\]\s*/, '').replace(/\*{1,2}/g, '').trim();
+          if (ingClean && !/^(?:for the\s+.+:)$/i.test(ingClean)) {
+            result.ingredients.push(ingClean);
+          }
+        } else if (!foundIngHeading && !stopIngSection) {
+          if (/^[\-*•·\u2022]\s+/.test(line) || /^\d+(?:\s+\d+\/\d+|\/\d+|\.\d+)?\s*(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|lbs?|pounds?|oz|ounces?|cloves?|cans?|jars?|packages?|bags?|boxes?|stalks?|heads?|slices?|pinch)/i.test(cleanLine)) {
+            bulletFallback.push(line.replace(/^[\s\-*•·\u2022]+/, '').replace(/\*{1,2}/g, '').trim());
+          }
+        }
+      }
+
+      if (!result.ingredients.length && bulletFallback.length) {
+        result.ingredients = bulletFallback;
+      }
+      if (noteParts.length) {
+        result.notes = noteParts.join(' · ');
+      }
+      return result;
     }
 
     /* ==================== GROCERIES ==================== */
@@ -5853,6 +6238,361 @@
       document.getElementById('noteModal').classList.add('open');
     }
 
+    /* ==================== HOME MAINTENANCE & SEASONAL REMINDERS ==================== */
+    function normalizeMaintenance(m) {
+      var meta = m && m.meta;
+      if (!meta && m && typeof m.metaJson === 'string' && m.metaJson) {
+        try { meta = JSON.parse(m.metaJson); } catch (e) { meta = {}; }
+      }
+      if (!meta || typeof meta !== 'object') meta = {};
+      var cadence = String(meta.cadence || 'interval').trim();
+      if (['interval', 'months', 'seasons', 'once'].indexOf(cadence) === -1) cadence = 'interval';
+      var months = Array.isArray(meta.months)
+        ? meta.months.map(function(x){ return parseInt(x, 10); }).filter(function(n){ return n >= 1 && n <= 12; })
+        : [];
+      var seasons = Array.isArray(meta.seasons)
+        ? meta.seasons.map(function(s){ return String(s).toLowerCase(); }).filter(function(s){ return Boolean(MAINT_SEASON_MONTHS[s]); })
+        : [];
+      var cat = String((m && m.category) || 'Inside').trim();
+      if (MAINT_CATEGORIES.indexOf(cat) === -1) cat = 'Inside';
+      return {
+        id: (m && m.id) ? String(m.id) : uid(),
+        title: String((m && m.title) || 'Maintenance Task').trim() || 'Maintenance Task',
+        category: cat,
+        notes: String((m && m.notes) || '').trim(),
+        lastDone: String((m && m.lastDone) || '').trim(),
+        nextDue: String((m && m.nextDue) || '').trim(),
+        meta: {
+          cadence: cadence,
+          intervalMonths: Math.max(1, parseInt(meta.intervalMonths, 10) || 3),
+          months: months,
+          seasons: seasons,
+          completed: Boolean(meta.completed)
+        }
+      };
+    }
+
+    function serializeMaintenanceForPost(item) {
+      var m = normalizeMaintenance(item);
+      return {
+        id: m.id,
+        title: m.title,
+        category: m.category,
+        notes: m.notes,
+        lastDone: m.lastDone,
+        nextDue: m.nextDue,
+        meta: m.meta
+      };
+    }
+
+    function addMonthsDateKey(fromDate, monthsToAdd) {
+      var y = fromDate.getFullYear();
+      var m = fromDate.getMonth() + monthsToAdd;
+      var targetYear = y + Math.floor(m / 12);
+      var targetMonth = ((m % 12) + 12) % 12;
+      var maxDay = new Date(targetYear, targetMonth + 1, 0).getDate();
+      var day = Math.min(fromDate.getDate(), maxDay);
+      return dateKey(new Date(targetYear, targetMonth, day));
+    }
+
+    function nextDueFromTargetMonths(monthNums, fromDate) {
+      var unique = [];
+      (monthNums || []).forEach(function(n){
+        var num = parseInt(n, 10);
+        if (num >= 1 && num <= 12 && unique.indexOf(num) === -1) unique.push(num);
+      });
+      unique.sort(function(a, b){ return a - b; });
+      if (!unique.length) unique = [3, 9];
+      var curMonth = fromDate.getMonth() + 1;
+      var curYear = fromDate.getFullYear();
+      for (var i = 0; i < unique.length; i++) {
+        if (unique[i] > curMonth) {
+          return dateKey(new Date(curYear, unique[i] - 1, 1));
+        }
+      }
+      return dateKey(new Date(curYear + 1, unique[0] - 1, 1));
+    }
+
+    function computeNextMaintenanceDue(item, fromDate) {
+      var base = fromDate || new Date();
+      var meta = (item && item.meta) || {};
+      var cadence = meta.cadence || 'interval';
+      if (cadence === 'once') {
+        return (item && item.nextDue) ? item.nextDue : dateKey(base);
+      }
+      if (cadence === 'months') {
+        return nextDueFromTargetMonths(meta.months, base);
+      }
+      if (cadence === 'seasons') {
+        var seasonMonths = (meta.seasons || []).map(function(s){ return MAINT_SEASON_MONTHS[s]; }).filter(Boolean);
+        return nextDueFromTargetMonths(seasonMonths.length ? seasonMonths : [3, 9], base);
+      }
+      var step = Math.max(1, parseInt(meta.intervalMonths, 10) || 3);
+      return addMonthsDateKey(base, step);
+    }
+
+    function formatMaintenanceCadence(meta) {
+      var m = meta || {};
+      if (m.cadence === 'once') return 'One-time';
+      if (m.cadence === 'months') {
+        var names = (m.months || []).slice().sort(function(a, b){ return a - b; })
+          .map(function(n){ return MAINT_MONTH_NAMES[n - 1] || ''; }).filter(Boolean);
+        return names.length ? names.join(' & ') : 'Specific months';
+      }
+      if (m.cadence === 'seasons') {
+        var sNames = (m.seasons || []).map(function(s){ return MAINT_SEASON_LABELS[s] || s; });
+        return sNames.length ? sNames.join(' & ') : 'Seasonal';
+      }
+      var n = Math.max(1, parseInt(m.intervalMonths, 10) || 3);
+      if (n === 1) return 'Monthly';
+      if (n === 12) return 'Annually';
+      if (n === 24) return 'Every 2 yrs';
+      return 'Every ' + n + ' mos';
+    }
+
+    function formatMaintDateLabel(iso) {
+      if (!iso) return 'Not set';
+      var d = parseLocalDateKey(iso);
+      if (!d || isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function getMaintenanceStatus(item) {
+      var m = item || {};
+      if (m.meta && m.meta.cadence === 'once' && m.meta.completed) {
+        return { kind: 'completed', label: 'Completed', daysDiff: 99999, sortOrder: 4 };
+      }
+      if (!m.nextDue) {
+        return { kind: 'upcoming', label: 'Unscheduled', daysDiff: 9999, sortOrder: 3 };
+      }
+      var due = parseLocalDateKey(m.nextDue);
+      if (!due || isNaN(due.getTime())) {
+        return { kind: 'upcoming', label: m.nextDue, daysDiff: 9999, sortOrder: 3 };
+      }
+      var now = new Date();
+      var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var dueMid = new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime();
+      var diff = Math.round((dueMid - todayMid) / 86400000);
+      if (diff < 0) {
+        return { kind: 'overdue', label: 'Overdue ' + Math.abs(diff) + 'd', daysDiff: diff, sortOrder: 0 };
+      }
+      if (diff === 0) {
+        return { kind: 'due-soon', label: 'Due today', daysDiff: 0, sortOrder: 1 };
+      }
+      if (diff <= 30) {
+        return { kind: 'due-soon', label: 'Due in ' + diff + 'd', daysDiff: diff, sortOrder: 1 };
+      }
+      return {
+        kind: 'upcoming',
+        label: due.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: due.getFullYear() !== now.getFullYear() ? 'numeric' : undefined }),
+        daysDiff: diff,
+        sortOrder: 2
+      };
+    }
+
+    function updateNotesTabBadge() {
+      var badge = document.getElementById('notesTabBadge');
+      var summary = document.getElementById('maintSummaryPill');
+      var items = (state.maintenance || []).map(normalizeMaintenance);
+      var overdueCount = 0;
+      var dueSoonCount = 0;
+      items.forEach(function(it){
+        var st = getMaintenanceStatus(it);
+        if (st.kind === 'overdue') overdueCount++;
+        else if (st.kind === 'due-soon') dueSoonCount++;
+      });
+      var alertTotal = overdueCount + dueSoonCount;
+      if (badge) {
+        badge.textContent = alertTotal > 0 ? String(alertTotal) : '';
+        badge.classList.toggle('visible', alertTotal > 0);
+        badge.classList.toggle('has-overdue', overdueCount > 0);
+        badge.title = alertTotal > 0
+          ? (alertTotal + ' home maintenance reminder' + (alertTotal === 1 ? '' : 's') + ' due soon or overdue')
+          : '';
+      }
+      if (summary) {
+        summary.classList.remove('warn', 'danger');
+        if (overdueCount > 0) {
+          summary.textContent = overdueCount + ' overdue' + (dueSoonCount > 0 ? (' · ' + dueSoonCount + ' due soon') : '');
+          summary.classList.add('danger');
+        } else if (dueSoonCount > 0) {
+          summary.textContent = dueSoonCount + ' due within 30 days';
+          summary.classList.add('warn');
+        } else {
+          summary.textContent = items.length ? 'All caught up' : 'No reminders yet';
+        }
+      }
+    }
+
+    function renderMaintenance() {
+      state.maintenance = (state.maintenance || []).map(normalizeMaintenance);
+      updateNotesTabBadge();
+
+      var chipsEl = document.getElementById('maintCategoryChips');
+      var listEl = document.getElementById('maintList');
+      if (!chipsEl || !listEl) return;
+
+      var cats = ['All'].concat(MAINT_CATEGORIES);
+      chipsEl.innerHTML = cats.map(function(cat){
+        var count = cat === 'All'
+          ? state.maintenance.length
+          : state.maintenance.filter(function(m){ return m.category === cat; }).length;
+        var active = activeMaintCategory === cat;
+        return '<button type="button" class="chip' + (active ? ' active' : '') + '" data-maint-cat="' + esc(cat) + '">' +
+          esc(cat) + (count > 0 ? ' (' + count + ')' : '') +
+        '</button>';
+      }).join('');
+
+      chipsEl.querySelectorAll('[data-maint-cat]').forEach(function(btn){
+        btn.onclick = function(){
+          activeMaintCategory = btn.dataset.maintCat;
+          renderMaintenance();
+        };
+      });
+
+      var visible = state.maintenance.filter(function(m){
+        return activeMaintCategory === 'All' || m.category === activeMaintCategory;
+      }).map(function(m){
+        return { item: m, status: getMaintenanceStatus(m) };
+      }).sort(function(a, b){
+        if (a.status.sortOrder !== b.status.sortOrder) return a.status.sortOrder - b.status.sortOrder;
+        if (a.status.daysDiff !== b.status.daysDiff) return a.status.daysDiff - b.status.daysDiff;
+        return a.item.title.localeCompare(b.item.title);
+      });
+
+      if (!visible.length) {
+        listEl.innerHTML = '<div class="card" style="grid-column:1/-1; color:var(--muted);">No home maintenance reminders' +
+          (activeMaintCategory !== 'All' ? (' in ' + esc(activeMaintCategory)) : '') +
+          '. Tap <strong>+ New Reminder</strong> to track filters, lawn care, alarms, or seasonal projects.</div>';
+        return;
+      }
+
+      listEl.innerHTML = visible.map(function(entry){
+        var m = entry.item;
+        var st = entry.status;
+        var isCompletedOnce = st.kind === 'completed';
+        return '<div class="maint-card ' + esc(st.kind) + '">' +
+          '<div class="maint-card-head">' +
+            '<div class="maint-title">' + esc(m.title) + '</div>' +
+            '<span class="maint-status-pill ' + esc(st.kind) + '">' + esc(st.label) + '</span>' +
+          '</div>' +
+          '<div class="maint-tags">' +
+            '<span class="maint-tag">' + esc(m.category) + '</span>' +
+            '<span class="maint-tag">' + esc(formatMaintenanceCadence(m.meta)) + '</span>' +
+          '</div>' +
+          '<div class="maint-dates">' +
+            '<span><strong>Next due:</strong> ' + esc(isCompletedOnce ? 'Done' : formatMaintDateLabel(m.nextDue)) + '</span>' +
+            '<span><strong>Last done:</strong> ' + esc(m.lastDone ? formatMaintDateLabel(m.lastDone) : 'Never') + '</span>' +
+          '</div>' +
+          (m.notes ? '<div class="maint-notes-box">' + esc(m.notes) + '</div>' : '') +
+          '<div class="maint-actions">' +
+            '<button class="btn sm ' + (isCompletedOnce ? '' : 'primary') + '" type="button" data-maint-done="' + esc(m.id) + '">' +
+              (isCompletedOnce ? 'Reopen' : 'Mark Done ✓') +
+            '</button>' +
+            '<div class="maint-actions-right">' +
+              '<button class="btn sm" type="button" data-maint-edit="' + esc(m.id) + '">Edit</button>' +
+              '<button class="btn sm" type="button" data-del-tab="Maintenance" data-del-id="' + esc(m.id) + '" aria-label="Delete maintenance reminder">✕</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      listEl.querySelectorAll('[data-maint-done]').forEach(function(btn){
+        btn.onclick = function(){ markMaintenanceDone(btn.dataset.maintDone); };
+      });
+      listEl.querySelectorAll('[data-maint-edit]').forEach(function(btn){
+        btn.onclick = function(){
+          var found = state.maintenance.find(function(x){ return String(x.id) === String(btn.dataset.maintEdit); });
+          if (found) openMaintenanceModal(found);
+        };
+      });
+      bindDeleteButtons(listEl);
+    }
+
+    function syncMaintCadenceFields(autoSuggestDate) {
+      var cadence = document.getElementById('maintCadenceType').value;
+      document.getElementById('maintIntervalWrap').style.display = cadence === 'interval' ? '' : 'none';
+      document.getElementById('maintMonthsWrap').style.display = cadence === 'months' ? '' : 'none';
+      document.getElementById('maintSeasonsWrap').style.display = cadence === 'seasons' ? '' : 'none';
+      if (autoSuggestDate && !editingMaintId) {
+        var draft = collectMaintDraftFromModal();
+        if (cadence !== 'once') {
+          document.getElementById('maintNextDue').value = computeNextMaintenanceDue(draft, new Date());
+        }
+      }
+    }
+
+    function collectMaintDraftFromModal() {
+      var cadence = document.getElementById('maintCadenceType').value || 'interval';
+      var intervalMonths = parseInt(document.getElementById('maintIntervalMonths').value, 10) || 3;
+      var months = [];
+      document.querySelectorAll('#maintMonthChips .month-btn.active').forEach(function(b){
+        months.push(parseInt(b.dataset.maintMonth, 10));
+      });
+      var seasons = [];
+      document.querySelectorAll('#maintSeasonChips .month-btn.active').forEach(function(b){
+        seasons.push(b.dataset.maintSeason);
+      });
+      return {
+        nextDue: document.getElementById('maintNextDue').value.trim(),
+        meta: {
+          cadence: cadence,
+          intervalMonths: intervalMonths,
+          months: months,
+          seasons: seasons
+        }
+      };
+    }
+
+    function openMaintenanceModal(item) {
+      var m = item ? normalizeMaintenance(item) : null;
+      editingMaintId = m ? m.id : null;
+      document.getElementById('maintModalHeading').textContent = m ? 'Edit Maintenance Reminder' : 'New Home Maintenance Reminder';
+      document.getElementById('maintTitle').value = m ? m.title : '';
+      document.getElementById('maintCategory').value = m ? m.category : 'Lawn & Yard';
+      var cadence = m ? m.meta.cadence : 'interval';
+      document.getElementById('maintCadenceType').value = cadence;
+      document.getElementById('maintIntervalMonths').value = String(m ? m.meta.intervalMonths : 3);
+
+      var activeMonths = m && m.meta.months.length ? m.meta.months : [3, 9];
+      document.querySelectorAll('#maintMonthChips .month-btn').forEach(function(b){
+        var num = parseInt(b.dataset.maintMonth, 10);
+        b.classList.toggle('active', activeMonths.indexOf(num) !== -1);
+      });
+
+      var activeSeasons = m && m.meta.seasons.length ? m.meta.seasons : ['spring', 'fall'];
+      document.querySelectorAll('#maintSeasonChips .month-btn').forEach(function(b){
+        b.classList.toggle('active', activeSeasons.indexOf(b.dataset.maintSeason) !== -1);
+      });
+
+      document.getElementById('maintLastDone').value = m ? (m.lastDone || '') : '';
+      document.getElementById('maintNotes').value = m ? (m.notes || '') : '';
+      syncMaintCadenceFields(false);
+      document.getElementById('maintNextDue').value = m
+        ? (m.nextDue || '')
+        : computeNextMaintenanceDue(collectMaintDraftFromModal(), new Date());
+      document.getElementById('maintenanceModal').classList.add('open');
+    }
+
+    function markMaintenanceDone(id) {
+      var item = (state.maintenance || []).find(function(x){ return String(x.id) === String(id); });
+      if (!item) return;
+      var todayKey = dateKey(new Date());
+      if (item.meta && item.meta.cadence === 'once') {
+        item.meta.completed = !item.meta.completed;
+        item.lastDone = item.meta.completed ? todayKey : '';
+        showToast(item.meta.completed ? 'Reminder marked complete!' : 'Reminder reopened');
+      } else {
+        item.lastDone = todayKey;
+        item.nextDue = computeNextMaintenanceDue(item, new Date());
+        if (item.meta) item.meta.completed = false;
+        showToast('Marked done! Next due ' + formatMaintDateLabel(item.nextDue));
+      }
+      saveState();
+      renderMaintenance();
+      postAction('saveMaintenance', { item: serializeMaintenanceForPost(item) });
+    }
+
     /* ==================== DELETE HANDLER ==================== */
     function bindDeleteButtons(scope) {
       var root = scope || document;
@@ -5866,6 +6606,7 @@
           else if (tab === 'Groceries') renderGroceries();
           else if (tab === 'Recipes') { renderRecipes(); renderMeals(); }
           else if (tab === 'Notes') renderNotes();
+          else if (tab === 'Maintenance') renderMaintenance();
           else renderAll();
           postAction('deleteRow', { tab: tab, id: id });
         };
@@ -5909,6 +6650,7 @@
       renderMeals();
       renderGroceries();
       renderNotes();
+      renderMaintenance();
       renderSyncRetryBar();
     }
 
@@ -6200,6 +6942,70 @@
       showToast('School menu saved');
     };
 
+    document.getElementById('fetchRecipeUrlBtn').onclick = async function(){
+      var rawUrl = document.getElementById('recUrl').value.trim();
+      if (!rawUrl) {
+        setRecipeImportFeedback('Paste a recipe link above first.', 'err');
+        return;
+      }
+      if (!config.webAppUrl || !config.apiToken) {
+        setRecipeImportFeedback('Connect your Apps Script Web App in Settings to fetch live URLs (or use "Paste Recipe Text" below).', 'err');
+        return;
+      }
+      var btn = document.getElementById('fetchRecipeUrlBtn');
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+      setRecipeImportFeedback('Reading recipe page via Apps Script...', '');
+      try {
+        var res = await sendPostRequest('importRecipeUrl', { url: rawUrl, save: false });
+        var rec = res && res.recipe ? normalizeRecipe(res.recipe) : null;
+        if (!rec) throw new Error('No recipe data returned.');
+        if (rec.title) document.getElementById('recTitle').value = rec.title;
+        if (rec.url) document.getElementById('recUrl').value = rec.url;
+        if (rec.ingredients && rec.ingredients.length) {
+          document.getElementById('recIngredients').value = rec.ingredients.map(function(i){ return i.item; }).join('\n');
+        }
+        if (rec.notes && !document.getElementById('recNotes').value.trim()) {
+          document.getElementById('recNotes').value = rec.notes;
+        }
+        if (rec.ingredients && rec.ingredients.length) {
+          setRecipeImportFeedback('Imported ' + rec.ingredients.length + ' ingredients! Review below and tap Save Recipe.', 'ok');
+        } else {
+          setRecipeImportFeedback('Saved title & link, but this site did not expose structured ingredients — paste ingredients below.', '');
+        }
+      } catch (err) {
+        setRecipeImportFeedback('Could not fetch URL: ' + (err && err.message ? err.message : 'Unknown error'), 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Fetch from URL';
+      }
+    };
+
+    document.getElementById('recParsePasteBtn').onclick = function(){
+      var raw = document.getElementById('recPasteText').value;
+      if (!raw.trim()) {
+        setRecipeImportFeedback('Paste recipe text from Gemini or a website first.', 'err');
+        return;
+      }
+      var parsed = parsePastedRecipeText(raw);
+      if (parsed.title) document.getElementById('recTitle').value = parsed.title;
+      if (parsed.url && !document.getElementById('recUrl').value.trim()) {
+        document.getElementById('recUrl').value = parsed.url;
+      }
+      if (parsed.ingredients.length) {
+        document.getElementById('recIngredients').value = parsed.ingredients.join('\n');
+      }
+      if (parsed.notes && !document.getElementById('recNotes').value.trim()) {
+        document.getElementById('recNotes').value = parsed.notes;
+      }
+      var details = document.getElementById('recPasteDetails');
+      if (details) details.open = false;
+      setRecipeImportFeedback(
+        'Extracted ' + (parsed.title ? ('"' + parsed.title + '" · ') : '') + parsed.ingredients.length + ' ingredients. Review & tap Save Recipe.',
+        'ok'
+      );
+    };
+
     document.getElementById('closeRecipeModalBtn').onclick = function(){
       document.getElementById('recipeModal').classList.remove('open');
     };
@@ -6444,6 +7250,91 @@
       saveState();
       renderNotes();
       postAction('saveNote', { note: serializeNoteForPost(savedNote) });
+    };
+
+    document.getElementById('openNewMaintBtn').onclick = function(){ openMaintenanceModal(null); };
+    document.getElementById('closeMaintModalBtn').onclick = function(){
+      document.getElementById('maintenanceModal').classList.remove('open');
+    };
+    document.getElementById('maintCadenceType').onchange = function(){
+      syncMaintCadenceFields(true);
+    };
+    document.getElementById('maintIntervalMonths').onchange = function(){
+      syncMaintCadenceFields(true);
+    };
+    document.querySelectorAll('#maintMonthChips .month-btn').forEach(function(btn){
+      btn.onclick = function(){
+        btn.classList.toggle('active');
+        if (!editingMaintId) syncMaintCadenceFields(true);
+      };
+    });
+    document.querySelectorAll('#maintSeasonChips .month-btn').forEach(function(btn){
+      btn.onclick = function(){
+        btn.classList.toggle('active');
+        if (!editingMaintId) syncMaintCadenceFields(true);
+      };
+    });
+    document.getElementById('saveMaintModalBtn').onclick = function(){
+      var title = document.getElementById('maintTitle').value.trim();
+      if (!title) { showToast('Please enter a maintenance task'); return; }
+      var category = document.getElementById('maintCategory').value || 'Inside';
+      var draft = collectMaintDraftFromModal();
+      if (draft.meta.cadence === 'months' && !draft.meta.months.length) {
+        showToast('Select at least one month');
+        return;
+      }
+      if (draft.meta.cadence === 'seasons' && !draft.meta.seasons.length) {
+        showToast('Select at least one season');
+        return;
+      }
+      var nextDue = document.getElementById('maintNextDue').value.trim();
+      if (!nextDue) {
+        nextDue = computeNextMaintenanceDue(draft, new Date());
+      }
+      var lastDone = document.getElementById('maintLastDone').value.trim();
+      var notes = document.getElementById('maintNotes').value.trim();
+
+      var existing = editingMaintId
+        ? (state.maintenance || []).find(function(x){ return String(x.id) === String(editingMaintId); })
+        : null;
+      var saved;
+      if (existing) {
+        existing.title = title;
+        existing.category = category;
+        existing.notes = notes;
+        existing.lastDone = lastDone;
+        existing.nextDue = nextDue;
+        existing.meta = {
+          cadence: draft.meta.cadence,
+          intervalMonths: draft.meta.intervalMonths,
+          months: draft.meta.months,
+          seasons: draft.meta.seasons,
+          completed: draft.meta.cadence === 'once' ? Boolean(existing.meta && existing.meta.completed) : false
+        };
+        saved = existing;
+      } else {
+        saved = normalizeMaintenance({
+          id: uid(),
+          title: title,
+          category: category,
+          notes: notes,
+          lastDone: lastDone,
+          nextDue: nextDue,
+          meta: {
+            cadence: draft.meta.cadence,
+            intervalMonths: draft.meta.intervalMonths,
+            months: draft.meta.months,
+            seasons: draft.meta.seasons,
+            completed: false
+          }
+        });
+        state.maintenance.push(saved);
+      }
+      document.getElementById('maintenanceModal').classList.remove('open');
+      saveState();
+      renderMaintenance();
+      postAction('saveMaintenance', { item: serializeMaintenanceForPost(saved) });
+      showToast(existing ? 'Reminder updated' : 'Reminder added');
     };
 
     document.getElementById('closeEventDetailBtn').onclick = function(){
