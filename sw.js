@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-dashboard-v5';
+const CACHE_NAME = 'family-dashboard-v6';
 const APP_SHELL = [
   './',
   './index.html',

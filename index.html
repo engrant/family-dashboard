@@ -1000,6 +1000,77 @@
       .list-row.chore-due-row .chore-row-actions { justify-content: flex-start; padding-left: 28px; }
       .groceries-grid { grid-template-columns: 1fr; }
     }
+
+    /* Batch 6: Chore Icons & Full-Screen Celebrations */
+    #celebrationCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 95; pointer-events: none;
+    }
+    #celebrationOverlay {
+      position: fixed; inset: 0; z-index: 96; pointer-events: none; overflow: hidden;
+    }
+    @keyframes celebFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.7); }
+      18% { opacity: 1; transform: translate(-50%, -10px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -76px) scale(0.96); }
+    }
+    @keyframes celebBannerPop {
+      0% { opacity: 0; transform: translate(-50%, -20px) scale(0.86); }
+      14% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+      22% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      84% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -16px) scale(0.95); }
+    }
+    .celeb-star-float {
+      position: fixed; pointer-events: none; font-weight: 800; font-size: 1.25rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      animation: celebFloatUp 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .celeb-banner {
+      position: fixed; top: 72px; left: 50%; pointer-events: none;
+      padding: 10px 20px; border-radius: 999px; color: #fff;
+      font-size: 1rem; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      animation: celebBannerPop 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .chore-icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; line-height: 1; margin-right: 5px; vertical-align: -1px;
+    }
+    .chore-icon-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 5px; margin-top: 4px;
+    }
+    .chore-icon-btn {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 8px; height: 36px; font-size: 1.05rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+    }
+    .chore-icon-btn:hover { border-color: var(--accent); }
+    .chore-icon-btn.active {
+      border: 2px solid var(--accent); background: var(--accent-soft); transform: scale(1.04);
+    }
+    .chore-icon-btn.none-btn { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .celeb-kids-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 10px;
+    }
+    .celeb-kid-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px;
+      min-width: 0;
+    }
+    .celeb-kid-box select { width: 100%; max-width: 100%; }
+    .celeb-kid-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.84rem; font-weight: 800; color: var(--text);
+    }
+    @media (max-width: 560px) {
+      .celeb-kids-grid, .time-range-row { grid-template-columns: 1fr; }
+      .row-end { flex-wrap: wrap; }
+      .celeb-banner { font-size: 0.88rem; padding: 8px 14px; max-width: 92vw; white-space: normal; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -1265,6 +1336,82 @@
           Paste your school's Nutrislice menu link (date at the end is optional). Saved locally on this device only.
         </div>
       </div>
+      <hr class="settings-divider" />
+      <h3 class="settings-subtitle">Chore Celebrations</h3>
+      <div class="field">
+        <label for="cfgCelebScope">Celebrate Chores For</label>
+        <select id="cfgCelebScope">
+          <option value="kids">Kids Only (Daughter &amp; Son)</option>
+          <option value="all">Everyone</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+      <div class="celeb-kids-grid">
+        <div class="celeb-kid-box">
+          <div class="celeb-kid-head">
+            <span><span class="dot" style="background:var(--daughter); display:inline-block; margin-right:5px;"></span>Daughter</span>
+            <button type="button" class="btn sm" id="testDaughterCelebBtn">Test</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgDaughterCelebStyle">Celebration Style</label>
+            <select id="cfgDaughterCelebStyle">
+              <option value="random">🎲 Surprise Mix</option>
+              <option value="glitter">✨ Glitter &amp; Confetti</option>
+              <option value="fireworks">🎆 Fireworks</option>
+              <option value="emojis">🚀 Flying Emojis</option>
+              <option value="balloons">🎈 Tappable Balloons</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgDaughterEmojiTheme">Emoji Theme</label>
+            <select id="cfgDaughterEmojiTheme">
+              <option value="unicorn">🦄 Unicorns &amp; Rainbows</option>
+              <option value="party">🎉 Party Mix</option>
+              <option value="dino">🦖 Dinos &amp; Rockets</option>
+              <option value="sports">⚽ Sports &amp; Trophies</option>
+              <option value="animals">🦋 Cute Animals</option>
+            </select>
+          </div>
+        </div>
+        <div class="celeb-kid-box">
+          <div class="celeb-kid-head">
+            <span><span class="dot" style="background:var(--son); display:inline-block; margin-right:5px;"></span>Son</span>
+            <button type="button" class="btn sm" id="testSonCelebBtn">Test</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgSonCelebStyle">Celebration Style</label>
+            <select id="cfgSonCelebStyle">
+              <option value="random">🎲 Surprise Mix</option>
+              <option value="glitter">✨ Glitter &amp; Confetti</option>
+              <option value="fireworks">🎆 Fireworks</option>
+              <option value="emojis">🚀 Flying Emojis</option>
+              <option value="balloons">🎈 Tappable Balloons</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="cfgSonEmojiTheme">Emoji Theme</label>
+            <select id="cfgSonEmojiTheme">
+              <option value="dino">🦖 Dinos &amp; Rockets</option>
+              <option value="party">🎉 Party Mix</option>
+              <option value="sports">⚽ Sports &amp; Trophies</option>
+              <option value="unicorn">🦄 Unicorns &amp; Rainbows</option>
+              <option value="animals">🦋 Cute Animals</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+        <label class="field-inline">
+          <input type="checkbox" id="cfgCelebSound" />
+          <span>Victory chime &amp; pop sounds</span>
+        </label>
+        <label class="field-inline">
+          <input type="checkbox" id="cfgCelebGentleNight" />
+          <span>Gentle brightness in Night Mode</span>
+        </label>
+      </div>
       <div id="settingsFeedback" style="font-size:0.84rem; color:var(--muted); min-height:1.2em;"></div>
       <div class="row-end">
         <button class="btn danger" type="button" id="clearCfgBtn">Clear Credentials</button>
@@ -1281,6 +1428,10 @@
       <div class="field">
         <label for="cmTitle">Chore Title</label>
         <input type="text" id="cmTitle" placeholder="e.g. Empty dishwasher" />
+      </div>
+      <div class="field">
+        <label>Chore Icon (optional — stays with this chore)</label>
+        <div class="chore-icon-grid" id="cmIconPicker"></div>
       </div>
       <div class="time-range-row" style="margin-top:0; margin-bottom:12px;">
         <div class="field" style="margin-bottom:0;">
@@ -1329,7 +1480,7 @@
             <option value="weekdays">Weekdays (Mon–Fri)</option>
             <option value="weekends">Weekends (Sat–Sun)</option>
             <option value="fri_noon_sun_eve">Fri Noon – Sun Evening</option>
-            <option value="days">Specific Days of Week</option>
+            <option value="days">Specific Days of Week (pick Mon–Sun)</option>
             <option value="every_n">Every X Days</option>
           </select>
         </div>
@@ -1676,6 +1827,8 @@
     </div>
   </div>
   <div class="toast" id="toast"></div>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <div id="celebrationOverlay" aria-hidden="true"></div>
 
   <script>
     var PROFILE_COLORS = { Grant: '#2f6fde', Alyssa: '#d95d7b', Daughter: '#8e5ce6', Son: '#e0862b', Family: '#2c6e63' };
@@ -1691,6 +1844,32 @@
     var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.2271&longitude=-80.8431&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=9';
     var WEATHER_REFRESH_MS = 30 * 60 * 1000;
     var DEFAULT_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var CHORE_ICON_CHOICES = [
+      { icon: '', label: 'None' },
+      { icon: '🛏️', label: 'Make bed' },
+      { icon: '🪥', label: 'Brush teeth' },
+      { icon: '👟', label: 'Put shoes away' },
+      { icon: '🎒', label: 'Backpack' },
+      { icon: '🥪', label: 'Pack lunch' },
+      { icon: '🍽️', label: 'Dishes / Dishwasher' },
+      { icon: '🧹', label: 'Sweep / Clean' },
+      { icon: '🧸', label: 'Tidy toys' },
+      { icon: '🧺', label: 'Laundry' },
+      { icon: '🗑️', label: 'Trash / Recycling' },
+      { icon: '📚', label: 'Reading / Homework' },
+      { icon: '🐶', label: 'Feed pets' },
+      { icon: '🪴', label: 'Water plants' },
+      { icon: '🧼', label: 'Wash hands / Wipe' },
+      { icon: '🎹', label: 'Music practice' },
+      { icon: '⚽', label: 'Sports gear' },
+      { icon: '📅', label: 'Plan / Lunches' },
+      { icon: '🛁', label: 'Bath / Shower' },
+      { icon: '🌙', label: 'Bedtime routine' },
+      { icon: '💧', label: 'Water bottle' },
+      { icon: '🚗', label: 'Unload car' },
+      { icon: '⭐', label: 'Star chore' }
+    ];
+
     var DEFAULT_CONFIG = {
       webAppUrl: '',
       apiToken: '',
@@ -1701,7 +1880,14 @@
       idleMinutes: 0,
       daughterKeywords: 'daughter',
       sonKeywords: 'son',
-      nutrisliceUrl: ''
+      nutrisliceUrl: '',
+      celebScope: 'kids',
+      daughterCelebStyle: 'random',
+      daughterEmojiTheme: 'unicorn',
+      sonCelebStyle: 'random',
+      sonEmojiTheme: 'dino',
+      celebSound: true,
+      celebGentleNight: true
     };
 
     function buildDemoEvents() {
@@ -1771,27 +1957,27 @@
       chores: [
         {
           id: 'c-1', title: 'Empty dishwasher', assignee: 'Grant', done: false, stars: 1,
-          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'occurrence', rotationOrder: ['Grant', 'Alyssa'], rotationIndex: 0 }
+          meta: { icon: '🍽️', timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'occurrence', rotationOrder: ['Grant', 'Alyssa'], rotationIndex: 0 }
         },
         {
           id: 'c-2', title: 'Put shoes away', assignee: 'Daughter', done: false, stars: 1,
-          meta: { timeOfDay: 'afterschool', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '👟', timeOfDay: 'afterschool', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         },
         {
           id: 'c-3', title: 'Tidy living room', assignee: 'Son', done: false, stars: 2,
-          meta: { timeOfDay: 'evening', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'weekly', rotationOrder: ['Son', 'Daughter'], rotationIndex: 0 }
+          meta: { icon: '🧸', timeOfDay: 'evening', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'weekly', rotationOrder: ['Son', 'Daughter'], rotationIndex: 0 }
         },
         {
           id: 'c-4', title: 'Pack library books', assignee: 'Daughter', done: false, stars: 1,
-          meta: { timeOfDay: 'afterschool', actionType: '', kind: 'one-time', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: isoDateOffset(1), completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '📚', timeOfDay: 'afterschool', actionType: '', kind: 'one-time', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: isoDateOffset(0), dueDate: isoDateOffset(1), completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         },
         {
           id: 'c-lunch-d', title: "Pick next week's school lunches", assignee: 'Daughter', done: false, stars: 1,
-          meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '📅', timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         },
         {
           id: 'c-lunch-s', title: "Pick next week's school lunches", assignee: 'Son', done: false, stars: 1,
-          meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '📅', timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: isoDateOffset(0), dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         }
       ],
       packingLists: [
@@ -3107,6 +3293,528 @@
       return { picked: picked, total: schoolDays };
     }
 
+    /* ==================== CHORE CELEBRATIONS ENGINE ==================== */
+    var CELEB_PALETTES = {
+      Daughter: ['#8e5ce6', '#ec4899', '#f59e0b', '#38bdf8', '#a855f7', '#fde047'],
+      Son:      ['#e0862b', '#2f6fde', '#22c55e', '#facc15', '#ef4444', '#06b6d4'],
+      Grant:    ['#2f6fde', '#2c6e63', '#38bdf8', '#facc15', '#6366f1'],
+      Alyssa:   ['#d95d7b', '#ec4899', '#f59e0b', '#a855f7', '#fb7185'],
+      Family:   ['#2c6e63', '#2f6fde', '#d95d7b', '#8e5ce6', '#e0862b', '#facc15']
+    };
+    var CELEB_EMOJI_SETS = {
+      party:   ['🎉', '⭐', '🌟', '🙌', '🥳', '✨', '🎊', '🏆'],
+      unicorn: ['🦄', '🌈', '✨', '💖', '⭐', '🦋', '🌸', '🎀'],
+      dino:    ['🦖', '🦕', '🚀', '⚡', '🌋', '⭐', '🛸', '🔥'],
+      sports:  ['⚽', '🏀', '🏆', '🥇', '⚡', '🔥', '🎯', '⭐'],
+      animals: ['🐶', '🐱', '🦋', '🐼', '🦊', '🐰', '⭐', '🌈']
+    };
+
+    var celebParticles = [];
+    var celebRockets = [];
+    var celebEmojis = [];
+    var celebBalloons = [];
+    var celebRaf = null;
+    var celebAudioCtx = null;
+    var celebSoundOverride = null;
+    var celebGentleOverride = null;
+
+    function resizeCelebCanvas() {
+      var canvas = document.getElementById('celebrationCanvas');
+      if (!canvas) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      var ctx = canvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCelebCanvas);
+
+    function isCelebSoundEnabled() {
+      return celebSoundOverride !== null ? Boolean(celebSoundOverride) : Boolean(config.celebSound);
+    }
+
+    function getCelebAlphaScale() {
+      var gentle = celebGentleOverride !== null ? Boolean(celebGentleOverride) : Boolean(config.celebGentleNight);
+      return (isNightMode() && gentle) ? 0.58 : 1;
+    }
+
+    function getCelebAudioCtx() {
+      if (!isCelebSoundEnabled()) return null;
+      try {
+        if (!celebAudioCtx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) celebAudioCtx = new AC();
+        }
+        if (celebAudioCtx && celebAudioCtx.state === 'suspended') {
+          celebAudioCtx.resume().catch(function(){});
+        }
+        return celebAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playCelebTone(freq, offset, dur, type, vol) {
+      var ac = getCelebAudioCtx();
+      if (!ac) return;
+      try {
+        var t0 = ac.currentTime + (offset || 0);
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.11, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.15));
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + (dur || 0.15) + 0.02);
+      } catch (e) {}
+    }
+
+    function playCelebChime() {
+      playCelebTone(587.33, 0, 0.14, 'triangle', 0.11);
+      playCelebTone(880.0, 0.08, 0.22, 'sine', 0.12);
+    }
+
+    function playCelebPop() {
+      var ac = getCelebAudioCtx();
+      if (!ac) return;
+      try {
+        var t0 = ac.currentTime;
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, t0);
+        osc.frequency.exponentialRampToValueAtTime(95, t0 + 0.08);
+        gain.gain.setValueAtTime(0.16, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.1);
+      } catch (e) {}
+    }
+
+    function playCelebFanfare() {
+      playCelebTone(523.25, 0.00, 0.13, 'triangle', 0.13);
+      playCelebTone(659.25, 0.10, 0.13, 'triangle', 0.13);
+      playCelebTone(783.99, 0.20, 0.13, 'triangle', 0.13);
+      playCelebTone(1046.5, 0.32, 0.36, 'triangle', 0.14);
+    }
+
+    function spawnCelebStarFloat(x, y, text, color) {
+      var layer = document.getElementById('celebrationOverlay');
+      if (!layer) return;
+      var el = document.createElement('div');
+      el.className = 'celeb-star-float';
+      el.style.left = Math.round(x) + 'px';
+      el.style.top = Math.round(y) + 'px';
+      el.style.color = color || '#2c6e63';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 1350);
+    }
+
+    function showCelebBanner(text, bgColor) {
+      var layer = document.getElementById('celebrationOverlay');
+      if (!layer) return;
+      var el = document.createElement('div');
+      el.className = 'celeb-banner';
+      el.style.background = bgColor || '#2c6e63';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 3250);
+    }
+
+    function getCelebPaletteFor(person) {
+      return CELEB_PALETTES[person] || CELEB_PALETTES.Family;
+    }
+
+    function getCelebEmojiSet(themeKey) {
+      return CELEB_EMOJI_SETS[themeKey] || CELEB_EMOJI_SETS.party;
+    }
+
+    function spawnCelebGlitterBurst(ox, oy, count, palette) {
+      var pal = palette || CELEB_PALETTES.Family;
+      var n = count || 48;
+      for (var i = 0; i < n; i++) {
+        var angle = Math.PI * 2 * Math.random();
+        var speed = 2.4 + Math.random() * 6.5;
+        celebParticles.push({
+          x: ox, y: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 4 + Math.random() * 6,
+          color: pal[Math.floor(Math.random() * pal.length)],
+          shape: Math.random() < 0.35 ? 'star' : (Math.random() < 0.5 ? 'rect' : 'circle'),
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          gravity: 0.14 + Math.random() * 0.06,
+          drag: 0.985,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.012,
+          twinkle: Math.random() < 0.45
+        });
+      }
+      startCelebLoop();
+    }
+
+    function launchCelebCannons(palette) {
+      var w = window.innerWidth, h = window.innerHeight;
+      var pal = palette || CELEB_PALETTES.Family;
+      [0, 1].forEach(function(side){
+        var sx = side === 0 ? 18 : w - 18;
+        var sy = h - 24;
+        for (var i = 0; i < 42; i++) {
+          var baseAngle = side === 0 ? -Math.PI * 0.34 : -Math.PI * 0.66;
+          var angle = baseAngle + (Math.random() - 0.5) * 0.52;
+          var speed = 7.5 + Math.random() * 7.5;
+          celebParticles.push({
+            x: sx, y: sy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 4 + Math.random() * 6,
+            color: pal[Math.floor(Math.random() * pal.length)],
+            shape: Math.random() < 0.32 ? 'star' : 'rect',
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.3,
+            gravity: 0.16,
+            drag: 0.986,
+            life: 1,
+            decay: 0.0085 + Math.random() * 0.009,
+            twinkle: Math.random() < 0.5
+          });
+        }
+      });
+      startCelebLoop();
+    }
+
+    function launchCelebFireworks(count, palette) {
+      var pal = palette || CELEB_PALETTES.Family;
+      var n = count || 3;
+      for (var i = 0; i < n; i++) {
+        (function(delayMs){
+          setTimeout(function(){
+            var w = window.innerWidth, h = window.innerHeight;
+            celebRockets.push({
+              x: w * (0.16 + Math.random() * 0.68),
+              y: h + 10,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: -(9.5 + Math.random() * 4.0),
+              targetY: h * (0.15 + Math.random() * 0.30),
+              color: pal[Math.floor(Math.random() * pal.length)],
+              palette: pal,
+              trail: []
+            });
+            startCelebLoop();
+          }, delayMs);
+        })(i * 260);
+      }
+    }
+
+    function launchCelebEmojis(count, themeKey) {
+      var w = window.innerWidth, h = window.innerHeight;
+      var set = getCelebEmojiSet(themeKey);
+      var n = count || 16;
+      for (var i = 0; i < n; i++) {
+        var fromLeft = Math.random() < 0.5;
+        celebEmojis.push({
+          char: set[Math.floor(Math.random() * set.length)],
+          x: fromLeft ? -24 : w + 24,
+          y: h * (0.20 + Math.random() * 0.62),
+          vx: (fromLeft ? 1 : -1) * (3.8 + Math.random() * 4.8),
+          vy: -(2.0 + Math.random() * 3.6),
+          gravity: 0.055,
+          size: 28 + Math.random() * 18,
+          rot: (Math.random() - 0.5) * 0.5,
+          vrot: (Math.random() - 0.5) * 0.08,
+          life: 1,
+          decay: 0.006 + Math.random() * 0.0045
+        });
+      }
+      startCelebLoop();
+    }
+
+    function launchCelebBalloons(count, palette) {
+      var w = window.innerWidth, h = window.innerHeight;
+      var pal = palette || CELEB_PALETTES.Family;
+      var n = count || 9;
+      for (var i = 0; i < n; i++) {
+        celebBalloons.push({
+          x: 42 + Math.random() * Math.max(60, w - 84),
+          y: h + 30 + Math.random() * 140,
+          vy: -(1.6 + Math.random() * 1.6),
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: 0.55 + Math.random() * 0.9,
+          r: 24 + Math.random() * 10,
+          color: pal[Math.floor(Math.random() * pal.length)],
+          palette: pal,
+          alive: true
+        });
+      }
+      startCelebLoop();
+    }
+
+    function drawCelebStar(ctx, x, y, r, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      for (var i = 0; i < 5; i++) {
+        var a1 = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+        var a2 = a1 + (2 * Math.PI) / 10;
+        if (i === 0) ctx.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        else ctx.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        ctx.lineTo(Math.cos(a2) * (r * 0.45), Math.sin(a2) * (r * 0.45));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function stepCelebCanvas() {
+      var canvas = document.getElementById('celebrationCanvas');
+      if (!canvas) { celebRaf = null; return; }
+      var ctx = canvas.getContext('2d');
+      var w = window.innerWidth, h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+      var aScale = getCelebAlphaScale();
+
+      for (var r = celebRockets.length - 1; r >= 0; r--) {
+        var rk = celebRockets[r];
+        rk.trail.push({ x: rk.x, y: rk.y });
+        if (rk.trail.length > 8) rk.trail.shift();
+        rk.x += rk.vx;
+        rk.y += rk.vy;
+        rk.vy *= 0.985;
+        ctx.save();
+        ctx.strokeStyle = rk.color;
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = 0.78 * aScale;
+        ctx.beginPath();
+        rk.trail.forEach(function(pt, idx){
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(rk.x, rk.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        if (rk.y <= rk.targetY || rk.vy > -1.8) {
+          spawnCelebGlitterBurst(rk.x, rk.y, 44, rk.palette);
+          playCelebTone(220 + Math.random() * 240, 0, 0.10, 'sine', 0.07);
+          celebRockets.splice(r, 1);
+        }
+      }
+
+      for (var i = celebParticles.length - 1; i >= 0; i--) {
+        var p = celebParticles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > h + 30) {
+          celebParticles.splice(i, 1);
+          continue;
+        }
+        var flicker = p.twinkle ? (0.55 + 0.45 * Math.sin(p.life * 28)) : 1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life * flicker * aScale);
+        ctx.fillStyle = p.color;
+        if (p.shape === 'star') {
+          drawCelebStar(ctx, p.x, p.y, p.size * 0.75, p.rot);
+        } else if (p.shape === 'rect') {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillRect(-p.size * 0.6, -p.size * 0.35, p.size * 1.2, p.size * 0.7);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      for (var e = celebEmojis.length - 1; e >= 0; e--) {
+        var em = celebEmojis[e];
+        em.x += em.vx;
+        em.y += em.vy;
+        em.vy += em.gravity;
+        em.rot += em.vrot;
+        em.life -= em.decay;
+        if (em.life <= 0 || em.x < -70 || em.x > w + 70 || em.y > h + 70) {
+          celebEmojis.splice(e, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, em.life * 1.4) * aScale;
+        ctx.translate(em.x, em.y);
+        ctx.rotate(em.rot);
+        ctx.font = Math.round(em.size) + 'px system-ui, Apple Color Emoji, Segoe UI Emoji, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(em.char, 0, 0);
+        ctx.restore();
+      }
+
+      for (var b = celebBalloons.length - 1; b >= 0; b--) {
+        var bl = celebBalloons[b];
+        bl.swayPhase += 0.04;
+        bl.x += Math.sin(bl.swayPhase) * bl.swayAmp;
+        bl.y += bl.vy;
+        if (bl.y < -bl.r * 2.5 || !bl.alive) {
+          celebBalloons.splice(b, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = 0.92 * aScale;
+        ctx.strokeStyle = 'rgba(148,163,184,0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(bl.x, bl.y + bl.r * 1.15);
+        ctx.quadraticCurveTo(bl.x + Math.sin(bl.swayPhase) * 6, bl.y + bl.r * 1.8, bl.x, bl.y + bl.r * 2.3);
+        ctx.stroke();
+        ctx.fillStyle = bl.color;
+        ctx.beginPath();
+        ctx.ellipse(bl.x, bl.y, bl.r * 0.88, bl.r * 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.34)';
+        ctx.beginPath();
+        ctx.ellipse(bl.x - bl.r * 0.28, bl.y - bl.r * 0.35, bl.r * 0.22, bl.r * 0.36, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      canvas.style.pointerEvents = celebBalloons.length > 0 ? 'auto' : 'none';
+      canvas.style.cursor = celebBalloons.length > 0 ? 'pointer' : 'default';
+
+      if (celebParticles.length || celebRockets.length || celebEmojis.length || celebBalloons.length) {
+        celebRaf = requestAnimationFrame(stepCelebCanvas);
+      } else {
+        celebRaf = null;
+        celebSoundOverride = null;
+        celebGentleOverride = null;
+      }
+    }
+
+    function startCelebLoop() {
+      resizeCelebCanvas();
+      if (!celebRaf) celebRaf = requestAnimationFrame(stepCelebCanvas);
+    }
+
+    function bindCelebBalloonPop() {
+      var canvas = document.getElementById('celebrationCanvas');
+      if (!canvas || canvas.dataset.boundPop) return;
+      canvas.dataset.boundPop = '1';
+      canvas.addEventListener('pointerdown', function(ev){
+        if (!celebBalloons.length) return;
+        for (var i = celebBalloons.length - 1; i >= 0; i--) {
+          var bl = celebBalloons[i];
+          var dx = ev.clientX - bl.x, dy = ev.clientY - bl.y;
+          if (dx * dx + dy * dy <= (bl.r * 1.35) * (bl.r * 1.35)) {
+            bl.alive = false;
+            spawnCelebGlitterBurst(bl.x, bl.y, 26, bl.palette);
+            spawnCelebStarFloat(bl.x, bl.y, 'POP! ✨', bl.color);
+            playCelebPop();
+            return;
+          }
+        }
+      });
+    }
+
+    function getCelebPrefsForPerson(person) {
+      var scope = config.celebScope || 'kids';
+      if (scope === 'off') return null;
+      var isKid = person === 'Daughter' || person === 'Son';
+      if (scope === 'kids' && !isKid) return null;
+      if (person === 'Daughter') {
+        var dStyle = config.daughterCelebStyle || 'random';
+        if (dStyle === 'off') return null;
+        return { style: dStyle, theme: config.daughterEmojiTheme || 'unicorn' };
+      }
+      if (person === 'Son') {
+        var sStyle = config.sonCelebStyle || 'random';
+        if (sStyle === 'off') return null;
+        return { style: sStyle, theme: config.sonEmojiTheme || 'dino' };
+      }
+      return { style: 'glitter', theme: 'party' };
+    }
+
+    function runCelebEffect(style, person, themeKey, originX, originY) {
+      var pal = getCelebPaletteFor(person);
+      var chosen = style || 'random';
+      if (chosen === 'random') {
+        var pool = ['glitter', 'fireworks', 'emojis', 'balloons'];
+        chosen = pool[Math.floor(Math.random() * pool.length)];
+      }
+      if (chosen === 'glitter') {
+        if (originX != null && originY != null) spawnCelebGlitterBurst(originX, originY, 48, pal);
+        else launchCelebCannons(pal);
+        playCelebChime();
+      } else if (chosen === 'fireworks') {
+        launchCelebFireworks(3, pal);
+        playCelebChime();
+      } else if (chosen === 'emojis') {
+        launchCelebEmojis(15, themeKey);
+        playCelebChime();
+      } else if (chosen === 'balloons') {
+        launchCelebBalloons(9, pal);
+        playCelebChime();
+      }
+    }
+
+    function celebrateChoreCompletion(assignee, stars, todKey, dueTodayList, originRect) {
+      var prefs = getCelebPrefsForPerson(assignee);
+      if (!prefs) return;
+      var ox = originRect ? (originRect.left + originRect.width / 2) : (window.innerWidth * 0.5);
+      var oy = originRect ? (originRect.top + originRect.height / 2) : (window.innerHeight * 0.45);
+      var color = PROFILE_COLORS[assignee] || '#2c6e63';
+      var pal = getCelebPaletteFor(assignee);
+
+      spawnCelebStarFloat(ox + 22, oy, '+' + Number(stars || 1) + ' ★', color);
+
+      var today = new Date();
+      var personDue = (dueTodayList || []).filter(function(c){ return getChoreAssignee(c, today) === assignee; });
+      var allDoneDay = personDue.length > 0 && personDue.every(function(c){ return c.done; });
+      var bucketDue = personDue.filter(function(c){ return (c.meta && c.meta.timeOfDay || 'morning') === todKey; });
+      var allDoneBucket = bucketDue.length >= 2 && bucketDue.every(function(c){ return c.done; });
+
+      if (allDoneDay) {
+        showCelebBanner('🏆 ' + assignee + ' Finished All Chores! ★', color);
+        launchCelebCannons(pal);
+        launchCelebFireworks(5, pal);
+        launchCelebEmojis(20, prefs.theme);
+        launchCelebBalloons(8, pal);
+        playCelebFanfare();
+      } else if (allDoneBucket) {
+        var todLabel = formatTimeOfDayLabel(todKey);
+        showCelebBanner('🎉 ' + assignee + ' Crushed ' + todLabel + ' Chores!', color);
+        launchCelebFireworks(3, pal);
+        spawnCelebGlitterBurst(ox, oy, 36, pal);
+        playCelebFanfare();
+      } else {
+        runCelebEffect(prefs.style, assignee, prefs.theme, ox, oy);
+      }
+    }
+
+    function previewKidCelebration(kidName, styleVal, themeVal, soundOn, gentleNightOn) {
+      if (styleVal === 'off') {
+        showToast(kidName + '\'s celebrations are set to Off');
+        return;
+      }
+      celebSoundOverride = Boolean(soundOn);
+      celebGentleOverride = Boolean(gentleNightOn);
+      var color = PROFILE_COLORS[kidName] || '#2c6e63';
+      spawnCelebStarFloat(window.innerWidth * 0.5, window.innerHeight * 0.45, '+1 ★', color);
+      runCelebEffect(styleVal, kidName, themeVal, null, null);
+    }
+
     function getAutoLunchPackChoresForDate(dateStr) {
       var lc = getLunchChoiceForDate(dateStr);
       var out = [];
@@ -3120,7 +3828,7 @@
           isAutoLunchPack: true,
           kidField: 'daughter',
           dateStr: dateStr,
-          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '🥪', timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         });
       }
       if (lc.son === 'bring') {
@@ -3133,7 +3841,7 @@
           isAutoLunchPack: true,
           kidField: 'son',
           dateStr: dateStr,
-          meta: { timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+          meta: { icon: '🥪', timeOfDay: 'morning', actionType: '', kind: 'recurring', frequency: 'daily', daysOfWeek: [], intervalDays: 2, startDate: dateStr, dueDate: '', completedDate: '', rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
         });
       }
       return out;
@@ -3161,6 +3869,7 @@
         done: isTruthyFlag(c.done),
         stars: Math.max(1, Number(c.stars || 1)),
         meta: {
+          icon: String(rawMeta.icon || ''),
           timeOfDay: tod,
           actionType: rawMeta.actionType === 'pick-lunches' ? 'pick-lunches' : '',
           kind: kind,
@@ -3300,15 +4009,21 @@
       }
     }
 
+    function renderChoreIconHtml(chore) {
+      var ic = chore && chore.meta && chore.meta.icon ? String(chore.meta.icon) : '';
+      return ic ? '<span class="chore-icon-badge" aria-hidden="true">' + esc(ic) + '</span>' : '';
+    }
+
     function renderChoreDueRowHtml(c, today) {
       var assignee = getChoreAssignee(c, today);
       var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
+      var iconHtml = renderChoreIconHtml(c);
       if (c.isAutoLunchPack) {
         return '<div class="list-row chore-due-row">' +
           '<label class="list-left">' +
             '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-auto-lunch="' + esc(c.kidField) + '" data-auto-lunch-date="' + esc(c.dateStr) + '" />' +
             '<div class="chore-row-content">' +
-              '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
+              '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + iconHtml + esc(c.title) + '</span>' +
               '<div class="chore-meta-line">' +
                 '<span class="chore-pill auto-lunch">Auto · Bring Lunch</span>' +
               '</div>' +
@@ -3336,7 +4051,7 @@
         '<label class="list-left">' +
           '<input type="checkbox" ' + (c.done ? 'checked' : '') + ' data-toggle-chore="' + esc(c.id) + '" />' +
           '<div class="chore-row-content">' +
-            '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + esc(c.title) + '</span>' +
+            '<span class="' + (c.done ? 'done-text' : '') + '" style="font-weight:600;">' + iconHtml + esc(c.title) + '</span>' +
             '<div class="chore-meta-line">' +
               '<span class="chore-pill' + (isOneTime ? ' onetime' : '') + '">' + esc(schedLabel) + '</span>' +
               (rotLabel ? '<span class="chore-pill rot">' + esc(rotLabel) + '</span>' : '') +
@@ -3467,7 +4182,7 @@
         var rotLabel = formatRotationLabel(c);
         return '<div class="schedule-item">' +
           '<div class="schedule-item-main">' +
-            '<div class="schedule-item-title">' + esc(c.title) + '</div>' +
+            '<div class="schedule-item-title">' + renderChoreIconHtml(c) + esc(c.title) + '</div>' +
             '<div class="chore-meta-line" style="margin-top:3px;">' +
               '<span class="chore-pill">' + esc(formatTimeOfDayLabel(c.meta.timeOfDay)) + '</span>' +
               '<span class="chore-pill">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
@@ -3489,7 +4204,7 @@
         var pColor = PROFILE_COLORS[assignee] || '#2c6e63';
         return '<div class="schedule-item">' +
           '<div class="schedule-item-main">' +
-            '<div class="schedule-item-title ' + (c.done ? 'done-text' : '') + '">' + esc(c.title) + '</div>' +
+            '<div class="schedule-item-title ' + (c.done ? 'done-text' : '') + '">' + renderChoreIconHtml(c) + esc(c.title) + '</div>' +
             '<div class="chore-meta-line" style="margin-top:3px;">' +
               '<span class="chore-pill">' + esc(formatTimeOfDayLabel(c.meta.timeOfDay)) + '</span>' +
               '<span class="chore-pill onetime">' + esc(formatChoreScheduleLabel(c)) + '</span>' +
@@ -3516,7 +4231,7 @@
               assignee: kid,
               done: false,
               stars: 1,
-              meta: { timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: todayStr, rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
+              meta: { icon: '📅', timeOfDay: 'anytime', actionType: 'pick-lunches', kind: 'recurring', frequency: 'fri_noon_sun_eve', daysOfWeek: [], intervalDays: 7, startDate: todayStr, rotationMode: 'fixed', rotationOrder: [], rotationIndex: 0 }
             });
             state.chores.push(c);
             postAction('saveChore', { chore: serializeChoreForPost(c) });
@@ -3529,20 +4244,27 @@
 
       listEl.querySelectorAll('[data-toggle-auto-lunch]').forEach(function(cb){
         cb.onchange = function(){
+          var rect = cb.getBoundingClientRect();
           var kidField = cb.dataset.toggleAutoLunch;
           var dk = cb.dataset.autoLunchDate;
+          var kidName = kidField === 'daughter' ? 'Daughter' : 'Son';
           var lc = upsertLocalLunchChoice(dk, {});
           if (kidField === 'daughter') lc.daughterPacked = cb.checked;
           if (kidField === 'son') lc.sonPacked = cb.checked;
           saveState();
+          var updatedDue = getAutoLunchPackChoresForDate(todayStr).concat(state.chores.filter(function(c){ return isChoreDueToday(c, today); }));
           renderChores();
           postAction('saveLunchChoice', lc);
-          if (cb.checked) showToast((kidField === 'daughter' ? 'Daughter' : 'Son') + ' packed lunch! ★');
+          if (cb.checked) {
+            celebrateChoreCompletion(kidName, 1, 'morning', updatedDue, rect);
+            showToast(kidName + ' packed lunch! ★');
+          }
         };
       });
 
       listEl.querySelectorAll('[data-toggle-chore]').forEach(function(cb){
         cb.onchange = function(){
+          var rect = cb.getBoundingClientRect();
           var item = state.chores.find(function(c){ return String(c.id) === cb.dataset.toggleChore; });
           if (!item) return;
           item.done = cb.checked;
@@ -3550,12 +4272,13 @@
           var assignee = getChoreAssignee(item, today);
           item.assignee = assignee;
           saveState();
+          var updatedDue = getAutoLunchPackChoresForDate(todayStr).concat(state.chores.filter(function(c){ return isChoreDueToday(c, today); }));
           renderChores();
           postAction('toggleChore', { id: item.id, done: item.done, assignee: assignee, meta: item.meta });
           if (item.done) {
-            var personDue = dueToday.filter(function(c){ return getChoreAssignee(c, today) === assignee; });
-            var updatedDone = personDue.every(function(c){ return String(c.id) === String(item.id) ? item.done : c.done; });
-            if (personDue.length && updatedDone) {
+            celebrateChoreCompletion(assignee, item.stars || 1, item.meta.timeOfDay || 'morning', updatedDue, rect);
+            var personDue = updatedDue.filter(function(c){ return getChoreAssignee(c, today) === assignee; });
+            if (personDue.length && personDue.every(function(c){ return c.done; })) {
               showToast(assignee + ' finished all chores today!');
             }
           }
@@ -3604,11 +4327,31 @@
       document.getElementById('cmRotationPeopleRow').style.display = isRotating ? 'block' : 'none';
     }
 
+    function renderChoreIconPicker(selectedIcon) {
+      var wrap = document.getElementById('cmIconPicker');
+      if (!wrap) return;
+      var chosen = String(selectedIcon || '');
+      wrap.innerHTML = CHORE_ICON_CHOICES.map(function(entry){
+        var isActive = entry.icon === chosen;
+        var cls = 'chore-icon-btn' + (entry.icon ? '' : ' none-btn') + (isActive ? ' active' : '');
+        return '<button type="button" class="' + cls + '" data-pick-icon="' + esc(entry.icon) + '" title="' + esc(entry.label) + '" aria-label="' + esc(entry.label) + '">' +
+          (entry.icon ? esc(entry.icon) : 'None') +
+        '</button>';
+      }).join('');
+      wrap.querySelectorAll('[data-pick-icon]').forEach(function(btn){
+        btn.onclick = function(){
+          wrap.querySelectorAll('[data-pick-icon]').forEach(function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+        };
+      });
+    }
+
     function openChoreModal(chore) {
       var c = chore ? normalizeChore(chore) : null;
       editingChoreId = c ? c.id : null;
       document.getElementById('choreModalHeading').textContent = c ? 'Edit Chore' : 'New Chore';
       document.getElementById('cmTitle').value = c ? c.title : '';
+      renderChoreIconPicker(c ? c.meta.icon : '');
       document.getElementById('cmTimeOfDay').value = c ? c.meta.timeOfDay : getCurrentTimeOfDayKey();
       document.getElementById('cmActionType').value = c ? (c.meta.actionType || '') : '';
       document.getElementById('cmStars').value = c ? Number(c.stars || 1) : 1;
@@ -5181,6 +5924,8 @@
     document.getElementById('saveChoreModalBtn').onclick = function(){
       var title = document.getElementById('cmTitle').value.trim();
       if (!title) { showToast('Please enter a chore title'); return; }
+      var activeIconBtn = document.querySelector('#cmIconPicker .chore-icon-btn.active');
+      var pickedIcon = activeIconBtn ? (activeIconBtn.dataset.pickIcon || '') : '';
       var timeOfDay = document.getElementById('cmTimeOfDay').value || 'morning';
       var actionType = document.getElementById('cmActionType').value || '';
       var kind = document.getElementById('cmKind').value;
@@ -5206,6 +5951,7 @@
       var prevMeta = existing && existing.meta ? existing.meta : {};
       var todayStr = dateKey(new Date());
       var newMeta = {
+        icon: pickedIcon,
         timeOfDay: timeOfDay,
         actionType: actionType,
         kind: kind,
@@ -5732,9 +6478,34 @@
       document.getElementById('cfgDaughterKeywords').value = config.daughterKeywords != null ? config.daughterKeywords : 'daughter';
       document.getElementById('cfgSonKeywords').value = config.sonKeywords != null ? config.sonKeywords : 'son';
       document.getElementById('cfgNutrisliceUrl').value = config.nutrisliceUrl || '';
+      document.getElementById('cfgCelebScope').value = config.celebScope || 'kids';
+      document.getElementById('cfgDaughterCelebStyle').value = config.daughterCelebStyle || 'random';
+      document.getElementById('cfgDaughterEmojiTheme').value = config.daughterEmojiTheme || 'unicorn';
+      document.getElementById('cfgSonCelebStyle').value = config.sonCelebStyle || 'random';
+      document.getElementById('cfgSonEmojiTheme').value = config.sonEmojiTheme || 'dino';
+      document.getElementById('cfgCelebSound').checked = config.celebSound !== false;
+      document.getElementById('cfgCelebGentleNight').checked = config.celebGentleNight !== false;
       syncNightTimesRowState();
       document.getElementById('settingsFeedback').textContent = '';
       settingsModal.classList.add('open');
+    };
+    document.getElementById('testDaughterCelebBtn').onclick = function(){
+      previewKidCelebration(
+        'Daughter',
+        document.getElementById('cfgDaughterCelebStyle').value,
+        document.getElementById('cfgDaughterEmojiTheme').value,
+        document.getElementById('cfgCelebSound').checked,
+        document.getElementById('cfgCelebGentleNight').checked
+      );
+    };
+    document.getElementById('testSonCelebBtn').onclick = function(){
+      previewKidCelebration(
+        'Son',
+        document.getElementById('cfgSonCelebStyle').value,
+        document.getElementById('cfgSonEmojiTheme').value,
+        document.getElementById('cfgCelebSound').checked,
+        document.getElementById('cfgCelebGentleNight').checked
+      );
     };
     document.getElementById('closeSettingsBtn').onclick = function(){ settingsModal.classList.remove('open'); };
     document.getElementById('toggleTokenBtn').onclick = function(){
@@ -5753,7 +6524,14 @@
         idleMinutes: Number(document.getElementById('cfgIdleMinutes').value || 0),
         daughterKeywords: document.getElementById('cfgDaughterKeywords').value.trim() || 'daughter',
         sonKeywords: document.getElementById('cfgSonKeywords').value.trim() || 'son',
-        nutrisliceUrl: document.getElementById('cfgNutrisliceUrl').value.trim()
+        nutrisliceUrl: document.getElementById('cfgNutrisliceUrl').value.trim(),
+        celebScope: document.getElementById('cfgCelebScope').value || 'kids',
+        daughterCelebStyle: document.getElementById('cfgDaughterCelebStyle').value || 'random',
+        daughterEmojiTheme: document.getElementById('cfgDaughterEmojiTheme').value || 'unicorn',
+        sonCelebStyle: document.getElementById('cfgSonCelebStyle').value || 'random',
+        sonEmojiTheme: document.getElementById('cfgSonEmojiTheme').value || 'dino',
+        celebSound: Boolean(document.getElementById('cfgCelebSound').checked),
+        celebGentleNight: Boolean(document.getElementById('cfgCelebGentleNight').checked)
       };
       localStorage.setItem(STORAGE_KEYS.cfg, JSON.stringify(config));
       manualThemeOverride = null;
@@ -5929,6 +6707,7 @@
     updateClock();
     setInterval(updateClock, 15000);
     rolloverChoresIfNeeded(false);
+    bindCelebBalloonPop();
     renderAll();
     scheduleAutoRefresh();
     if (config.webAppUrl && config.apiToken) {
