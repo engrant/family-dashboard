@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-dashboard-v4';
+const CACHE_NAME = 'family-dashboard-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const APP_SHELL = [
 const BYPASS_HOSTS = [
   'script.google.com',
   'script.googleusercontent.com',
-  'api.open-meteo.com'
+  'api.open-meteo.com',
+  'nutrislice.com'
 ];
 
 function shouldBypass(request) {
