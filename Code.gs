@@ -38,6 +38,7 @@ const SHEET_SCHEMA = {
   SchoolMenus:  ['date', 'main', 'sides', 'noSchool', 'source', 'updatedAt'],
   LunchChoices: ['date', 'daughter', 'son', 'daughterPacked', 'sonPacked', 'updatedAt'],
   Notes:        ['id', 'title', 'body', 'color', 'pinned', 'itemsJson', 'updatedAt'],
+  Maintenance:  ['id', 'title', 'category', 'notes', 'lastDone', 'nextDue', 'metaJson', 'updatedAt'],
   EventMeta:    ['eventKey', 'driver', 'kidTag', 'notes', 'updatedAt']
 };
 
@@ -126,11 +127,7 @@ function doGet(e) {
       day: normalizeDateOrDayKey_(m.day),
       meta: safeParseJson_(m.metaJson, {})
     })),
-    recipes: readTab_('Recipes').map(r => ({
-      ...r,
-      ingredients: safeParseJson_(r.ingredientsJson, []),
-      favorite: isTruthy_(r.favorite)
-    })),
+    recipes: readRecipesForGet_(),
     schoolMenus: readTab_('SchoolMenus').map(sm => ({
       date: formatSheetDateKey_(sm.date),
       main: String(sm.main || ''),
@@ -150,7 +147,17 @@ function doGet(e) {
     notes: readTab_('Notes').map(n => ({
       ...n,
       items: safeParseJson_(n.itemsJson, [])
-    }))
+    })),
+    maintenance: readTab_('Maintenance').map(m => ({
+      id: String(m.id || ''),
+      title: String(m.title || ''),
+      category: String(m.category || 'General'),
+      notes: String(m.notes || ''),
+      lastDone: formatSheetDateKey_(m.lastDone),
+      nextDue: formatSheetDateKey_(m.nextDue),
+      meta: safeParseJson_(m.metaJson, {}),
+      updatedAt: m.updatedAt || ''
+    })).filter(m => Boolean(m.title))
   };
   return jsonResponse_(payload);
 }
@@ -246,8 +253,19 @@ function doPost(e) {
         upsertMeal_(body, now);
         break;
       case 'saveRecipe':
-        upsertRecipe_(body.recipe || body, now);
+        extra.recipe = upsertRecipe_(body.recipe || body, now);
         break;
+      case 'importRecipeUrl': {
+        const parsedRecipe = importRecipeFromUrl_(body.url);
+        if (body.save === false) {
+          extra.recipe = parsedRecipe;
+        } else {
+          const savedRec = upsertRecipe_(parsedRecipe, now);
+          extra.recipe = savedRec;
+          extra.summary = 'Saved "' + savedRec.title + '" (' + (savedRec.ingredients || []).length + ' ingredients) to Family Recipes!';
+        }
+        break;
+      }
       case 'saveSchoolMenuBatch':
         upsertSchoolMenuBatch_(body.menus || [], now);
         break;
@@ -265,6 +283,9 @@ function doPost(e) {
         break;
       case 'saveNote':
         upsertNote_(body.note, now);
+        break;
+      case 'saveMaintenance':
+        upsertMaintenance_(body.item || body, now);
         break;
       case 'saveEventMeta':
         upsertEventMeta_(body, now);
@@ -590,7 +611,7 @@ function updateRowByKey_(tabName, keyCol, keyVal, updates) {
 }
 
 function deleteRowById_(tabName, id) {
-  const allowedTabs = ['Chores', 'Packing', 'PackingLists', 'Groceries', 'Recipes', 'Notes'];
+  const allowedTabs = ['Chores', 'Packing', 'PackingLists', 'Groceries', 'Recipes', 'Notes', 'Maintenance'];
   if (!allowedTabs.includes(tabName)) return;
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(tabName);
   if (!sheet || sheet.getLastRow() < 2) return;
@@ -724,19 +745,291 @@ function upsertMeal_(body, now) {
   }
 }
 
+function readRecipesForGet_() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Recipes');
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  const data = sheet.getDataRange().getValues();
+  const headers = data[0].map(h => String(h).trim());
+  const idIdx = headers.indexOf('id');
+  const titleIdx = headers.indexOf('title');
+  const urlIdx = headers.indexOf('url');
+  const ingIdx = headers.indexOf('ingredientsJson');
+  const notesIdx = headers.indexOf('notes');
+  const favIdx = headers.indexOf('favorite');
+  const updIdx = headers.indexOf('updatedAt');
+  const out = [];
+
+  for (let r = 1; r < data.length; r++) {
+    const row = data[r];
+    const title = titleIdx !== -1 ? String(row[titleIdx] || '').trim() : '';
+    if (!title) continue;
+    let id = idIdx !== -1 ? String(row[idIdx] || '').trim() : '';
+    if (!id) {
+      id = Utilities.getUuid();
+      if (idIdx !== -1) {
+        try { sheet.getRange(r + 1, idIdx + 1).setValue(id); } catch (e) {}
+      }
+    }
+    out.push({
+      id: id,
+      title: title,
+      url: urlIdx !== -1 ? String(row[urlIdx] || '').trim() : '',
+      ingredients: parseRecipeIngredientsCell_(ingIdx !== -1 ? row[ingIdx] : ''),
+      notes: notesIdx !== -1 ? String(row[notesIdx] || '').trim() : '',
+      favorite: favIdx !== -1 ? isTruthy_(row[favIdx]) : false,
+      updatedAt: updIdx !== -1 ? (row[updIdx] || '') : ''
+    });
+  }
+  return out;
+}
+
+function parseRecipeIngredientsCell_(raw) {
+  if (!raw) return [];
+  let parsed = null;
+  if (Array.isArray(raw)) {
+    parsed = raw;
+  } else if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.charAt(0) === '[' || trimmed.charAt(0) === '{') {
+      try {
+        const j = JSON.parse(trimmed);
+        if (Array.isArray(j)) parsed = j;
+      } catch (e) {}
+    }
+    if (!parsed) {
+      // Support human-readable lists added manually or by Gemini (newlines, semicolons, or commas)
+      const parts = /[\r\n;]/.test(trimmed)
+        ? trimmed.split(/[\r\n;]+/)
+        : trimmed.split(',');
+      parsed = parts;
+    }
+  } else {
+    return [];
+  }
+
+  const out = [];
+  for (let i = 0; i < parsed.length; i++) {
+    const item = parsed[i];
+    if (item && typeof item === 'object') {
+      const textVal = String(item.item || item.name || item.text || '').trim();
+      if (!textVal) continue;
+      const qtyVal = String(item.qty || '').trim();
+      const label = qtyVal && textVal.toLowerCase().indexOf(qtyVal.toLowerCase()) === -1
+        ? (qtyVal + ' ' + textVal)
+        : textVal;
+      out.push({
+        item: label,
+        category: String(item.category || '').trim()
+      });
+    } else if (typeof item === 'string') {
+      const cleaned = item.replace(/^[\s\-*•·\u2022]+/, '').replace(/^\d+[.)]\s+/, '').trim();
+      if (!cleaned) continue;
+      out.push({ item: cleaned, category: '' });
+    }
+  }
+  return out;
+}
+
 function upsertRecipe_(recipe, now) {
   ensureTab_('Recipes', SHEET_SCHEMA.Recipes);
+  const id = String(recipe.id || '').trim() || Utilities.getUuid();
+  const title = String(recipe.title || 'Recipe').trim() || 'Recipe';
+  const url = String(recipe.url || '').trim();
+  const ingredients = parseRecipeIngredientsCell_(recipe.ingredients !== undefined ? recipe.ingredients : recipe.ingredientsJson);
+  const notes = String(recipe.notes || '').trim();
+  const favorite = Boolean(recipe.favorite);
   const updates = {
-    title: recipe.title || 'Recipe',
-    url: recipe.url || '',
-    ingredientsJson: JSON.stringify(recipe.ingredients || []),
-    notes: recipe.notes || '',
-    favorite: Boolean(recipe.favorite),
+    title: title,
+    url: url,
+    ingredientsJson: JSON.stringify(ingredients),
+    notes: notes,
+    favorite: favorite,
     updatedAt: now
   };
-  if (!recipe.id || !updateRowById_('Recipes', recipe.id, updates)) {
-    appendRow_('Recipes', { id: recipe.id || Utilities.getUuid(), ...updates });
+  if (!recipe.id || !updateRowById_('Recipes', id, updates)) {
+    appendRow_('Recipes', { id: id, ...updates });
   }
+  return {
+    id: id,
+    title: title,
+    url: url,
+    ingredients: ingredients,
+    notes: notes,
+    favorite: favorite,
+    updatedAt: now
+  };
+}
+
+function importRecipeFromUrl_(rawUrl) {
+  let url = String(rawUrl || '').trim();
+  if (!url) throw new Error('Please provide a recipe URL.');
+  if (!/^https?:\/\//i.test(url)) {
+    if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(url)) {
+      url = 'https://' + url;
+    } else {
+      throw new Error('Recipe URL must start with http:// or https://');
+    }
+  }
+  const resp = UrlFetchApp.fetch(url, {
+    muteHttpExceptions: true,
+    followRedirects: true,
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    }
+  });
+  const code = resp.getResponseCode();
+  if (code < 200 || code >= 300) {
+    throw new Error('Website returned HTTP ' + code + '. Some sites block automated fetches — try pasting the recipe text instead.');
+  }
+  const html = resp.getContentText() || '';
+  return extractRecipeFromHtml_(html, url);
+}
+
+function extractRecipeFromHtml_(html, url) {
+  const scriptRe = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  const candidates = [];
+  let m;
+
+  while ((m = scriptRe.exec(html)) !== null) {
+    const rawJson = (m[1] || '').trim();
+    if (!rawJson) continue;
+    try {
+      const parsed = JSON.parse(rawJson);
+      collectSchemaRecipes_(parsed, candidates);
+    } catch (e) {
+      // Retry after stripping invalid control chars inside JSON-LD blocks
+      try {
+        const cleaned = rawJson.replace(/[\u0000-\u0019]+/g, ' ');
+        collectSchemaRecipes_(JSON.parse(cleaned), candidates);
+      } catch (e2) {}
+    }
+  }
+
+  let best = null;
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    if (!best) {
+      best = c;
+    } else {
+      const cIng = Array.isArray(c.recipeIngredient) ? c.recipeIngredient.length : 0;
+      const bIng = Array.isArray(best.recipeIngredient) ? best.recipeIngredient.length : 0;
+      if (cIng > bIng) best = c;
+    }
+  }
+
+  if (best) {
+    const title = decodeHtmlEntities_(String(best.name || best.headline || '')).trim() || extractFallbackTitle_(html) || 'Imported Recipe';
+    const rawIngs = best.recipeIngredient || best.ingredients || [];
+    const ingList = Array.isArray(rawIngs) ? rawIngs : [rawIngs];
+    const ingredients = [];
+    for (let j = 0; j < ingList.length; j++) {
+      const txt = decodeHtmlEntities_(String(ingList[j] || '')).replace(/\s+/g, ' ').trim();
+      if (txt) ingredients.push({ item: txt, category: '' });
+    }
+
+    const metaParts = [];
+    const prep = parseIsoDuration_(best.prepTime);
+    const cook = parseIsoDuration_(best.cookTime);
+    const total = parseIsoDuration_(best.totalTime);
+    if (total) {
+      metaParts.push('Total: ' + total);
+    } else {
+      if (prep) metaParts.push('Prep: ' + prep);
+      if (cook) metaParts.push('Cook: ' + cook);
+    }
+    if (best.recipeYield) {
+      const y = Array.isArray(best.recipeYield) ? best.recipeYield[0] : best.recipeYield;
+      const yClean = decodeHtmlEntities_(String(y || '')).trim();
+      if (yClean) metaParts.push('Serves: ' + yClean);
+    }
+
+    return {
+      id: '',
+      title: title,
+      url: url,
+      ingredients: ingredients,
+      notes: metaParts.join(' · '),
+      favorite: false
+    };
+  }
+
+  const fallbackTitle = extractFallbackTitle_(html) || 'Saved Recipe';
+  return {
+    id: '',
+    title: fallbackTitle,
+    url: url,
+    ingredients: [],
+    notes: 'Link saved (site did not publish structured recipe ingredients — add or paste ingredients anytime).',
+    favorite: false
+  };
+}
+
+function collectSchemaRecipes_(node, out) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i++) collectSchemaRecipes_(node[i], out);
+    return;
+  }
+  const t = node['@type'];
+  let isRecipe = false;
+  if (typeof t === 'string') {
+    isRecipe = /(^|\/)recipe$/i.test(t.trim());
+  } else if (Array.isArray(t)) {
+    isRecipe = t.some(x => typeof x === 'string' && /(^|\/)recipe$/i.test(x.trim()));
+  }
+  if (isRecipe) out.push(node);
+  if (node['@graph']) collectSchemaRecipes_(node['@graph'], out);
+  if (node.mainEntity) collectSchemaRecipes_(node.mainEntity, out);
+}
+
+function extractFallbackTitle_(html) {
+  const og = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i);
+  if (og && og[1]) return decodeHtmlEntities_(og[1]).trim();
+  const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  if (t && t[1]) return decodeHtmlEntities_(t[1]).replace(/\s+/g, ' ').trim();
+  return '';
+}
+
+function parseIsoDuration_(val) {
+  if (!val) return '';
+  const s = String(val).trim().toUpperCase();
+  const m = s.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/);
+  if (!m) return '';
+  const days = parseInt(m[1] || '0', 10);
+  const hrs = parseInt(m[2] || '0', 10) + (days * 24);
+  const mins = parseInt(m[3] || '0', 10);
+  const parts = [];
+  if (hrs > 0) parts.push(hrs + (hrs === 1 ? ' hr' : ' hrs'));
+  if (mins > 0) parts.push(mins + ' min');
+  return parts.join(' ');
+}
+
+function decodeHtmlEntities_(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&frac12;/gi, '1/2')
+    .replace(/&frac14;/gi, '1/4')
+    .replace(/&frac34;/gi, '3/4')
+    .replace(/&frac13;/gi, '1/3')
+    .replace(/&frac23;/gi, '2/3')
+    .replace(/&ndash;/gi, '-')
+    .replace(/&mdash;/gi, ' - ')
+    .replace(/&deg;/gi, '°')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      try { return String.fromCodePoint(parseInt(hex, 16)); } catch (e) { return ''; }
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      try { return String.fromCodePoint(parseInt(dec, 10)); } catch (e) { return ''; }
+    });
 }
 
 function upsertSchoolMenuBatch_(menus, now) {
@@ -786,6 +1079,24 @@ function upsertNote_(note, now) {
   };
   if (!updateRowById_('Notes', note.id, updates)) {
     appendRow_('Notes', { id: note.id || Utilities.getUuid(), ...updates });
+  }
+}
+
+function upsertMaintenance_(item, now) {
+  ensureTab_('Maintenance', SHEET_SCHEMA.Maintenance);
+  const lastDone = formatSheetDateKey_(item.lastDone);
+  const nextDue = formatSheetDateKey_(item.nextDue);
+  const updates = {
+    title: String(item.title || '').trim() || 'Maintenance Task',
+    category: String(item.category || 'Inside').trim(),
+    notes: String(item.notes || '').trim(),
+    lastDone: lastDone ? ("'" + lastDone) : '',
+    nextDue: nextDue ? ("'" + nextDue) : '',
+    metaJson: JSON.stringify(item.meta || {}),
+    updatedAt: now
+  };
+  if (!item.id || !updateRowById_('Maintenance', item.id, updates)) {
+    appendRow_('Maintenance', { id: item.id || Utilities.getUuid(), ...updates });
   }
 }
 
